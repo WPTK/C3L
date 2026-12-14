@@ -1,0 +1,858 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Computed values are marked with a processing instruction placed directly before the
+     element that holds the text (the target is named c3l-check, its data is the expression).
+     tests/test_docs_more_numbers.py evaluates each EXPRESSION against the reference
+     implementation and compares the result with TEXT. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en" xml:id="c3l">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>C3L: The 350-Star Rating System</title>
+        <author><orgName>WPTK</orgName></author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>WPTK</publisher>
+        <availability>
+          <licence>Licensed under the MIT License</licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Born digital. This is the TEI P5 version of the C3L specification.</p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <front>
+      <div type="abstract">
+        <head>Abstract</head>
+        <p>C3L is a rating scale with 350 points. This document defines the valid scores and the five
+        bands they fall in, a text serialization (<code>267/350</code>) and its parser, how several
+        scores are aggregated, and how a score is converted to and from 5-star, 10-point, 100-point
+        and other scales.</p>
+      </div>
+    </front>
+    <body>
+      <div xml:id="intro">
+        <head>Introduction</head>
+        <p><emph>This section is non-normative.</emph></p>
+        <p>The usual rating scales have 3, 5, 10 or 100 points. Each one pushes a rater into a few
+        fixed categories. C3L has 350 points. It was first described in
+        <ref target="https://wptk.org/350.html">The 350-Star Rating System</ref>, and this document is
+        the precise version of that page: what counts as a score, how to write one down, and how to
+        turn one into the scales that everyone else uses.</p>
+        <div xml:id="why-350">
+          <head>Why 350 points</head>
+          <p>The original proposal gives four reasons:</p>
+          <list>
+            <item><hi rend="bold">Psychological effect.</hi> An unusual number breaks the habits that
+            come with familiar scales, so the rater has to think about the rating.</item>
+            <item><hi rend="bold">Enhanced granularity.</hi> With 350 discrete points a rater can
+            express small differences. Or just be difficult.</item>
+            <item><hi rend="bold">Comparative depth.</hi> Closely rated items can be told apart,
+            which reduces clustering.</item>
+            <item><hi rend="bold">Entertainment value.</hi> Somebody has to explain the difference
+            between a 78-star rating and a 103-star rating.</item>
+          </list>
+        </div>
+        <div xml:id="name">
+          <head>The name</head>
+          <p>350 in Roman numerals is CCCL: three Cs and an L. <q>C3L</q> is short for that. The scale
+          is also called the 350-star rating system.</p>
+        </div>
+        <div xml:id="disclaimer">
+          <head>Disclaimer</head>
+          <p>The original proposal closes by describing itself as having <q>absolutely no backing for
+          it</q> and <q>no academic standing outside of unrelated degrees</q>, from <q>someone who
+          likes books but hates stars</q>. This document keeps that standing. It is exact about the
+          arithmetic and makes no claim that 350 points measure anything better than 5 do.</p>
+        </div>
+      </div>
+
+      <div xml:id="terminology">
+        <head>Terminology</head>
+        <list type="gloss">
+          <label xml:id="term-score">C3L score, score</label>
+          <item>An integer from 1 to 350, both inclusive. <ref target="#valid-scores">Valid
+          scores</ref> states the requirements.</item>
+          <label xml:id="term-band">band</label>
+          <item>One of the five named ranges of scores defined in <ref target="#bands">Bands</ref>.</item>
+          <label xml:id="term-rater">rater</label>
+          <item>The person or program that assigns a score to something.</item>
+          <label xml:id="term-reference-scale">reference scale</label>
+          <item>Any other rating scale that runs from 0 to a maximum greater than 0. The maximum is
+          called <hi rend="italic">M</hi>, and a value on the scale is called
+          <hi rend="italic">S</hi>. The 5-star scale is a reference scale with a maximum of 5. A value
+          on a reference scale is not a C3L score: it can be 0 and it can have decimals.</item>
+          <label xml:id="term-round">round</label>
+          <item>To round a number <hi rend="italic">x</hi> is to take the largest integer that is less
+          than or equal to <hi rend="italic">x</hi> + 0.5. Exact halves go up: 262.5 rounds to
+          <?c3l-check round_half_up('262.5')?><num>263</num>, and 2.5 rounds to
+          <?c3l-check round_half_up('2.5')?><num>3</num>. Every use of <q>round</q> in this document
+          has this meaning.
+          <note place="inline">Many programming languages round exact halves to the nearest even
+          integer by default, which turns 262.5 into 262. That is not rounding as defined
+          here.</note></item>
+        </list>
+        <p>The terms string, code point, ASCII digit and list are defined in Infra.</p>
+        <p>The key words MUST, MUST NOT, SHOULD and MAY in the normative sections of this document are
+        to be interpreted as described in RFC 2119 and RFC 8174 when, and only when, they appear in
+        all capitals. Sections marked non-normative, notes and examples contain no
+        requirements.</p>
+      </div>
+
+      <div xml:id="scores-and-bands">
+        <head>Scores and bands</head>
+        <div xml:id="valid-scores">
+          <head>Valid scores</head>
+          <p>A C3L score MUST be an integer. It MUST NOT be less than 1 and MUST NOT be greater than
+          350.</p>
+          <p>0 is not a score. There is no way to give something no stars.</p>
+          <p>A score MUST NOT have a fractional part. Any calculation defined in this document that
+          produces a score, including aggregation (<ref target="#aggregation">Aggregation</ref>) and
+          conversion from a reference scale (<ref target="#from-reference-scale">From a reference
+          scale</ref>), rounds its result to an integer.</p>
+        </div>
+        <div xml:id="bands">
+          <head>Bands</head>
+          <p>Each score falls in exactly one of five bands. Each band covers 70 scores.</p>
+          <table xml:id="band-table">
+            <head>The five bands</head>
+            <row role="label">
+              <cell>Number</cell>
+              <cell>Band</cell>
+              <cell>Lowest score</cell>
+              <cell>Highest score</cell>
+              <cell>Description (non-normative)</cell>
+            </row>
+            <row>
+              <cell>1</cell>
+              <cell>Poor</cell>
+              <cell><?c3l-check band_range('Poor')[0]?><num>1</num></cell>
+              <cell><?c3l-check band_range('Poor')[1]?><num>70</num></cell>
+              <cell>Significant flaws, low satisfaction, font hurt brain, possibly made you question
+              life choices.</cell>
+            </row>
+            <row>
+              <cell>2</cell>
+              <cell>Fair</cell>
+              <cell><?c3l-check band_range('Fair')[0]?><num>71</num></cell>
+              <cell><?c3l-check band_range('Fair')[1]?><num>140</num></cell>
+              <cell>Below average, full of errors, yet still weirdly charming, like a movie so bad it
+              is good.</cell>
+            </row>
+            <row>
+              <cell>3</cell>
+              <cell>Average</cell>
+              <cell><?c3l-check band_range('Average')[0]?><num>141</num></cell>
+              <cell><?c3l-check band_range('Average')[1]?><num>210</num></cell>
+              <cell>Meets basic expectations, neutral satisfaction, the oatmeal of ratings: filling
+              but forgettable.</cell>
+            </row>
+            <row>
+              <cell>4</cell>
+              <cell>Good</cell>
+              <cell><?c3l-check band_range('Good')[0]?><num>211</num></cell>
+              <cell><?c3l-check band_range('Good')[1]?><num>280</num></cell>
+              <cell>Exceeds expectations, genuinely enjoyable, would probably recommend but might not
+              remember it exists.</cell>
+            </row>
+            <row>
+              <cell>5</cell>
+              <cell>Excellent</cell>
+              <cell><?c3l-check band_range('Excellent')[0]?><num>281</num></cell>
+              <cell><?c3l-check band_range('Excellent')[1]?><num>350</num></cell>
+              <cell>Superior quality, outstanding performance, made you feel like you discovered
+              gravity or invented your own complex rating system.</cell>
+            </row>
+          </table>
+          <p>The band names and their ranges are normative. The descriptions come from the original
+          proposal and are guidance for raters only.</p>
+        </div>
+        <div xml:id="finding-the-band">
+          <head>Finding the band</head>
+          <p>To find the band of a score <hi rend="italic">W</hi>:</p>
+          <list type="ordered">
+            <item>Let <hi rend="italic">n</hi> be <hi rend="italic">W</hi> ÷ 70, rounded up to the
+            nearest integer.</item>
+            <item>Return the band whose number in the <ref target="#band-table">band table</ref> is
+            <hi rend="italic">n</hi>.</item>
+          </list>
+          <floatingText xml:id="example-band-boundaries">
+            <body>
+              <div>
+                <head>Example: band boundaries</head>
+                <p>70 ÷ 70 is exactly 1, so 70 is <?c3l-check band(70)?><hi>Poor</hi>. 71 ÷ 70 is a
+                little more than 1 and goes up to 2, so 71 is <?c3l-check band(71)?><hi>Fair</hi>. In
+                the same way 140 is <?c3l-check band(140)?><hi>Fair</hi> and 141 is
+                <?c3l-check band(141)?><hi>Average</hi>, 210 is
+                <?c3l-check band(210)?><hi>Average</hi> and 211 is
+                <?c3l-check band(211)?><hi>Good</hi>, and 280 is <?c3l-check band(280)?><hi>Good</hi>
+                and 281 is <?c3l-check band(281)?><hi>Excellent</hi>.</p>
+              </div>
+            </body>
+          </floatingText>
+        </div>
+      </div>
+
+      <div xml:id="entering">
+        <head>Entering a score</head>
+        <div xml:id="input-methods">
+          <head>Input methods</head>
+          <p>A rater can enter a score in three ways:</p>
+          <list type="gloss">
+            <label>Number input</label>
+            <item>The rater types the score as a number.</item>
+            <label>Slider</label>
+            <item>The rater drags a control along a track that runs from 1 to 350.</item>
+            <label>Incremental selector</label>
+            <item>The rater moves the score up or down in fixed steps, for example with plus and minus
+            buttons.</item>
+          </list>
+          <p>Whichever method is used, the value that an input control hands on MUST be a C3L score as
+          defined in <ref target="#valid-scores">Valid scores</ref>. In particular:</p>
+          <list>
+            <item>A number input MUST NOT accept 0, a number greater than 350, a negative number, or
+            a number with a fractional part. It MUST NOT quietly change such an entry into a valid
+            score; the rater has to correct it.</item>
+            <item>A slider MUST have a lowest position of 1, a highest position of 350, and a step of
+            1.</item>
+            <item>An incremental selector MUST move in whole-number steps, MUST NOT go below 1 and
+            MUST NOT go above 350.</item>
+          </list>
+          <p>An input control SHOULD show the band of the current score, and MAY show the five bands
+          as labeled segments of the track.</p>
+        </div>
+        <div xml:id="quiz">
+          <head>The quiz</head>
+          <p><emph>This section is non-normative.</emph></p>
+          <p>The original proposal offers five questions to help a rater settle on a score:</p>
+          <list type="ordered">
+            <item><hi rend="bold">Story development.</hi> Did the plot unfold gracefully or trip over
+            itself?</item>
+            <item><hi rend="bold">Character depth.</hi> Were they cardboard cutouts or oddly
+            relatable human beings?</item>
+            <item><hi rend="bold">Pacing.</hi> Was it a sprint, a marathon, or a belly-crawl over
+            glass?</item>
+            <item><hi rend="bold">Originality.</hi> Did this break new ground, or was it a pile of
+            tropes?</item>
+            <item><hi rend="bold">Overall enjoyment.</hi> Would you repeat it voluntarily or under
+            duress?</item>
+          </list>
+          <p>The questions have no point weights, and no calculation turns the answers into a score.
+          They are there to make the rater think. The score is still whatever the rater says it
+          is.</p>
+        </div>
+      </div>
+
+      <div xml:id="serialization">
+        <head>Serialization</head>
+        <p>A C3L score is written as text in the form <code>267/350</code>: the score, a slash, and
+        350.</p>
+        <div xml:id="serializing">
+          <head>Serializing</head>
+          <p>To serialize a C3L score <hi rend="italic">W</hi>:</p>
+          <list type="ordered">
+            <item>Let <hi rend="italic">digits</hi> be <hi rend="italic">W</hi> in base ten, using
+            ASCII digits, with no leading zeros, no sign and no decimal point.</item>
+            <item>Return the concatenation of <hi rend="italic">digits</hi>, U+002F (/), and
+            <code>350</code>.</item>
+          </list>
+          <p>A program that writes C3L scores as text MUST produce exactly this output. It MUST NOT
+          add spaces, pad the number with zeros, or use any denominator other than 350.</p>
+        </div>
+        <div xml:id="parsing">
+          <head>Parsing</head>
+          <p>To parse a C3L score from a string <hi rend="italic">input</hi>:</p>
+          <list type="ordered">
+            <item>If <hi rend="italic">input</hi> does not contain exactly one U+002F (/) code point,
+            return failure.</item>
+            <item>Let <hi rend="italic">numerator</hi> be the part of <hi rend="italic">input</hi>
+            before the U+002F (/), and let <hi rend="italic">denominator</hi> be the part after
+            it.</item>
+            <item>If <hi rend="italic">denominator</hi> is not exactly <code>350</code>, return
+            failure.</item>
+            <item>If <hi rend="italic">numerator</hi> is the empty string, or contains a code point
+            that is not an ASCII digit, return failure.</item>
+            <item>If the first code point of <hi rend="italic">numerator</hi> is U+0030 (0), return
+            failure.</item>
+            <item>If <hi rend="italic">numerator</hi> is more than three code points long, return
+            failure.</item>
+            <item>Let <hi rend="italic">value</hi> be <hi rend="italic">numerator</hi> interpreted as
+            a base-ten integer.</item>
+            <item>If <hi rend="italic">value</hi> is greater than 350, return failure.</item>
+            <item>Return <hi rend="italic">value</hi>.</item>
+          </list>
+          <p>A parser MUST return failure for every string that this algorithm fails on. It MUST NOT
+          trim whitespace, accept other digits, or repair the input in any other way.</p>
+          <p>The check for a leading U+0030 (0) rejects both <code>0/350</code> and numbers with
+          leading zeros such as <code>0267/350</code>. Because the denominator has to match
+          <code>350</code> exactly, <code>267/5</code>, <code>267/0350</code> and
+          <code>267/350.0</code> all fail.</p>
+          <table xml:id="example-parsing">
+            <head>Example: parsing results</head>
+            <row role="label"><cell>Input</cell><cell>Result</cell><cell>Why</cell></row>
+            <row><cell><code>267/350</code></cell>
+            <cell><?c3l-check parse('267/350')?><num>267</num></cell><cell/></row>
+            <row><cell><code>1/350</code></cell>
+            <cell><?c3l-check parse('1/350')?><num>1</num></cell><cell/></row>
+            <row><cell><code>350/350</code></cell>
+            <cell><?c3l-check parse('350/350')?><num>350</num></cell><cell/></row>
+            <row><cell><code>0/350</code></cell>
+            <cell><?c3l-check parse_result('0/350')?><hi>failure</hi></cell>
+            <cell>0 is not a score</cell></row>
+            <row><cell><code>0267/350</code></cell>
+            <cell><?c3l-check parse_result('0267/350')?><hi>failure</hi></cell>
+            <cell>Leading zero</cell></row>
+            <row><cell><code>351/350</code></cell>
+            <cell><?c3l-check parse_result('351/350')?><hi>failure</hi></cell>
+            <cell>Greater than 350</cell></row>
+            <row><cell><code>267/100</code></cell>
+            <cell><?c3l-check parse_result('267/100')?><hi>failure</hi></cell>
+            <cell>Denominator is not 350</cell></row>
+            <row><cell><code>267</code></cell>
+            <cell><?c3l-check parse_result('267')?><hi>failure</hi></cell>
+            <cell>No slash</cell></row>
+            <row><cell><code>267 / 350</code></cell>
+            <cell><?c3l-check parse_result('267 / 350')?><hi>failure</hi></cell>
+            <cell>Spaces</cell></row>
+            <row><cell><code>267.0/350</code></cell>
+            <cell><?c3l-check parse_result('267.0/350')?><hi>failure</hi></cell>
+            <cell>Decimal point</cell></row>
+          </table>
+        </div>
+        <div xml:id="grammar">
+          <head>Grammar</head>
+          <p><emph>This section is non-normative.</emph></p>
+          <p>The grammar below, in the ABNF of RFC 5234, describes the same strings as the parsing
+          algorithm. It matches exactly the <?c3l-check MAX_SCORE?><num>350</num> strings from
+          <code>1/350</code> to <code>350/350</code>, and no other string. It uses only numeric
+          character values, so letter case plays no part. <code>DIGIT</code> is the core rule of RFC
+          5234 appendix B.1: <code>%x30-39</code>.</p>
+          <eg xml:id="abnf-c3l">; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; Matches exactly the 350 strings "1/350" through "350/350".
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39
+</eg>
+          <p>If the grammar and the algorithm ever disagree, the algorithm is the definition. A
+          standalone copy of the grammar is <code>grammar/c3l.abnf</code> in the repository, and a
+          test checks that it is identical to the block above.</p>
+        </div>
+      </div>
+
+      <div xml:id="aggregation">
+        <head>Aggregation</head>
+        <p>Several scores for the same thing are combined into one by taking their mean.</p>
+        <p>To aggregate a list of scores <hi rend="italic">scores</hi>:</p>
+        <list type="ordered">
+          <item>If <hi rend="italic">scores</hi> is empty, return failure.</item>
+          <item>Let <hi rend="italic">sum</hi> be the sum of the items in
+          <hi rend="italic">scores</hi>.</item>
+          <item>Let <hi rend="italic">count</hi> be the number of items in
+          <hi rend="italic">scores</hi>.</item>
+          <item>Return <hi rend="italic">sum</hi> ÷ <hi rend="italic">count</hi>, rounded.</item>
+        </list>
+        <p>The result of this algorithm is a C3L score. A program MUST NOT present an aggregate as a
+        C3L score with a fractional part: there is no <code>273.5/350</code>.</p>
+        <p>The mean MUST be rounded once, after the division. A program SHOULD aggregate the original
+        scores, because an aggregate of aggregates can differ from the aggregate of the scores behind
+        them.</p>
+        <floatingText xml:id="example-aggregation">
+          <body>
+            <div>
+              <head>Example: aggregates</head>
+              <p>The mean of 267 and 280 is 273.5, which lands exactly on a half and goes up: the
+              aggregate is <?c3l-check aggregate([267, 280])?><num>274</num>.</p>
+              <p>The mean of 70 and 71 is 70.5, so the aggregate is
+              <?c3l-check aggregate([70, 71])?><num>71</num>. One <?c3l-check band(70)?><hi>Poor</hi>
+              score and one <?c3l-check band(71)?><hi>Fair</hi> score aggregate to
+              <?c3l-check band(aggregate([70, 71]))?><hi>Fair</hi>.</p>
+              <p>The mean of 267, 300 and 141 is exactly
+              <?c3l-check aggregate([267, 300, 141])?><num>236</num>.</p>
+            </div>
+          </body>
+        </floatingText>
+      </div>
+
+      <div xml:id="conversion">
+        <head>Conversion</head>
+        <div xml:id="to-reference-scale">
+          <head>To a reference scale</head>
+          <p>To convert a score <hi rend="italic">W</hi> to a reference scale, given the maximum
+          <hi rend="italic">M</hi> of the scale:</p>
+          <list type="ordered">
+            <item>If <hi rend="italic">M</hi> is not greater than 0, return failure.</item>
+            <item>Return <hi rend="italic">W</hi> × <hi rend="italic">M</hi> ÷ 350.</item>
+          </list>
+          <p>The result is a value on the reference scale, not a C3L score, so it can have decimals.
+          The algorithm itself does not round. A program that shows the result with a fixed number of
+          decimals MUST round at the last decimal shown, with exact halves going up.</p>
+          <p><hi rend="italic">W</hi> ÷ 350 is the score normalized to the range 0 to 1. The original
+          proposal calls it <hi rend="italic">p</hi>.</p>
+        </div>
+        <div xml:id="from-reference-scale">
+          <head>From a reference scale</head>
+          <p>To convert a value <hi rend="italic">S</hi> from a reference scale, given the maximum
+          <hi rend="italic">M</hi> of the scale:</p>
+          <list type="ordered">
+            <item>If <hi rend="italic">M</hi> is not greater than 0, return failure.</item>
+            <item>If <hi rend="italic">S</hi> is less than 0 or greater than
+            <hi rend="italic">M</hi>, return failure.</item>
+            <item>Let <hi rend="italic">W</hi> be 350 × (<hi rend="italic">S</hi> ÷
+            <hi rend="italic">M</hi>), rounded.</item>
+            <item>If <hi rend="italic">W</hi> is less than 1, set <hi rend="italic">W</hi> to 1.</item>
+            <item>Return <hi rend="italic">W</hi>.</item>
+          </list>
+          <p>The result is always a C3L score. The floor of 1 in step 4 exists because a reference
+          scale can hold 0 and C3L cannot.</p>
+          <floatingText xml:id="example-from">
+            <body>
+              <div>
+                <head>Example: converting from another scale</head>
+                <p>7.5 on a 10-point scale is 350 × 0.75 = 262.5, which goes up to
+                <?c3l-check from_scale('7.5', 10)?><num>263</num>.</p>
+                <p>0 stars on a 5-star scale is 350 × 0 = 0, which is raised to
+                <?c3l-check from_scale(0, 5)?><num>1</num>.</p>
+              </div>
+            </body>
+          </floatingText>
+        </div>
+        <div xml:id="common-scales">
+          <head>Common reference scales</head>
+          <p>The table below applies the two algorithms above to six common scales. The last column
+          converts a score of 267 and shows two decimals.</p>
+          <table xml:id="scale-table">
+            <head>Common reference scales</head>
+            <row role="label">
+              <cell>Scale</cell>
+              <cell><hi rend="italic">M</hi></cell>
+              <cell>From C3L</cell>
+              <cell>To C3L, before rounding</cell>
+              <cell>267 is</cell>
+            </row>
+            <row>
+              <cell>5-star</cell><cell>5</cell>
+              <cell><hi rend="italic">W</hi> ÷ 70</cell>
+              <cell>70 × <hi rend="italic">S</hi></cell>
+              <cell><?c3l-check to_fixed(to_scale(267, 5), 2)?><num>3.81</num></cell>
+            </row>
+            <row>
+              <cell>10-point (IMDb-style)</cell><cell>10</cell>
+              <cell><hi rend="italic">W</hi> ÷ 35</cell>
+              <cell>35 × <hi rend="italic">S</hi></cell>
+              <cell><?c3l-check to_fixed(to_scale(267, 10), 2)?><num>7.63</num></cell>
+            </row>
+            <row>
+              <cell>100-point (Metacritic-style)</cell><cell>100</cell>
+              <cell><hi rend="italic">W</hi> ÷ 3.5</cell>
+              <cell>3.5 × <hi rend="italic">S</hi></cell>
+              <cell><?c3l-check to_fixed(to_scale(267, 100), 2)?><num>76.29</num></cell>
+            </row>
+            <row>
+              <cell>Percentage</cell><cell>100</cell>
+              <cell><hi rend="italic">W</hi> ÷ 3.5, with a percent sign</cell>
+              <cell>3.5 × <hi rend="italic">S</hi></cell>
+              <cell><?c3l-check to_fixed(to_scale(267, 100), 2)?><num>76.29</num>%</cell>
+            </row>
+            <row>
+              <cell>4.0 scale (GPA-style)</cell><cell>4</cell>
+              <cell><hi rend="italic">W</hi> ÷ 87.5</cell>
+              <cell>87.5 × <hi rend="italic">S</hi></cell>
+              <cell><?c3l-check to_fixed(to_scale(267, 4), 2)?><num>3.05</num></cell>
+            </row>
+            <row>
+              <cell>3-star</cell><cell>3</cell>
+              <cell>3 × <hi rend="italic">W</hi> ÷ 350</cell>
+              <cell>350 × <hi rend="italic">S</hi> ÷ 3</cell>
+              <cell><?c3l-check to_fixed(to_scale(267, 3), 2)?><num>2.29</num></cell>
+            </row>
+          </table>
+        </div>
+      </div>
+
+      <div xml:id="rounded-variants">
+        <head>Rounded variants</head>
+        <p>Most sites that show stars show them in fixed steps. This section defines four common
+        displays. Each takes a score <hi rend="italic">W</hi> and returns a value on a reference
+        scale.</p>
+        <div xml:id="half-stars">
+          <head>5-star with half-stars</head>
+          <p>To find the half-star value of a score <hi rend="italic">W</hi>:</p>
+          <list type="ordered">
+            <item>Let <hi rend="italic">stars</hi> be <hi rend="italic">W</hi> ÷ 70.</item>
+            <item>Return (<hi rend="italic">stars</hi> × 2, rounded) ÷ 2.</item>
+          </list>
+          <p>The result is one of 0, 0.5, 1.0 and so on up to 5.0.</p>
+          <p>Scores from 1 to
+          <?c3l-check max(w for w in range(1, 351) if half_stars(w) == 0)?><num>17</num> have a
+          half-star value of 0. That 0 is a value on the 5-star scale. It is not a C3L score, and
+          converting it back gives <?c3l-check from_scale(0, 5)?><num>1</num>.</p>
+        </div>
+        <div xml:id="quarter-stars">
+          <head>5-star with quarter-stars</head>
+          <p>This is the StoryGraph-style display: steps of 0.25, a lowest value of 0.25 and a
+          highest value of 5.00.</p>
+          <p>To find the quarter-star value of a score <hi rend="italic">W</hi>:</p>
+          <list type="ordered">
+            <item>Let <hi rend="italic">stars</hi> be <hi rend="italic">W</hi> ÷ 70.</item>
+            <item>Let <hi rend="italic">quarters</hi> be (<hi rend="italic">stars</hi> × 4, rounded)
+            ÷ 4.</item>
+            <item>If <hi rend="italic">quarters</hi> is less than 0.25, set
+            <hi rend="italic">quarters</hi> to 0.25.</item>
+            <item>If <hi rend="italic">quarters</hi> is greater than 5.00, set
+            <hi rend="italic">quarters</hi> to 5.00.</item>
+            <item>Return <hi rend="italic">quarters</hi>.</item>
+          </list>
+          <p>The clamp in step 3 only changes the result for scores from
+          <?c3l-check min(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0)?><num>1</num>
+          to
+          <?c3l-check max(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0)?><num>8</num>,
+          which would otherwise come out as 0.00. A score of 9 already reaches
+          <?c3l-check to_fixed(quarter_stars(9), 2)?><num>0.25</num> by rounding. The clamp in step 4
+          never changes the result, because the highest score, 350, is exactly
+          <?c3l-check to_fixed(quarter_stars(350), 2)?><num>5.00</num>.</p>
+          <p>Converting a quarter-star value back with the conversion from a reference scale does not
+          always give a score in the starting band. Of the 350 scores,
+          <?c3l-check len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])?><num>32</num>
+          come back one band lower:
+          <?c3l-check min(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))?><num>71</num>
+          to
+          <?c3l-check max(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))?><num>78</num>,
+          <?c3l-check min(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))?><num>141</num>
+          to
+          <?c3l-check max(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))?><num>148</num>,
+          <?c3l-check min(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))?><num>211</num>
+          to
+          <?c3l-check max(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))?><num>218</num>
+          and
+          <?c3l-check min(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))?><num>281</num>
+          to
+          <?c3l-check max(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))?><num>288</num>.
+          These are the first eight scores of the Fair, Average, Good and Excellent bands. No score
+          comes back in a higher band, and none moves by more than one band. A program that needs the
+          band has to keep the score itself, not a rounded display of it.</p>
+        </div>
+        <div xml:id="ten-point">
+          <head>10-point with one decimal</head>
+          <p>To find the one-decimal 10-point value of a score <hi rend="italic">W</hi>:</p>
+          <list type="ordered">
+            <item>Let <hi rend="italic">points</hi> be <hi rend="italic">W</hi> ÷ 35.</item>
+            <item>Return (<hi rend="italic">points</hi> × 10, rounded) ÷ 10.</item>
+          </list>
+        </div>
+        <div xml:id="hundred-point">
+          <head>100-point integer</head>
+          <p>To find the integer 100-point value of a score <hi rend="italic">W</hi>:</p>
+          <list type="ordered">
+            <item>Let <hi rend="italic">points</hi> be <hi rend="italic">W</hi> ÷ 3.5.</item>
+            <item>Return <hi rend="italic">points</hi>, rounded.</item>
+          </list>
+          <p>For an integer <hi rend="italic">W</hi>, none of the four variants in this section ever
+          has to round an exact half. The rule that halves go up only decides results in
+          <ref target="#aggregation">Aggregation</ref> and
+          <ref target="#from-reference-scale">From a reference scale</ref>.</p>
+        </div>
+      </div>
+
+      <div xml:id="api">
+        <head>Programming interface</head>
+        <p>This section defines the interface <code>C3LScore</code> for environments that use Web IDL,
+        such as JavaScript. It adds no new rules: each member is defined by the algorithm it names. An
+        implementation that exposes this interface MUST follow this section. Other implementations are
+        not required to expose it.</p>
+        <eg xml:id="idl-c3l">enum BandName { "Poor", "Fair", "Average", "Good", "Excellent" };
+
+[Exposed=*]
+interface C3LScore {
+  constructor(any score);
+
+  readonly attribute unsigned short value;
+  readonly attribute BandName band;
+  readonly attribute double halfStars;
+  readonly attribute double quarterStars;
+  readonly attribute double tenPoint;
+  readonly attribute unsigned short hundredPoint;
+
+  static C3LScore parse(DOMString input);
+  static C3LScore aggregate(sequence&lt;C3LScore&gt; scores);
+  static C3LScore fromScale(double value, double max);
+
+  double toScale(double max);
+
+  stringifier;
+};
+</eg>
+        <p>A standalone copy of the IDL is <code>idl/c3l.webidl</code> in the repository, and a test
+        checks that it is identical to the block above.</p>
+        <p>An object of this interface always holds a C3L score. No operation produces an object with
+        a value that is not one. Every failure described below is a thrown exception, never a return
+        value.</p>
+        <div xml:id="api-errors">
+          <head>Errors</head>
+          <p>The interface throws three kinds of exception:</p>
+          <list>
+            <item>A <code>TypeError</code> when an argument is not of the type that the member
+            needs.</item>
+            <item>A <code>RangeError</code> when an argument has the right type but is not an allowed
+            value: a number that is not a valid C3L score, a scale maximum that is not greater than 0,
+            or a value outside its scale.</item>
+            <item>A <code>SyntaxError</code> exception when a string is not a conforming C3L
+            string.</item>
+          </list>
+        </div>
+        <div xml:id="api-members">
+          <head>Members</head>
+          <list type="gloss">
+            <label><code>new C3LScore(score)</code></label>
+            <item>
+              <list type="ordered">
+                <item>If <hi rend="italic">score</hi> is not a Number, throw a
+                <code>TypeError</code>.</item>
+                <item>If <hi rend="italic">score</hi> is not an integer from 1 to 350, throw a
+                <code>RangeError</code>. In particular, NaN, the infinities, 0, 351 and any number
+                with a fractional part are not scores. The value is not rounded or converted.</item>
+                <item>Set the <code>value</code> of this object to
+                <hi rend="italic">score</hi>.</item>
+              </list>
+              <p>A string such as <code>267</code> is not a Number and is not converted.</p>
+            </item>
+            <label><code>value</code></label>
+            <item>The C3L score that the object holds.</item>
+            <label><code>band</code></label>
+            <item>The result of finding the band of <code>value</code>, as one of the five strings of
+            <code>BandName</code>.</item>
+            <label><code>halfStars</code></label>
+            <item>The half-star value of <code>value</code>.</item>
+            <label><code>quarterStars</code></label>
+            <item>The quarter-star value of <code>value</code>.</item>
+            <label><code>tenPoint</code></label>
+            <item>The one-decimal 10-point value of <code>value</code>.</item>
+            <label><code>hundredPoint</code></label>
+            <item>The integer 100-point value of <code>value</code>.</item>
+            <label><code>parse(input)</code>, static</label>
+            <item>
+              <list type="ordered">
+                <item>Let <hi rend="italic">result</hi> be the result of parsing a C3L score from
+                <hi rend="italic">input</hi>.</item>
+                <item>If <hi rend="italic">result</hi> is failure, throw a <code>SyntaxError</code>
+                exception.</item>
+                <item>Return a new <code>C3LScore</code> whose <code>value</code> is
+                <hi rend="italic">result</hi>.</item>
+              </list>
+            </item>
+            <label><code>aggregate(scores)</code>, static</label>
+            <item>
+              <list type="ordered">
+                <item>Let <hi rend="italic">result</hi> be the result of aggregating the
+                <code>value</code> of each item of <hi rend="italic">scores</hi>.</item>
+                <item>If <hi rend="italic">result</hi> is failure, throw a
+                <code>RangeError</code>.</item>
+                <item>Return a new <code>C3LScore</code> whose <code>value</code> is
+                <hi rend="italic">result</hi>.</item>
+              </list>
+              <p>A <code>TypeError</code> is thrown, by the conversion of the argument, for an item
+              that is not a <code>C3LScore</code>. Plain numbers are aggregated by constructing a
+              <code>C3LScore</code> from each.</p>
+            </item>
+            <label><code>toScale(max)</code></label>
+            <item>
+              <list type="ordered">
+                <item>Let <hi rend="italic">result</hi> be the result of converting the
+                <code>value</code> to a reference scale, given <hi rend="italic">max</hi>.</item>
+                <item>If <hi rend="italic">result</hi> is failure, throw a
+                <code>RangeError</code>.</item>
+                <item>Return <hi rend="italic">result</hi>.</item>
+              </list>
+              <p>The result is not rounded to decimals. <hi rend="italic">max</hi> is a
+              <code>double</code>, so a <code>TypeError</code> is thrown for NaN and the
+              infinities.</p>
+            </item>
+            <label><code>fromScale(value, max)</code>, static</label>
+            <item>
+              <list type="ordered">
+                <item>Let <hi rend="italic">result</hi> be the result of converting
+                <hi rend="italic">value</hi> from a reference scale, given
+                <hi rend="italic">max</hi>.</item>
+                <item>If <hi rend="italic">result</hi> is failure, throw a
+                <code>RangeError</code>.</item>
+                <item>Return a new <code>C3LScore</code> whose <code>value</code> is
+                <hi rend="italic">result</hi>.</item>
+              </list>
+              <p><hi rend="italic">value</hi> and <hi rend="italic">max</hi> are
+              <code>double</code> values, so a <code>TypeError</code> is thrown for NaN and the
+              infinities. Each is read as the shortest decimal that gives back the same
+              <code>double</code>, which is what ToString gives: 0.25 means exactly 1/4, not the
+              binary value nearest to it.</p>
+            </item>
+          </list>
+          <p>The three attributes that hold decimals are the <code>double</code> nearest to the exact
+          result of the named algorithm. The exact result and the displayed digits are still the ones
+          the algorithm gives: for example, the <code>double</code> nearest to 7.6 is shown as
+          7.6.</p>
+          <p>The stringification behavior of <code>C3LScore</code> returns the result of serializing
+          <code>value</code>.</p>
+          <p>A <code>double</code> cannot hold every exact result of <code>toScale()</code>. A program
+          that shows a fixed number of decimals, and has to round an exact half at the last decimal,
+          needs the exact fraction from <ref target="#to-reference-scale">To a reference scale</ref>
+          and not the <code>double</code>.</p>
+          <floatingText xml:id="example-api">
+            <body>
+              <div>
+                <head>Example: using the interface</head>
+                <p><code>new C3LScore(267)</code> has a <code>value</code> of 267, a
+                <code>band</code> of <?c3l-check band(267)?><code>Good</code> and a
+                <code>hundredPoint</code> of <?c3l-check hundred_point(267)?><num>76</num>. Its
+                <code>quarterStars</code> is
+                <?c3l-check to_fixed(quarter_stars(267), 2)?><num>3.75</num>, and converting it to a
+                string gives <?c3l-check serialize(267)?><code>267/350</code>.</p>
+                <p><code>C3LScore.parse("267/350")</code> returns an object equal to that one.
+                <code>C3LScore.parse("0267/350")</code> throws a <code>SyntaxError</code> exception.
+                <code>new C3LScore(0)</code> and <code>new C3LScore(267.5)</code> throw a
+                <code>RangeError</code>, and <code>new C3LScore("267")</code> throws a
+                <code>TypeError</code>.</p>
+                <p><code>C3LScore.fromScale(7.5, 10).value</code> is
+                <?c3l-check from_scale('7.5', 10)?><num>263</num>.</p>
+              </div>
+            </body>
+          </floatingText>
+        </div>
+      </div>
+
+      <div xml:id="examples">
+        <head>Worked examples</head>
+        <p><emph>This section is non-normative.</emph></p>
+        <div xml:id="example-267">
+          <head>A score of 267</head>
+          <p>Take a score of 267.</p>
+          <list>
+            <item>It is a valid score: an integer from 1 to 350.</item>
+            <item>267 ÷ 70 is about 3.81, which goes up to 4, so its band is number 4,
+            <?c3l-check band(267)?><hi>Good</hi>
+            (<?c3l-check band_range('Good')[0]?><num>211</num> to
+            <?c3l-check band_range('Good')[1]?><num>280</num>).</item>
+            <item>It serializes as <?c3l-check serialize(267)?><code>267/350</code>.</item>
+          </list>
+          <p>On the common reference scales, to two decimals:</p>
+          <list>
+            <item>5-star: 267 ÷ 70 = <?c3l-check to_fixed(to_scale(267, 5), 2)?><num>3.81</num></item>
+            <item>10-point: 267 ÷ 35 = <?c3l-check to_fixed(to_scale(267, 10), 2)?><num>7.63</num></item>
+            <item>100-point: 267 ÷ 3.5 =
+            <?c3l-check to_fixed(to_scale(267, 100), 2)?><num>76.29</num></item>
+            <item>4.0 scale: 267 ÷ 87.5 = <?c3l-check to_fixed(to_scale(267, 4), 2)?><num>3.05</num></item>
+            <item>3-star: 3 × 267 ÷ 350 = <?c3l-check to_fixed(to_scale(267, 3), 2)?><num>2.29</num></item>
+          </list>
+          <p>The rounded variants:</p>
+          <list>
+            <item>Raw 5-star value: 267 ÷ 70 ≈
+            <?c3l-check to_fixed(to_scale(267, 5), 4)?><num>3.8143</num></item>
+            <item>Half-stars: 2 × the raw value ≈
+            <?c3l-check to_fixed(to_scale(267, 5) * 2, 4)?><num>7.6286</num>, which rounds to
+            <?c3l-check round_half_up(to_scale(267, 5) * 2)?><num>8</num>, and 8 ÷ 2 =
+            <?c3l-check to_fixed(half_stars(267), 1)?><num>4.0</num></item>
+            <item>Quarter-stars: 4 × the raw value ≈
+            <?c3l-check to_fixed(to_scale(267, 5) * 4, 4)?><num>15.2571</num>, which rounds to
+            <?c3l-check round_half_up(to_scale(267, 5) * 4)?><num>15</num>, and 15 ÷ 4 =
+            <?c3l-check to_fixed(quarter_stars(267), 2)?><num>3.75</num></item>
+            <item>10-point with one decimal: 267 ÷ 35 ≈
+            <?c3l-check to_fixed(to_scale(267, 10), 4)?><num>7.6286</num>, shown as
+            <?c3l-check to_fixed(ten_point(267), 1)?><num>7.6</num></item>
+            <item>100-point integer: 267 ÷ 3.5 ≈
+            <?c3l-check to_fixed(to_scale(267, 100), 4)?><num>76.2857</num>, shown as
+            <?c3l-check hundred_point(267)?><num>76</num></item>
+          </list>
+        </div>
+        <div xml:id="example-round-trip">
+          <head>Coming back from another scale</head>
+          <p>Rounded displays lose information, so a round trip does not always return the starting
+          score.</p>
+          <list>
+            <item>7.5 out of 10 converts to 350 × 0.75 = 262.5, which is
+            <?c3l-check from_scale('7.5', 10)?><num>263</num>.</item>
+            <item>267 shows as <?c3l-check to_fixed(quarter_stars(267), 2)?><num>3.75</num>
+            quarter-stars. Converting 3.75 stars back gives 350 × 0.75 = 262.5, which is
+            <?c3l-check from_scale(quarter_stars(267), 5)?><num>263</num>, not 267. Both are
+            <?c3l-check band(from_scale(quarter_stars(267), 5))?><hi>Good</hi>.</item>
+            <item>71 is <?c3l-check band(71)?><hi>Fair</hi> and shows as
+            <?c3l-check to_fixed(quarter_stars(71), 2)?><num>1.00</num> quarter-stars. Converting 1
+            star back gives <?c3l-check from_scale(quarter_stars(71), 5)?><num>70</num>, which is
+            <?c3l-check band(from_scale(quarter_stars(71), 5))?><hi>Poor</hi>. A quarter-star round
+            trip lowers the band for
+            <?c3l-check len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])?><num>32</num>
+            of the 350 scores; see the note in <ref target="#quarter-stars">5-star with
+            quarter-stars</ref>.</item>
+            <item>267 shows as <?c3l-check to_fixed(half_stars(267), 1)?><num>4.0</num> half-stars.
+            Converting 4 stars back gives
+            <?c3l-check from_scale(half_stars(267), 5)?><num>280</num>.</item>
+            <item>267 shows as <?c3l-check hundred_point(267)?><num>76</num> out of 100. Converting
+            76 back gives <?c3l-check from_scale(hundred_point(267), 100)?><num>266</num>.</item>
+          </list>
+        </div>
+        <div xml:id="example-bottom">
+          <head>The bottom of the scale</head>
+          <list>
+            <item>A score of 5 is 5 ÷ 70 ≈ <?c3l-check to_fixed(to_scale(5, 5), 4)?><num>0.0714</num>
+            stars. Rounded to quarter-stars that is 0.00, and the clamp raises it to
+            <?c3l-check to_fixed(quarter_stars(5), 2)?><num>0.25</num>. The same happens for every
+            score from 1 to 8.</item>
+            <item>Converting 0.25 stars back gives 350 × 0.05 = 17.5, which is
+            <?c3l-check from_scale('0.25', 5)?><num>18</num>.</item>
+            <item>Converting 0 on any reference scale gives
+            <?c3l-check from_scale(0, 100)?><num>1</num>, never 0.</item>
+          </list>
+        </div>
+        <div xml:id="example-aggregates">
+          <head>Aggregates on a half</head>
+          <list>
+            <item>267 and 280: mean 273.5, aggregate
+            <?c3l-check aggregate([267, 280])?><num>274</num>.</item>
+            <item>1 and 2: mean 1.5, aggregate <?c3l-check aggregate([1, 2])?><num>2</num>.</item>
+            <item>262 and 263: mean 262.5, aggregate
+            <?c3l-check aggregate([262, 263])?><num>263</num>.</item>
+            <item>1 and 350: mean 175.5, aggregate
+            <?c3l-check aggregate([1, 350])?><num>176</num>.</item>
+          </list>
+        </div>
+      </div>
+
+      <div xml:id="conformance-classes">
+        <head>Conformance classes</head>
+        <p>This document defines requirements for four kinds of thing.</p>
+        <list type="gloss">
+          <label>Conforming C3L score</label>
+          <item>A value that meets the requirements of <ref target="#valid-scores">Valid
+          scores</ref>.</item>
+          <label>Conforming C3L string</label>
+          <item>A string for which the parsing algorithm does not return failure.</item>
+          <label>Conforming C3L producer</label>
+          <item>A program that writes scores as text. Everything it writes as a score MUST be a
+          conforming C3L string, produced as described in <ref target="#serializing">Serializing</ref>.
+          If it offers input controls, they MUST meet the requirements of
+          <ref target="#input-methods">Input methods</ref>.</item>
+          <label>Conforming C3L processor</label>
+          <item>A program that reads, combines or converts scores. It MUST parse as described in
+          <ref target="#parsing">Parsing</ref>, aggregate as described in
+          <ref target="#aggregation">Aggregation</ref>, and convert as described in
+          <ref target="#conversion">Conversion</ref> and
+          <ref target="#rounded-variants">Rounded variants</ref>, for each of those operations that it
+          supports. It MUST round as defined in <ref target="#terminology">Terminology</ref> wherever
+          those sections say <q>rounded</q>.</item>
+        </list>
+        <p>A program MAY implement the algorithms in this document in any way, as long as the results
+        are the same as the results of the algorithms as written.</p>
+        <p>A reference implementation in Python, with tests for every example in this document, is in
+        the <ref target="https://github.com/WPTK/C3L">WPTK/C3L repository</ref>.</p>
+      </div>
+    </body>
+  </text>
+</TEI>

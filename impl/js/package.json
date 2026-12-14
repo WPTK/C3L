@@ -1,0 +1,31 @@
+{
+  "name": "c3l",
+  "version": "0.1.0",
+  "description": "C3L, the 350-point rating scale: exact, dependency-free JavaScript port of the reference implementation.",
+  "type": "module",
+  "main": "./c3l.js",
+  "types": "./c3l.d.ts",
+  "exports": {
+    ".": {
+      "types": "./c3l.d.ts",
+      "default": "./c3l.js"
+    }
+  },
+  "files": [
+    "c3l.js",
+    "c3l.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "WPTK",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WPTK/C3L.git",
+    "directory": "impl/js"
+  }
+}

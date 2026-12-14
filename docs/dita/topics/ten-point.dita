@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="ten-point">
+  <title>Find the one-decimal 10-point value</title>
+  <shortdesc>10-point display with one decimal.</shortdesc>
+  <taskbody>
+    <context>To find the one-decimal 10-point value of a score <varname>W</varname>:</context>
+    <steps>
+      <step><cmd>Let <varname>points</varname> be <varname>W</varname> ÷ 35.</cmd></step>
+      <step><cmd>Return (<varname>points</varname> × 10, rounded) ÷ 10.</cmd></step>
+    </steps>
+  </taskbody>
+</task>

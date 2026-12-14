@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="parse">
+  <title>Parse a C3L score</title>
+  <shortdesc>Read a score from a string, or fail.</shortdesc>
+  <taskbody>
+    <context>To parse a C3L score from a string <varname>input</varname>:</context>
+    <steps>
+      <step><cmd>If <varname>input</varname> does not contain exactly one U+002F (/) code point,
+      return failure.</cmd></step>
+      <step><cmd>Let <varname>numerator</varname> be the part of <varname>input</varname> before the
+      U+002F (/), and let <varname>denominator</varname> be the part after it.</cmd></step>
+      <step><cmd>If <varname>denominator</varname> is not exactly <codeph>350</codeph>, return
+      failure.</cmd></step>
+      <step><cmd>If <varname>numerator</varname> is the empty string, or contains a code point that
+      is not an ASCII digit, return failure.</cmd></step>
+      <step><cmd>If the first code point of <varname>numerator</varname> is U+0030 (0), return
+      failure.</cmd></step>
+      <step><cmd>If <varname>numerator</varname> is more than three code points long, return
+      failure.</cmd></step>
+      <step><cmd>Let <varname>value</varname> be <varname>numerator</varname> interpreted as a
+      base-ten integer.</cmd></step>
+      <step><cmd>If <varname>value</varname> is greater than 350, return failure.</cmd></step>
+      <step><cmd>Return <varname>value</varname>.</cmd></step>
+    </steps>
+    <result>
+      <note>The check for a leading U+0030 (0) rejects both <codeph>0/350</codeph> and numbers with
+      leading zeros such as <codeph>0267/350</codeph>. Because the denominator has to match
+      <codeph>350</codeph> exactly, <codeph>267/5</codeph>, <codeph>267/0350</codeph> and
+      <codeph>267/350.0</codeph> all fail.</note>
+    </result>
+    <example id="example-parsing">
+      <title>Parsing results</title>
+      <simpletable>
+        <sthead>
+          <stentry>Input</stentry>
+          <stentry>Result</stentry>
+          <stentry>Why</stentry>
+        </sthead>
+        <strow>
+          <stentry><codeph>267/350</codeph></stentry>
+          <stentry><?c3l-check parse('267/350')?><ph>267</ph></stentry>
+          <stentry/>
+        </strow>
+        <strow>
+          <stentry><codeph>1/350</codeph></stentry>
+          <stentry><?c3l-check parse('1/350')?><ph>1</ph></stentry>
+          <stentry/>
+        </strow>
+        <strow>
+          <stentry><codeph>350/350</codeph></stentry>
+          <stentry><?c3l-check parse('350/350')?><ph>350</ph></stentry>
+          <stentry/>
+        </strow>
+        <strow>
+          <stentry><codeph>0/350</codeph></stentry>
+          <stentry><?c3l-check parse_result('0/350')?><ph>failure</ph></stentry>
+          <stentry>0 is not a score</stentry>
+        </strow>
+        <strow>
+          <stentry><codeph>0267/350</codeph></stentry>
+          <stentry><?c3l-check parse_result('0267/350')?><ph>failure</ph></stentry>
+          <stentry>Leading zero</stentry>
+        </strow>
+        <strow>
+          <stentry><codeph>351/350</codeph></stentry>
+          <stentry><?c3l-check parse_result('351/350')?><ph>failure</ph></stentry>
+          <stentry>Greater than 350</stentry>
+        </strow>
+        <strow>
+          <stentry><codeph>267/100</codeph></stentry>
+          <stentry><?c3l-check parse_result('267/100')?><ph>failure</ph></stentry>
+          <stentry>Denominator is not 350</stentry>
+        </strow>
+        <strow>
+          <stentry><codeph>267</codeph></stentry>
+          <stentry><?c3l-check parse_result('267')?><ph>failure</ph></stentry>
+          <stentry>No slash</stentry>
+        </strow>
+        <strow>
+          <stentry><codeph>267 / 350</codeph></stentry>
+          <stentry><?c3l-check parse_result('267 / 350')?><ph>failure</ph></stentry>
+          <stentry>Spaces</stentry>
+        </strow>
+        <strow>
+          <stentry><codeph>267.0/350</codeph></stentry>
+          <stentry><?c3l-check parse_result('267.0/350')?><ph>failure</ph></stentry>
+          <stentry>Decimal point</stentry>
+        </strow>
+      </simpletable>
+    </example>
+  </taskbody>
+</task>

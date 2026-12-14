@@ -1,0 +1,8 @@
+query {
+  aggregate {
+    count
+    score
+    serialized
+    band
+  }
+}

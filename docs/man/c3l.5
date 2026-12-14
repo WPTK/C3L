@@ -1,0 +1,175 @@
+.\" Computed values are marked with a trailing comment on the line that shows them:
+.\"     TEXT \" c3l-check: EXPRESSION => TEXT ;; EXPRESSION => TEXT
+.\" tests/test_docs_more_numbers.py evaluates each EXPRESSION against the reference
+.\" implementation, compares the result with TEXT, and checks that TEXT is on the line.
+.Dd $Mdocdate$
+.Dt C3L 5
+.Os
+.Sh NAME
+.Nm c3l
+.Nd the 267/350 text format for a C3L score
+.Sh DESCRIPTION
+A C3L score is an integer from 1 to 350.
+It is written as text in the form
+.Li 267/350 :
+the score, a slash, and 350.
+There are exactly 350 such strings, from
+.Li 1/350
+to
+.Li 350/350 . \" c3l-check: MAX_SCORE => 350
+.Pp
+A program that writes C3L scores as text MUST produce exactly this form.
+It MUST NOT add spaces, pad the number with zeros, or use any denominator
+other than 350.
+.Pp
+A program that reads the text MUST return failure for every string that the
+parsing algorithm below fails on.
+It MUST NOT trim whitespace, accept other digits, or repair the input in any
+other way.
+.Pp
+The key words MUST, MUST NOT, SHOULD and MAY in this page are to be interpreted
+as described in RFC 2119 and RFC 8174 when, and only when, they appear in all
+capitals.
+.Ss Serializing
+To serialize a C3L score
+.Em W :
+.Bl -enum
+.It
+Let
+.Em digits
+be
+.Em W
+in base ten, using ASCII digits, with no leading zeros, no sign and no decimal
+point.
+.It
+Return the concatenation of
+.Em digits ,
+U+002F (/), and
+.Li 350 .
+.El
+.Ss Parsing
+To parse a C3L score from a string
+.Em input :
+.Bl -enum
+.It
+If
+.Em input
+does not contain exactly one U+002F (/) code point, return failure.
+.It
+Let
+.Em numerator
+be the part of
+.Em input
+before the U+002F (/), and let
+.Em denominator
+be the part after it.
+.It
+If
+.Em denominator
+is not exactly
+.Li 350 ,
+return failure.
+.It
+If
+.Em numerator
+is the empty string, or contains a code point that is not an ASCII digit,
+return failure.
+.It
+If the first code point of
+.Em numerator
+is U+0030 (0), return failure.
+.It
+If
+.Em numerator
+is more than three code points long, return failure.
+.It
+Let
+.Em value
+be
+.Em numerator
+interpreted as a base-ten integer.
+.It
+If
+.Em value
+is greater than 350, return failure.
+.It
+Return
+.Em value .
+.El
+.Pp
+The check for a leading U+0030 (0) rejects both
+.Li 0/350
+and numbers with leading zeros such as
+.Li 0267/350 .
+Because the denominator has to match
+.Li 350
+exactly,
+.Li 267/5 ,
+.Li 267/0350
+and
+.Li 267/350.0
+all fail.
+.Sh GRAMMAR
+The grammar below, in the ABNF of RFC 5234, describes the same strings as the
+parsing algorithm.
+It matches exactly the 350 strings from \" c3l-check: MAX_SCORE => 350
+.Li 1/350
+to
+.Li 350/350 ,
+and no other string.
+It uses only numeric character values, so letter case plays no part.
+.Li DIGIT
+is the core rule of RFC 5234 appendix B.1:
+.Li %x30-39 .
+If the grammar and the algorithm ever disagree, the algorithm is the
+definition.
+.Bd -literal -offset indent
+; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; Matches exactly the 350 strings "1/350" through "350/350".
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39
+.Ed
+.Pp
+A standalone copy of the grammar is
+.Pa grammar/c3l.abnf
+in the repository, and a test checks that it is identical to the block above.
+.Sh EXAMPLES
+These strings are parsed as follows.
+.Bl -column "267.0/350" "failure" "Greater than 350" -offset indent
+.It Sy Input Ta Sy Result Ta Sy Why
+.It 267/350 Ta 267 Ta Valid \" c3l-check: parse('267/350') => 267
+.It 1/350 Ta 1 Ta Valid \" c3l-check: parse('1/350') => 1
+.It 350/350 Ta 350 Ta Valid \" c3l-check: parse('350/350') => 350
+.It 0/350 Ta failure Ta 0 is not a score \" c3l-check: parse_result('0/350') => failure
+.It 0267/350 Ta failure Ta Leading zero \" c3l-check: parse_result('0267/350') => failure
+.It 351/350 Ta failure Ta Greater than 350 \" c3l-check: parse_result('351/350') => failure
+.It 267/100 Ta failure Ta Denominator is not 350 \" c3l-check: parse_result('267/100') => failure
+.It 267 Ta failure Ta No slash \" c3l-check: parse_result('267') => failure
+.It Qq 267 / 350 Ta failure Ta Spaces \" c3l-check: parse_result('267 / 350') => failure
+.It 267.0/350 Ta failure Ta Decimal point \" c3l-check: parse_result('267.0/350') => failure
+.El
+.Pp
+The score 267 is written
+.Li 267/350 , \" c3l-check: serialize(267) => 267/350
+and the score 1 is written
+.Li 1/350 . \" c3l-check: serialize(1) => 1/350
+.Sh SEE ALSO
+.Xr c3l 7
+.Sh STANDARDS
+The grammar uses the ABNF of RFC 5234.
+.Sh AUTHORS
+.An WPTK
+.Sh LICENSE
+Licensed under the MIT License

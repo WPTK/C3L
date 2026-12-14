@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="common-scales">
+  <title>Common reference scales</title>
+  <shortdesc>Six common scales, and what a score of 267 is on each.</shortdesc>
+  <refbody>
+    <table id="scale-table" frame="all">
+      <title>Common reference scales</title>
+      <desc>The table applies the two conversion tasks to six common scales. The last column
+      converts a score of 267 and shows two decimals.</desc>
+      <tgroup cols="5">
+        <thead>
+          <row>
+            <entry>Scale</entry>
+            <entry><varname>M</varname></entry>
+            <entry>From C3L</entry>
+            <entry>To C3L, before rounding</entry>
+            <entry>267 is</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>5-star</entry>
+            <entry>5</entry>
+            <entry><varname>W</varname> ÷ 70</entry>
+            <entry>70 × <varname>S</varname></entry>
+            <entry><?c3l-check to_fixed(to_scale(267, 5), 2)?><ph>3.81</ph></entry>
+          </row>
+          <row>
+            <entry>10-point (IMDb-style)</entry>
+            <entry>10</entry>
+            <entry><varname>W</varname> ÷ 35</entry>
+            <entry>35 × <varname>S</varname></entry>
+            <entry><?c3l-check to_fixed(to_scale(267, 10), 2)?><ph>7.63</ph></entry>
+          </row>
+          <row>
+            <entry>100-point (Metacritic-style)</entry>
+            <entry>100</entry>
+            <entry><varname>W</varname> ÷ 3.5</entry>
+            <entry>3.5 × <varname>S</varname></entry>
+            <entry><?c3l-check to_fixed(to_scale(267, 100), 2)?><ph>76.29</ph></entry>
+          </row>
+          <row>
+            <entry>Percentage</entry>
+            <entry>100</entry>
+            <entry><varname>W</varname> ÷ 3.5, with a percent sign</entry>
+            <entry>3.5 × <varname>S</varname></entry>
+            <entry><?c3l-check to_fixed(to_scale(267, 100), 2)?><ph>76.29</ph>%</entry>
+          </row>
+          <row>
+            <entry>4.0 scale (GPA-style)</entry>
+            <entry>4</entry>
+            <entry><varname>W</varname> ÷ 87.5</entry>
+            <entry>87.5 × <varname>S</varname></entry>
+            <entry><?c3l-check to_fixed(to_scale(267, 4), 2)?><ph>3.05</ph></entry>
+          </row>
+          <row>
+            <entry>3-star</entry>
+            <entry>3</entry>
+            <entry>3 × <varname>W</varname> ÷ 350</entry>
+            <entry>350 × <varname>S</varname> ÷ 3</entry>
+            <entry><?c3l-check to_fixed(to_scale(267, 3), 2)?><ph>2.29</ph></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </refbody>
+</reference>

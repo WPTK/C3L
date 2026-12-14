@@ -1,0 +1,934 @@
+\input texinfo
+@c Computed values are marked with a trailing comment on the line that shows them:
+@c     TEXT @c c3l-check: EXPRESSION => TEXT ;; EXPRESSION => TEXT
+@c tests/test_docs_more_numbers.py evaluates each EXPRESSION against the reference
+@c implementation, compares the result with TEXT, and checks that TEXT is on the line.
+@setfilename c3l.info
+@settitle C3L: The 350-Star Rating System
+@documentencoding UTF-8
+@documentlanguage en
+
+@copying
+C3L: The 350-Star Rating System, by WPTK.
+
+Licensed under the MIT License
+@end copying
+
+@titlepage
+@title C3L: The 350-Star Rating System
+@author WPTK
+@page
+@vskip 0pt plus 1filll
+@insertcopying
+@end titlepage
+
+@contents
+
+@ifnottex
+@node Top
+@top C3L: The 350-Star Rating System
+
+C3L is a rating scale with 350 points.  This manual defines the valid scores and the five bands
+they fall in, a text serialization (@code{267/350}) and its parser, how several scores are
+aggregated, and how a score is converted to and from 5-star, 10-point, 100-point and other
+scales.
+
+@insertcopying
+@end ifnottex
+
+@menu
+* Introduction::
+* Terminology::
+* Scores and Bands::
+* Entering a Score::
+* Serialization::
+* Aggregation::
+* Conversion::
+* Rounded Variants::
+* Programming Interface::
+* Worked Examples::
+* Conformance Classes::
+* Index::
+@end menu
+
+@node Introduction
+@chapter Introduction
+
+@emph{This chapter is non-normative.}
+
+The usual rating scales have 3, 5, 10 or 100 points.  Each one pushes a rater into a few fixed
+categories.  C3L has 350 points.  It was first described in
+@uref{https://wptk.org/350.html, The 350-Star Rating System}, and this manual is the precise
+version of that page: what counts as a score, how to write one down, and how to turn one into the
+scales that everyone else uses.
+
+@menu
+* Why 350 Points::
+* The Name::
+* Disclaimer::
+@end menu
+
+@node Why 350 Points
+@section Why 350 points
+
+The original proposal gives four reasons:
+
+@itemize @bullet
+@item
+@strong{Psychological effect.}  An unusual number breaks the habits that come with familiar
+scales, so the rater has to think about the rating.
+@item
+@strong{Enhanced granularity.}  With 350 discrete points a rater can express small differences.
+Or just be difficult.
+@item
+@strong{Comparative depth.}  Closely rated items can be told apart, which reduces clustering.
+@item
+@strong{Entertainment value.}  Somebody has to explain the difference between a 78-star rating
+and a 103-star rating.
+@end itemize
+
+@node The Name
+@section The name
+
+350 in Roman numerals is CCCL: three Cs and an L.  "C3L" is short for that.  The scale is also
+called the 350-star rating system.
+
+@node Disclaimer
+@section Disclaimer
+
+The original proposal closes by describing itself as having "absolutely no backing for it" and
+"no academic standing outside of unrelated degrees", from "someone who likes books but hates
+stars".  This manual keeps that standing.  It is exact about the arithmetic and makes no claim
+that 350 points measure anything better than 5 do.
+
+@node Terminology
+@chapter Terminology
+
+@cindex C3L score
+@cindex score
+@table @asis
+@item C3L score, score
+An integer from 1 to 350, both inclusive.  @ref{Valid Scores} states the requirements.
+
+@item band
+@cindex band
+One of the five named ranges of scores defined in @ref{Bands}.
+
+@item rater
+@cindex rater
+The person or program that assigns a score to something.
+
+@item reference scale
+@cindex reference scale
+Any other rating scale that runs from 0 to a maximum greater than 0.  The maximum is called
+@var{M}, and a value on the scale is called @var{S}.  The 5-star scale is a reference scale with a
+maximum of 5.  A value on a reference scale is not a C3L score: it can be 0 and it can have
+decimals.
+
+@item round
+@cindex round
+@cindex rounding
+To round a number @var{x} is to take the largest integer that is less than or equal to
+@var{x} + 0.5.  Exact halves go up: 262.5 rounds to 263, and 2.5 rounds to 3. @c c3l-check: round_half_up('262.5') => 263 ;; round_half_up('2.5') => 3
+Every use of "round" in this manual has this meaning.
+@end table
+
+@quotation Note
+Many programming languages round exact halves to the nearest even integer by default, which turns
+262.5 into 262.  That is not rounding as defined here.
+@end quotation
+
+The terms string, code point, ASCII digit and list are defined in Infra.
+
+The key words MUST, MUST NOT, SHOULD and MAY in the normative sections of this manual are to be
+interpreted as described in RFC 2119 and RFC 8174 when, and only when, they appear in all
+capitals.  Sections marked non-normative, notes and examples contain no requirements.
+
+@node Scores and Bands
+@chapter Scores and bands
+
+@menu
+* Valid Scores::
+* Bands::
+* Finding the Band::
+@end menu
+
+@node Valid Scores
+@section Valid scores
+
+A C3L score MUST be an integer.  It MUST NOT be less than 1 and MUST NOT be greater than 350.
+
+0 is not a score.  There is no way to give something no stars.
+
+A score MUST NOT have a fractional part.  Any calculation defined in this manual that produces a
+score, including aggregation (@pxref{Aggregation}) and conversion from a reference scale
+(@pxref{From a Reference Scale}), rounds its result to an integer.
+
+@node Bands
+@section Bands
+@cindex bands
+
+Each score falls in exactly one of five bands.  Each band covers 70 scores.
+
+@multitable @columnfractions .10 .15 .15 .15
+@headitem Number @tab Band @tab Lowest score @tab Highest score
+@item 1 @tab Poor @tab 1 @tab 70 @c c3l-check: band_range('Poor')[0] => 1 ;; band_range('Poor')[1] => 70
+@item 2 @tab Fair @tab 71 @tab 140 @c c3l-check: band_range('Fair')[0] => 71 ;; band_range('Fair')[1] => 140
+@item 3 @tab Average @tab 141 @tab 210 @c c3l-check: band_range('Average')[0] => 141 ;; band_range('Average')[1] => 210
+@item 4 @tab Good @tab 211 @tab 280 @c c3l-check: band_range('Good')[0] => 211 ;; band_range('Good')[1] => 280
+@item 5 @tab Excellent @tab 281 @tab 350 @c c3l-check: band_range('Excellent')[0] => 281 ;; band_range('Excellent')[1] => 350
+@end multitable
+
+The band names and their ranges are normative.  The descriptions below come from the original
+proposal and are guidance for raters only.
+
+@table @asis
+@item Poor
+Significant flaws, low satisfaction, font hurt brain, possibly made you question life choices.
+@item Fair
+Below average, full of errors, yet still weirdly charming, like a movie so bad it is good.
+@item Average
+Meets basic expectations, neutral satisfaction, the oatmeal of ratings: filling but forgettable.
+@item Good
+Exceeds expectations, genuinely enjoyable, would probably recommend but might not remember it
+exists.
+@item Excellent
+Superior quality, outstanding performance, made you feel like you discovered gravity or invented
+your own complex rating system.
+@end table
+
+@node Finding the Band
+@section Finding the band
+
+To find the band of a score @var{W}:
+
+@enumerate
+@item
+Let @var{n} be @var{W} ÷ 70, rounded up to the nearest integer.
+@item
+Return the band whose number in the band table is @var{n}.
+@end enumerate
+
+@subsubheading Example: band boundaries
+
+70 ÷ 70 is exactly 1, so 70 is Poor. @c c3l-check: band(70) => Poor
+71 ÷ 70 is a little more than 1 and goes up to 2, so 71 is Fair. @c c3l-check: band(71) => Fair
+In the same way 140 is Fair and 141 is Average, @c c3l-check: band(140) => Fair ;; band(141) => Average
+210 is Average and 211 is Good, @c c3l-check: band(210) => Average ;; band(211) => Good
+and 280 is Good and 281 is Excellent. @c c3l-check: band(280) => Good ;; band(281) => Excellent
+
+@node Entering a Score
+@chapter Entering a score
+
+@menu
+* Input Methods::
+* The Quiz::
+@end menu
+
+@node Input Methods
+@section Input methods
+
+A rater can enter a score in three ways:
+
+@table @asis
+@item Number input
+The rater types the score as a number.
+@item Slider
+The rater drags a control along a track that runs from 1 to 350.
+@item Incremental selector
+The rater moves the score up or down in fixed steps, for example with plus and minus buttons.
+@end table
+
+Whichever method is used, the value that an input control hands on MUST be a C3L score as defined
+in @ref{Valid Scores}.  In particular:
+
+@itemize @bullet
+@item
+A number input MUST NOT accept 0, a number greater than 350, a negative number, or a number with a
+fractional part.  It MUST NOT quietly change such an entry into a valid score; the rater has to
+correct it.
+@item
+A slider MUST have a lowest position of 1, a highest position of 350, and a step of 1.
+@item
+An incremental selector MUST move in whole-number steps, MUST NOT go below 1 and MUST NOT go above
+350.
+@end itemize
+
+An input control SHOULD show the band of the current score, and MAY show the five bands as labeled
+segments of the track.
+
+@node The Quiz
+@section The quiz
+
+@emph{This section is non-normative.}
+
+The original proposal offers five questions to help a rater settle on a score:
+
+@enumerate
+@item
+@strong{Story development.}  Did the plot unfold gracefully or trip over itself?
+@item
+@strong{Character depth.}  Were they cardboard cutouts or oddly relatable human beings?
+@item
+@strong{Pacing.}  Was it a sprint, a marathon, or a belly-crawl over glass?
+@item
+@strong{Originality.}  Did this break new ground, or was it a pile of tropes?
+@item
+@strong{Overall enjoyment.}  Would you repeat it voluntarily or under duress?
+@end enumerate
+
+The questions have no point weights, and no calculation turns the answers into a score.  They are
+there to make the rater think.  The score is still whatever the rater says it is.
+
+@node Serialization
+@chapter Serialization
+
+A C3L score is written as text in the form @code{267/350}: the score, a slash, and 350.
+
+@menu
+* Serializing::
+* Parsing::
+* Grammar::
+@end menu
+
+@node Serializing
+@section Serializing
+@cindex serializing
+
+To serialize a C3L score @var{W}:
+
+@enumerate
+@item
+Let @var{digits} be @var{W} in base ten, using ASCII digits, with no leading zeros, no sign and no
+decimal point.
+@item
+Return the concatenation of @var{digits}, U+002F (/), and @code{350}.
+@end enumerate
+
+A program that writes C3L scores as text MUST produce exactly this output.  It MUST NOT add
+spaces, pad the number with zeros, or use any denominator other than 350.
+
+@node Parsing
+@section Parsing
+@cindex parsing
+
+To parse a C3L score from a string @var{input}:
+
+@enumerate
+@item
+If @var{input} does not contain exactly one U+002F (/) code point, return failure.
+@item
+Let @var{numerator} be the part of @var{input} before the U+002F (/), and let @var{denominator} be
+the part after it.
+@item
+If @var{denominator} is not exactly @code{350}, return failure.
+@item
+If @var{numerator} is the empty string, or contains a code point that is not an ASCII digit,
+return failure.
+@item
+If the first code point of @var{numerator} is U+0030 (0), return failure.
+@item
+If @var{numerator} is more than three code points long, return failure.
+@item
+Let @var{value} be @var{numerator} interpreted as a base-ten integer.
+@item
+If @var{value} is greater than 350, return failure.
+@item
+Return @var{value}.
+@end enumerate
+
+A parser MUST return failure for every string that this algorithm fails on.  It MUST NOT trim
+whitespace, accept other digits, or repair the input in any other way.
+
+@quotation Note
+The check for a leading U+0030 (0) rejects both @code{0/350} and numbers with leading zeros such
+as @code{0267/350}.  Because the denominator has to match @code{350} exactly, @code{267/5},
+@code{267/0350} and @code{267/350.0} all fail.
+@end quotation
+
+@subsubheading Example: parsing results
+
+@multitable @columnfractions .20 .12 .40
+@headitem Input @tab Result @tab Why
+@item @code{267/350} @tab 267 @tab @c c3l-check: parse('267/350') => 267
+@item @code{1/350} @tab 1 @tab @c c3l-check: parse('1/350') => 1
+@item @code{350/350} @tab 350 @tab @c c3l-check: parse('350/350') => 350
+@item @code{0/350} @tab failure @tab 0 is not a score @c c3l-check: parse_result('0/350') => failure
+@item @code{0267/350} @tab failure @tab Leading zero @c c3l-check: parse_result('0267/350') => failure
+@item @code{351/350} @tab failure @tab Greater than 350 @c c3l-check: parse_result('351/350') => failure
+@item @code{267/100} @tab failure @tab Denominator is not 350 @c c3l-check: parse_result('267/100') => failure
+@item @code{267} @tab failure @tab No slash @c c3l-check: parse_result('267') => failure
+@item @code{267 / 350} @tab failure @tab Spaces @c c3l-check: parse_result('267 / 350') => failure
+@item @code{267.0/350} @tab failure @tab Decimal point @c c3l-check: parse_result('267.0/350') => failure
+@end multitable
+
+@node Grammar
+@section Grammar
+@cindex grammar
+@cindex ABNF
+
+@emph{This section is non-normative.}
+
+The grammar below, in the ABNF of RFC 5234, describes the same strings as the parsing algorithm.
+It matches exactly the 350 strings from @code{1/350} to @code{350/350}, and no other string. @c c3l-check: MAX_SCORE => 350
+It uses only numeric character values, so letter case plays no part.  @code{DIGIT} is the core
+rule of RFC 5234 appendix B.1: @code{%x30-39}.
+
+@verbatim
+; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; Matches exactly the 350 strings "1/350" through "350/350".
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39
+@end verbatim
+
+If the grammar and the algorithm ever disagree, the algorithm is the definition.  A standalone
+copy of the grammar is @file{grammar/c3l.abnf} in the repository, and a test checks that it is
+identical to the block above.
+
+@node Aggregation
+@chapter Aggregation
+@cindex aggregation
+
+Several scores for the same thing are combined into one by taking their mean.
+
+To aggregate a list of scores @var{scores}:
+
+@enumerate
+@item
+If @var{scores} is empty, return failure.
+@item
+Let @var{sum} be the sum of the items in @var{scores}.
+@item
+Let @var{count} be the number of items in @var{scores}.
+@item
+Return @var{sum} ÷ @var{count}, rounded.
+@end enumerate
+
+The result of this algorithm is a C3L score.  A program MUST NOT present an aggregate as a C3L
+score with a fractional part: there is no @code{273.5/350}.
+
+The mean MUST be rounded once, after the division.  A program SHOULD aggregate the original
+scores, because an aggregate of aggregates can differ from the aggregate of the scores behind
+them.
+
+@subsubheading Example: aggregates
+
+The mean of 267 and 280 is 273.5, which lands exactly on a half and goes up: the aggregate is
+274. @c c3l-check: aggregate([267, 280]) => 274
+
+The mean of 70 and 71 is 70.5, so the aggregate is 71. @c c3l-check: aggregate([70, 71]) => 71
+One Poor score and one Fair score aggregate to Fair. @c c3l-check: band(70) => Poor ;; band(71) => Fair ;; band(aggregate([70, 71])) => Fair
+
+The mean of 267, 300 and 141 is exactly 236. @c c3l-check: aggregate([267, 300, 141]) => 236
+
+@node Conversion
+@chapter Conversion
+@cindex conversion
+
+@menu
+* To a Reference Scale::
+* From a Reference Scale::
+* Common Reference Scales::
+@end menu
+
+@node To a Reference Scale
+@section To a reference scale
+
+To convert a score @var{W} to a reference scale, given the maximum @var{M} of the scale:
+
+@enumerate
+@item
+If @var{M} is not greater than 0, return failure.
+@item
+Return @var{W} × @var{M} ÷ 350.
+@end enumerate
+
+The result is a value on the reference scale, not a C3L score, so it can have decimals.  The
+algorithm itself does not round.  A program that shows the result with a fixed number of decimals
+MUST round at the last decimal shown, with exact halves going up.
+
+@var{W} ÷ 350 is the score normalized to the range 0 to 1.  The original proposal calls it
+@var{p}.
+
+@node From a Reference Scale
+@section From a reference scale
+
+To convert a value @var{S} from a reference scale, given the maximum @var{M} of the scale:
+
+@enumerate
+@item
+If @var{M} is not greater than 0, return failure.
+@item
+If @var{S} is less than 0 or greater than @var{M}, return failure.
+@item
+Let @var{W} be 350 × (@var{S} ÷ @var{M}), rounded.
+@item
+If @var{W} is less than 1, set @var{W} to 1.
+@item
+Return @var{W}.
+@end enumerate
+
+The result is always a C3L score.  The floor of 1 in step 4 exists because a reference scale can
+hold 0 and C3L cannot.
+
+@subsubheading Example: converting from another scale
+
+7.5 on a 10-point scale is 350 × 0.75 = 262.5, which goes up to 263. @c c3l-check: from_scale('7.5', 10) => 263
+0 stars on a 5-star scale is 350 × 0 = 0, which is raised to 1. @c c3l-check: from_scale(0, 5) => 1
+
+@node Common Reference Scales
+@section Common reference scales
+
+The table below applies the two algorithms above to six common scales.  The last column converts
+a score of 267 and shows two decimals.
+
+@multitable @columnfractions .28 .06 .24 .24 .10
+@headitem Scale @tab @var{M} @tab From C3L @tab To C3L, before rounding @tab 267 is
+@item 5-star @tab 5 @tab @var{W} ÷ 70 @tab 70 × @var{S} @tab 3.81 @c c3l-check: to_fixed(to_scale(267, 5), 2) => 3.81
+@item 10-point (IMDb-style) @tab 10 @tab @var{W} ÷ 35 @tab 35 × @var{S} @tab 7.63 @c c3l-check: to_fixed(to_scale(267, 10), 2) => 7.63
+@item 100-point (Metacritic-style) @tab 100 @tab @var{W} ÷ 3.5 @tab 3.5 × @var{S} @tab 76.29 @c c3l-check: to_fixed(to_scale(267, 100), 2) => 76.29
+@item Percentage @tab 100 @tab @var{W} ÷ 3.5, with a percent sign @tab 3.5 × @var{S} @tab 76.29% @c c3l-check: to_fixed(to_scale(267, 100), 2) => 76.29
+@item 4.0 scale (GPA-style) @tab 4 @tab @var{W} ÷ 87.5 @tab 87.5 × @var{S} @tab 3.05 @c c3l-check: to_fixed(to_scale(267, 4), 2) => 3.05
+@item 3-star @tab 3 @tab 3 × @var{W} ÷ 350 @tab 350 × @var{S} ÷ 3 @tab 2.29 @c c3l-check: to_fixed(to_scale(267, 3), 2) => 2.29
+@end multitable
+
+@node Rounded Variants
+@chapter Rounded variants
+
+Most sites that show stars show them in fixed steps.  This chapter defines four common displays.
+Each takes a score @var{W} and returns a value on a reference scale.
+
+@menu
+* Half-stars::
+* Quarter-stars::
+* Ten-point::
+* Hundred-point::
+@end menu
+
+@node Half-stars
+@section 5-star with half-stars
+
+To find the half-star value of a score @var{W}:
+
+@enumerate
+@item
+Let @var{stars} be @var{W} ÷ 70.
+@item
+Return (@var{stars} × 2, rounded) ÷ 2.
+@end enumerate
+
+The result is one of 0, 0.5, 1.0 and so on up to 5.0.
+
+Scores from 1 to 17 have a half-star value of 0. @c c3l-check: max(w for w in range(1, 351) if half_stars(w) == 0) => 17
+That 0 is a value on the 5-star scale.  It is not a C3L score, and converting it back gives 1. @c c3l-check: from_scale(0, 5) => 1
+
+@node Quarter-stars
+@section 5-star with quarter-stars
+
+This is the StoryGraph-style display: steps of 0.25, a lowest value of 0.25 and a highest value of
+5.00.
+
+To find the quarter-star value of a score @var{W}:
+
+@enumerate
+@item
+Let @var{stars} be @var{W} ÷ 70.
+@item
+Let @var{quarters} be (@var{stars} × 4, rounded) ÷ 4.
+@item
+If @var{quarters} is less than 0.25, set @var{quarters} to 0.25.
+@item
+If @var{quarters} is greater than 5.00, set @var{quarters} to 5.00.
+@item
+Return @var{quarters}.
+@end enumerate
+
+The clamp in step 3 only changes the result for scores from 1 @c c3l-check: min(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0) => 1
+to 8, @c c3l-check: max(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0) => 8
+which would otherwise come out as 0.00.  A score of 9 already reaches 0.25 by rounding. @c c3l-check: to_fixed(quarter_stars(9), 2) => 0.25
+The clamp in step 4 never changes the result, because the highest score, 350, is exactly 5.00. @c c3l-check: to_fixed(quarter_stars(350), 2) => 5.00
+
+Converting a quarter-star value back with the conversion from a reference scale does not always
+give a score in the starting band.  Of the 350 scores, 32 @c c3l-check: len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)]) => 32
+come back one band lower:
+71 @c c3l-check: min(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w)) => 71
+to 78, @c c3l-check: max(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w)) => 78
+141 @c c3l-check: min(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w)) => 141
+to 148, @c c3l-check: max(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w)) => 148
+211 @c c3l-check: min(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w)) => 211
+to 218 @c c3l-check: max(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w)) => 218
+and 281 @c c3l-check: min(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)) => 281
+to 288. @c c3l-check: max(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)) => 288
+These are the first eight scores of the Fair, Average, Good and Excellent bands.  No score comes
+back in a higher band, and none moves by more than one band.  A program that needs the band has to
+keep the score itself, not a rounded display of it.
+
+@node Ten-point
+@section 10-point with one decimal
+
+To find the one-decimal 10-point value of a score @var{W}:
+
+@enumerate
+@item
+Let @var{points} be @var{W} ÷ 35.
+@item
+Return (@var{points} × 10, rounded) ÷ 10.
+@end enumerate
+
+@node Hundred-point
+@section 100-point integer
+
+To find the integer 100-point value of a score @var{W}:
+
+@enumerate
+@item
+Let @var{points} be @var{W} ÷ 3.5.
+@item
+Return @var{points}, rounded.
+@end enumerate
+
+For an integer @var{W}, none of the four variants in this chapter ever has to round an exact half.
+The rule that halves go up only decides results in @ref{Aggregation} and
+@ref{From a Reference Scale}.
+
+@node Programming Interface
+@chapter Programming interface
+
+This chapter defines the interface @code{C3LScore} for environments that use Web IDL, such as
+JavaScript.  It adds no new rules: each member is defined by the algorithm it names.  An
+implementation that exposes this interface MUST follow this chapter.  Other implementations are
+not required to expose it.
+
+@verbatim
+enum BandName { "Poor", "Fair", "Average", "Good", "Excellent" };
+
+[Exposed=*]
+interface C3LScore {
+  constructor(any score);
+
+  readonly attribute unsigned short value;
+  readonly attribute BandName band;
+  readonly attribute double halfStars;
+  readonly attribute double quarterStars;
+  readonly attribute double tenPoint;
+  readonly attribute unsigned short hundredPoint;
+
+  static C3LScore parse(DOMString input);
+  static C3LScore aggregate(sequence<C3LScore> scores);
+  static C3LScore fromScale(double value, double max);
+
+  double toScale(double max);
+
+  stringifier;
+};
+@end verbatim
+
+A standalone copy of the IDL is @file{idl/c3l.webidl} in the repository, and a test checks that it
+is identical to the block above.
+
+An object of this interface always holds a C3L score.  No operation produces an object with a
+value that is not one.  Every failure described below is a thrown exception, never a return value.
+
+@menu
+* Errors::
+* Members::
+@end menu
+
+@node Errors
+@section Errors
+
+The interface throws three kinds of exception:
+
+@itemize @bullet
+@item
+A @code{TypeError} when an argument is not of the type that the member needs.
+@item
+A @code{RangeError} when an argument has the right type but is not an allowed value: a number that
+is not a valid C3L score, a scale maximum that is not greater than 0, or a value outside its
+scale.
+@item
+A @code{SyntaxError} exception when a string is not a conforming C3L string.
+@end itemize
+
+@node Members
+@section Members
+
+@deftypefn Constructor {} C3LScore (any @var{score})
+@enumerate
+@item
+If @var{score} is not a Number, throw a @code{TypeError}.
+@item
+If @var{score} is not an integer from 1 to 350, throw a @code{RangeError}.  In particular, NaN,
+the infinities, 0, 351 and any number with a fractional part are not scores.  The value is not
+rounded or converted.
+@item
+Set the @code{value} of this object to @var{score}.
+@end enumerate
+
+A string such as @code{267} is not a Number and is not converted.
+@end deftypefn
+
+@deftypecv Attribute C3LScore {unsigned short} value
+The C3L score that the object holds.
+@end deftypecv
+
+@deftypecv Attribute C3LScore BandName band
+The result of finding the band of @code{value}, as one of the five strings of @code{BandName}.
+@end deftypecv
+
+@deftypecv Attribute C3LScore double halfStars
+The half-star value of @code{value}.
+@end deftypecv
+
+@deftypecv Attribute C3LScore double quarterStars
+The quarter-star value of @code{value}.
+@end deftypecv
+
+@deftypecv Attribute C3LScore double tenPoint
+The one-decimal 10-point value of @code{value}.
+@end deftypecv
+
+@deftypecv Attribute C3LScore {unsigned short} hundredPoint
+The integer 100-point value of @code{value}.
+@end deftypecv
+
+@deftypefn {Static method} C3LScore parse (DOMString @var{input})
+@enumerate
+@item
+Let @var{result} be the result of parsing a C3L score from @var{input}.
+@item
+If @var{result} is failure, throw a @code{SyntaxError} exception.
+@item
+Return a new @code{C3LScore} whose @code{value} is @var{result}.
+@end enumerate
+@end deftypefn
+
+@deftypefn {Static method} C3LScore aggregate (sequence<C3LScore> @var{scores})
+@enumerate
+@item
+Let @var{result} be the result of aggregating the @code{value} of each item of @var{scores}.
+@item
+If @var{result} is failure, throw a @code{RangeError}.
+@item
+Return a new @code{C3LScore} whose @code{value} is @var{result}.
+@end enumerate
+
+A @code{TypeError} is thrown, by the conversion of the argument, for an item that is not a
+@code{C3LScore}.  Plain numbers are aggregated by constructing a @code{C3LScore} from each.
+@end deftypefn
+
+@deftypefn Method double toScale (double @var{max})
+@enumerate
+@item
+Let @var{result} be the result of converting the @code{value} to a reference scale, given
+@var{max}.
+@item
+If @var{result} is failure, throw a @code{RangeError}.
+@item
+Return @var{result}.
+@end enumerate
+
+The result is not rounded to decimals.  @var{max} is a @code{double}, so a @code{TypeError} is
+thrown for NaN and the infinities.
+@end deftypefn
+
+@deftypefn {Static method} C3LScore fromScale (double @var{value}, double @var{max})
+@enumerate
+@item
+Let @var{result} be the result of converting @var{value} from a reference scale, given @var{max}.
+@item
+If @var{result} is failure, throw a @code{RangeError}.
+@item
+Return a new @code{C3LScore} whose @code{value} is @var{result}.
+@end enumerate
+
+@var{value} and @var{max} are @code{double} values, so a @code{TypeError} is thrown for NaN and
+the infinities.  Each is read as the shortest decimal that gives back the same @code{double}, which
+is what ToString gives: 0.25 means exactly 1/4, not the binary value nearest to it.
+@end deftypefn
+
+The three attributes that hold decimals are the @code{double} nearest to the exact result of the
+named algorithm.  The exact result and the displayed digits are still the ones the algorithm
+gives: for example, the @code{double} nearest to 7.6 is shown as 7.6.
+
+The stringification behavior of @code{C3LScore} returns the result of serializing @code{value}.
+
+A @code{double} cannot hold every exact result of @code{toScale()}.  A program that shows a fixed
+number of decimals, and has to round an exact half at the last decimal, needs the exact fraction
+from @ref{To a Reference Scale} and not the @code{double}.
+
+@subsubheading Example: using the interface
+
+@code{new C3LScore(267)} has a @code{value} of 267, a @code{band} of "@code{Good}", @c c3l-check: band(267) => Good
+and a @code{hundredPoint} of 76. @c c3l-check: hundred_point(267) => 76
+Its @code{quarterStars} is 3.75, @c c3l-check: to_fixed(quarter_stars(267), 2) => 3.75
+and converting it to a string gives "@code{267/350}". @c c3l-check: serialize(267) => 267/350
+
+@code{C3LScore.parse("267/350")} returns an object equal to that one.
+@code{C3LScore.parse("0267/350")} throws a @code{SyntaxError} exception.
+@code{new C3LScore(0)} and @code{new C3LScore(267.5)} throw a @code{RangeError}, and
+@code{new C3LScore("267")} throws a @code{TypeError}.
+
+@code{C3LScore.fromScale(7.5, 10).value} is 263. @c c3l-check: from_scale('7.5', 10) => 263
+
+@node Worked Examples
+@chapter Worked examples
+
+@emph{This chapter is non-normative.}
+
+@menu
+* A Score of 267::
+* Coming Back::
+* The Bottom of the Scale::
+* Aggregates on a Half::
+@end menu
+
+@node A Score of 267
+@section A score of 267
+
+Take a score of 267.
+
+@itemize @bullet
+@item
+It is a valid score: an integer from 1 to 350.
+@item
+267 ÷ 70 is about 3.81, which goes up to 4, so its band is number 4, Good @c c3l-check: band(267) => Good
+(211 to 280). @c c3l-check: band_range('Good')[0] => 211 ;; band_range('Good')[1] => 280
+@item
+It serializes as "@code{267/350}". @c c3l-check: serialize(267) => 267/350
+@end itemize
+
+On the common reference scales, to two decimals:
+
+@itemize @bullet
+@item
+5-star: 267 ÷ 70 = 3.81 @c c3l-check: to_fixed(to_scale(267, 5), 2) => 3.81
+@item
+10-point: 267 ÷ 35 = 7.63 @c c3l-check: to_fixed(to_scale(267, 10), 2) => 7.63
+@item
+100-point: 267 ÷ 3.5 = 76.29 @c c3l-check: to_fixed(to_scale(267, 100), 2) => 76.29
+@item
+4.0 scale: 267 ÷ 87.5 = 3.05 @c c3l-check: to_fixed(to_scale(267, 4), 2) => 3.05
+@item
+3-star: 3 × 267 ÷ 350 = 2.29 @c c3l-check: to_fixed(to_scale(267, 3), 2) => 2.29
+@end itemize
+
+The rounded variants:
+
+@itemize @bullet
+@item
+Raw 5-star value: 267 ÷ 70 ≈ 3.8143 @c c3l-check: to_fixed(to_scale(267, 5), 4) => 3.8143
+@item
+Half-stars: 2 × the raw value ≈ 7.6286, @c c3l-check: to_fixed(to_scale(267, 5) * 2, 4) => 7.6286
+which rounds to 8, @c c3l-check: round_half_up(to_scale(267, 5) * 2) => 8
+and 8 ÷ 2 = 4.0 @c c3l-check: to_fixed(half_stars(267), 1) => 4.0
+@item
+Quarter-stars: 4 × the raw value ≈ 15.2571, @c c3l-check: to_fixed(to_scale(267, 5) * 4, 4) => 15.2571
+which rounds to 15, @c c3l-check: round_half_up(to_scale(267, 5) * 4) => 15
+and 15 ÷ 4 = 3.75 @c c3l-check: to_fixed(quarter_stars(267), 2) => 3.75
+@item
+10-point with one decimal: 267 ÷ 35 ≈ 7.6286, @c c3l-check: to_fixed(to_scale(267, 10), 4) => 7.6286
+shown as 7.6 @c c3l-check: to_fixed(ten_point(267), 1) => 7.6
+@item
+100-point integer: 267 ÷ 3.5 ≈ 76.2857, @c c3l-check: to_fixed(to_scale(267, 100), 4) => 76.2857
+shown as 76 @c c3l-check: hundred_point(267) => 76
+@end itemize
+
+@node Coming Back
+@section Coming back from another scale
+
+Rounded displays lose information, so a round trip does not always return the starting score.
+
+@itemize @bullet
+@item
+7.5 out of 10 converts to 350 × 0.75 = 262.5, which is 263. @c c3l-check: from_scale('7.5', 10) => 263
+@item
+267 shows as 3.75 quarter-stars. @c c3l-check: to_fixed(quarter_stars(267), 2) => 3.75
+Converting 3.75 stars back gives 350 × 0.75 = 262.5, which is 263, @c c3l-check: from_scale(quarter_stars(267), 5) => 263
+not 267.  Both are Good. @c c3l-check: band(from_scale(quarter_stars(267), 5)) => Good
+@item
+71 is Fair and shows as 1.00 quarter-stars. @c c3l-check: band(71) => Fair ;; to_fixed(quarter_stars(71), 2) => 1.00
+Converting 1 star back gives 70, which is Poor. @c c3l-check: from_scale(quarter_stars(71), 5) => 70 ;; band(from_scale(quarter_stars(71), 5)) => Poor
+A quarter-star round trip lowers the band for 32 @c c3l-check: len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)]) => 32
+of the 350 scores; see the note in @ref{Quarter-stars}.
+@item
+267 shows as 4.0 half-stars. @c c3l-check: to_fixed(half_stars(267), 1) => 4.0
+Converting 4 stars back gives 280. @c c3l-check: from_scale(half_stars(267), 5) => 280
+@item
+267 shows as 76 out of 100. @c c3l-check: hundred_point(267) => 76
+Converting 76 back gives 266. @c c3l-check: from_scale(hundred_point(267), 100) => 266
+@end itemize
+
+@node The Bottom of the Scale
+@section The bottom of the scale
+
+@itemize @bullet
+@item
+A score of 5 is 5 ÷ 70 ≈ 0.0714 stars. @c c3l-check: to_fixed(to_scale(5, 5), 4) => 0.0714
+Rounded to quarter-stars that is 0.00, and the clamp raises it to 0.25. @c c3l-check: to_fixed(quarter_stars(5), 2) => 0.25
+The same happens for every score from 1 to 8.
+@item
+Converting 0.25 stars back gives 350 × 0.05 = 17.5, which is 18. @c c3l-check: from_scale('0.25', 5) => 18
+@item
+Converting 0 on any reference scale gives 1, never 0. @c c3l-check: from_scale(0, 100) => 1
+@end itemize
+
+@node Aggregates on a Half
+@section Aggregates on a half
+
+@itemize @bullet
+@item
+267 and 280: mean 273.5, aggregate 274. @c c3l-check: aggregate([267, 280]) => 274
+@item
+1 and 2: mean 1.5, aggregate 2. @c c3l-check: aggregate([1, 2]) => 2
+@item
+262 and 263: mean 262.5, aggregate 263. @c c3l-check: aggregate([262, 263]) => 263
+@item
+1 and 350: mean 175.5, aggregate 176. @c c3l-check: aggregate([1, 350]) => 176
+@end itemize
+
+@node Conformance Classes
+@chapter Conformance classes
+
+This manual defines requirements for four kinds of thing.
+
+@table @asis
+@item Conforming C3L score
+A value that meets the requirements of @ref{Valid Scores}.
+@item Conforming C3L string
+A string for which the parsing algorithm does not return failure.
+@item Conforming C3L producer
+A program that writes scores as text.  Everything it writes as a score MUST be a conforming C3L
+string, produced as described in @ref{Serializing}.  If it offers input controls, they MUST meet
+the requirements of @ref{Input Methods}.
+@item Conforming C3L processor
+A program that reads, combines or converts scores.  It MUST parse as described in @ref{Parsing},
+aggregate as described in @ref{Aggregation}, and convert as described in @ref{Conversion} and
+@ref{Rounded Variants}, for each of those operations that it supports.  It MUST round as defined in
+@ref{Terminology} wherever those sections say "rounded".
+@end table
+
+A program MAY implement the algorithms in this manual in any way, as long as the results are the
+same as the results of the algorithms as written.
+
+A reference implementation in Python, with tests for every example in this manual, is in the
+@uref{https://github.com/WPTK/C3L, WPTK/C3L repository}.
+
+@node Index
+@unnumbered Index
+
+@printindex cp
+
+@bye

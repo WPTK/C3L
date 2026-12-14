@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="serialize">
+  <title>Serialize a C3L score</title>
+  <shortdesc>Write a score as text in the form <codeph>267/350</codeph>.</shortdesc>
+  <taskbody>
+    <context>To serialize a C3L score <varname>W</varname>:</context>
+    <steps>
+      <step><cmd>Let <varname>digits</varname> be <varname>W</varname> in base ten, using ASCII
+      digits, with no leading zeros, no sign and no decimal point.</cmd></step>
+      <step><cmd>Return the concatenation of <varname>digits</varname>, U+002F (/), and
+      <codeph>350</codeph>.</cmd></step>
+    </steps>
+    <example>
+      <p>The score <?c3l-check band_range('Good')[1]?><ph>280</ph> serializes as
+      <?c3l-check serialize(280)?><codeph>280/350</codeph>.</p>
+    </example>
+  </taskbody>
+</task>

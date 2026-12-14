@@ -46,7 +46,7 @@ def parse_result(text):
 
 
 NAMESPACE = {name: getattr(c3l, name) for name in c3l.__all__}
-NAMESPACE.update(parse_result=parse_result, max=max, min=min, range=range)
+NAMESPACE.update(parse_result=parse_result, max=max, min=min, range=range, len=len)
 
 
 def evaluate(expression):
@@ -143,6 +143,36 @@ PEP_SUBSTITUTIONS = {
     "from-h267": "from_scale(half_stars(267), 5)",
     "from-h100": "from_scale(hundred_point(267), 100)",
     "band-from-q267": "band(from_scale(quarter_stars(267), 5))",
+    "rt-count": (
+        "len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])"
+    ),
+    "q71": "to_fixed(quarter_stars(71), 2)",
+    "from-q71": "from_scale(quarter_stars(71), 5)",
+    "band-from-q71": "band(from_scale(quarter_stars(71), 5))",
+    "rt-lo1": (
+        "min(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))"
+    ),
+    "rt-hi1": (
+        "max(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))"
+    ),
+    "rt-lo2": (
+        "min(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))"
+    ),
+    "rt-hi2": (
+        "max(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))"
+    ),
+    "rt-lo3": (
+        "min(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))"
+    ),
+    "rt-hi3": (
+        "max(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))"
+    ),
+    "rt-lo4": (
+        "min(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))"
+    ),
+    "rt-hi4": (
+        "max(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))"
+    ),
     "sc5": "to_fixed(to_scale(267, 5), 2)",
     "sc10": "to_fixed(to_scale(267, 10), 2)",
     "sc100": "to_fixed(to_scale(267, 100), 2)",
