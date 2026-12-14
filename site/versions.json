@@ -846,5 +846,181 @@
     "repo": "formal/smt",
     "tree": true,
     "about": "Each fact as an unsatisfiable query for Z3"
+  },
+  {
+    "name": "Lookup table",
+    "format": "CSV and regex",
+    "site": null,
+    "repo": "media/table",
+    "tree": true,
+    "about": "All 350 scores, and one regular expression tested in three engines"
+  },
+  {
+    "name": "State machine",
+    "format": "Graphviz",
+    "site": null,
+    "repo": "media/fsm",
+    "tree": true,
+    "about": "The strict parser as a finite automaton"
+  },
+  {
+    "name": "Calculator",
+    "format": "HTML and CSS",
+    "site": null,
+    "repo": "media/html-css",
+    "tree": true,
+    "about": "A calculator with no script"
+  },
+  {
+    "name": "Conversion chart",
+    "format": "SVG and PDF",
+    "site": null,
+    "repo": "media/chart",
+    "tree": true,
+    "about": "A printable one-page chart with aligned rulers"
+  },
+  {
+    "name": "QR code",
+    "format": "QR",
+    "site": null,
+    "repo": "media/qr",
+    "tree": true,
+    "about": "The serialization as a QR payload, encoded and read back"
+  },
+  {
+    "name": "Sheet music",
+    "format": "LilyPond",
+    "site": null,
+    "repo": "media/music",
+    "tree": true,
+    "about": "A score for a score: the band as a pitch"
+  },
+  {
+    "name": "Slider",
+    "format": "OpenSCAD",
+    "site": null,
+    "repo": "media/openscad",
+    "tree": true,
+    "about": "A 3D model of a 350-tick ruler with a marker"
+  },
+  {
+    "name": "Unit definitions",
+    "format": "GNU units",
+    "site": null,
+    "repo": "media/units",
+    "tree": true,
+    "about": "The linear conversions as a units file"
+  },
+  {
+    "name": "Font",
+    "format": "OpenType",
+    "site": null,
+    "repo": "media/font",
+    "tree": true,
+    "about": "A font whose ligatures turn the serialization into stars"
+  },
+  {
+    "name": "Programs",
+    "format": "Brainfuck, Shakespeare, INTERCAL",
+    "site": null,
+    "repo": "media/esolang",
+    "tree": true,
+    "about": "Three programs that print the band"
+  },
+  {
+    "name": "Implementation",
+    "format": "Ada",
+    "site": null,
+    "repo": "classic/ada",
+    "tree": true,
+    "about": "A range type holds the score"
+  },
+  {
+    "name": "Implementation",
+    "format": "Pascal",
+    "site": null,
+    "repo": "classic/pascal",
+    "tree": true,
+    "about": "Free Pascal unit with a subrange type"
+  },
+  {
+    "name": "Implementation",
+    "format": "ALGOL 68",
+    "site": null,
+    "repo": "classic/algol68",
+    "tree": true,
+    "about": "For Algol 68 Genie"
+  },
+  {
+    "name": "Implementation",
+    "format": "REXX",
+    "site": null,
+    "repo": "classic/rexx",
+    "tree": true,
+    "about": "For Regina REXX"
+  },
+  {
+    "name": "Implementation",
+    "format": "Erlang",
+    "site": null,
+    "repo": "classic/erlang",
+    "tree": true,
+    "about": "Binary pattern matching for the parser"
+  },
+  {
+    "name": "Implementation",
+    "format": "Elixir",
+    "site": null,
+    "repo": "classic/elixir",
+    "tree": true,
+    "about": "An Elixir module"
+  },
+  {
+    "name": "Implementation",
+    "format": "jq",
+    "site": null,
+    "repo": "classic/jq",
+    "tree": true,
+    "about": "A jq library that reads the vectors directly"
+  },
+  {
+    "name": "Implementation",
+    "format": "Nix",
+    "site": null,
+    "repo": "classic/nix",
+    "tree": true,
+    "about": "The scale as pure Nix functions"
+  },
+  {
+    "name": "Implementation",
+    "format": "WebAssembly",
+    "site": null,
+    "repo": "classic/wat",
+    "tree": true,
+    "about": "The integer functions in WebAssembly text format"
+  },
+  {
+    "name": "Implementation",
+    "format": "x86-64 assembly",
+    "site": null,
+    "repo": "classic/nasm",
+    "tree": true,
+    "about": "NASM routines with a C driver"
+  },
+  {
+    "name": "Circuit",
+    "format": "VHDL",
+    "site": null,
+    "repo": "classic/vhdl",
+    "tree": true,
+    "about": "A combinational band decoder, simulated with GHDL"
+  },
+  {
+    "name": "Circuit",
+    "format": "Verilog",
+    "site": null,
+    "repo": "classic/verilog",
+    "tree": true,
+    "about": "The same circuit, simulated with Icarus Verilog"
   }
 ]

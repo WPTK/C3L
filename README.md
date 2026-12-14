@@ -119,6 +119,28 @@ the index page at <https://wptk.github.io/C3L/>.
 | Proofs | Isabelle/HOL | A checked Isabelle theory | [source](formal/isabelle/C3L.thy) |
 | Verified program | Dafny | Functions with contracts and lemmas, verified by Dafny | [source](formal/dafny/C3L.dfy) |
 | Scripts | SMT-LIB | Each fact as an unsatisfiable query for Z3 | [source](formal/smt) |
+| Lookup table | CSV and regex | All 350 scores, and one regular expression tested in three engines | [source](media/table) |
+| State machine | Graphviz | The strict parser as a finite automaton | [source](media/fsm) |
+| Calculator | HTML and CSS | A calculator with no script | [source](media/html-css) |
+| Conversion chart | SVG and PDF | A printable one-page chart with aligned rulers | [source](media/chart) |
+| QR code | QR | The serialization as a QR payload, encoded and read back | [source](media/qr) |
+| Sheet music | LilyPond | A score for a score: the band as a pitch | [source](media/music) |
+| Slider | OpenSCAD | A 3D model of a 350-tick ruler with a marker | [source](media/openscad) |
+| Unit definitions | GNU units | The linear conversions as a units file | [source](media/units) |
+| Font | OpenType | A font whose ligatures turn the serialization into stars | [source](media/font) |
+| Programs | Brainfuck, Shakespeare, INTERCAL | Three programs that print the band | [source](media/esolang) |
+| Implementation | Ada | A range type holds the score | [source](classic/ada) |
+| Implementation | Pascal | Free Pascal unit with a subrange type | [source](classic/pascal) |
+| Implementation | ALGOL 68 | For Algol 68 Genie | [source](classic/algol68) |
+| Implementation | REXX | For Regina REXX | [source](classic/rexx) |
+| Implementation | Erlang | Binary pattern matching for the parser | [source](classic/erlang) |
+| Implementation | Elixir | An Elixir module | [source](classic/elixir) |
+| Implementation | jq | A jq library that reads the vectors directly | [source](classic/jq) |
+| Implementation | Nix | The scale as pure Nix functions | [source](classic/nix) |
+| Implementation | WebAssembly | The integer functions in WebAssembly text format | [source](classic/wat) |
+| Implementation | x86-64 assembly | NASM routines with a C driver | [source](classic/nasm) |
+| Circuit | VHDL | A combinational band decoder, simulated with GHDL | [source](classic/vhdl) |
+| Circuit | Verilog | The same circuit, simulated with Icarus Verilog | [source](classic/verilog) |
 <!-- versions:end -->
 
 Every number in every document is checked against the reference implementation by the test suite
