@@ -26,12 +26,12 @@ jobs:
           sudo apt-get install -y --no-install-recommends libxml2-utils jing trang protobuf-compiler
       - name: Install buf
         run: |
-          curl -sSfL -o buf https://github.com/bufbuild/buf/releases/latest/download/buf-Linux-x86_64
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 5 -o buf https://github.com/bufbuild/buf/releases/latest/download/buf-Linux-x86_64
           sudo install -m 0755 buf /usr/local/bin/buf
           buf --version
       - name: Install avro-tools
         run: |
-          curl -sSfL -o "$RUNNER_TEMP/avro-tools.jar" https://repo1.maven.org/maven2/org/apache/avro/avro-tools/1.12.0/avro-tools-1.12.0.jar
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 5 -o "$RUNNER_TEMP/avro-tools.jar" https://repo1.maven.org/maven2/org/apache/avro/avro-tools/1.12.0/avro-tools-1.12.0.jar
       - name: Install Python packages
         run: >
           python -m pip install pytest asn1tools pyang lxml fastavro jsonschema
