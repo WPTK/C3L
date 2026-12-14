@@ -1,0 +1,28 @@
+name: mn-debug
+on:
+  push:
+    branches: [fix/metanorma-branding]
+permissions:
+  contents: read
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          docker run --rm -v "$PWD/metanorma:/metanorma" -w /metanorma metanorma/metanorma sh -c '
+            set -x
+            G=$(gem contents metanorma-generic | head -1 | sed "s#/lib/.*##;s#/[^/]*$##")
+            D=$(dirname $(gem contents metanorma-generic | grep "lib/metanorma-generic.rb"))
+            echo "DIR $D"
+            grep -rn "metanorma.yml\|YAML_CONFIG\|Dir.pwd\|CONFIG_FILE" $D | head -20
+            grep -rln "Acme" $D | head
+            find $D -name "boilerplate*" | head
+            cat $(find $D -name "boilerplate*" | head -1) | head -60
+            grep -n "boilerplate" -r $D --include=*.rb | head -20
+            cat $D/../metanorma.yml.example 2>/dev/null | head -60
+          ' 2>&1 | tail -150
+      - run: |
+          docker run --rm -v "$PWD/metanorma:/metanorma" -w /metanorma metanorma/metanorma metanorma compile -t generic -x html c3l.adoc 2>&1 | tail -5
+          grep -o "Acme[^<]\{0,40\}" metanorma/c3l.html | sort | uniq -c | head
+          grep -o "WPTK[^<]\{0,40\}" metanorma/c3l.html | sort | uniq -c | head
