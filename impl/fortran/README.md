@@ -33,6 +33,6 @@ division, which is exact for non-negative operands.
 ## Not covered
 
 `to_scale` is not implemented, because its exact result is a fraction and the module has no
-fraction type. `c3l_from_scale` returns `RANGE` and not a result for a decimal with more than 15 digits
-or more than 4 decimal places in the maximum, so that the products stay inside 64 bits. No vector
+fraction type. `c3l_from_scale` returns `RANGE` and not a result for a decimal with more than 12 digits
+or a value or maximum with more than 4 decimal places, so that the products stay inside 64 bits. No vector
 reaches those limits.

@@ -140,7 +140,7 @@ contains
   end function c3l_aggregate
 
   ! Split a decimal string into sign, mantissa and decimal places. ok is false
-  ! if the text is not a decimal; big is true if it has more than 15 digits.
+  ! if the text is not a decimal; big is true if it has more than 12 digits.
   pure subroutine decimal(text, ok, big, neg, mant, places)
     character(len=*), intent(in) :: text
     logical, intent(out) :: ok, big, neg
@@ -166,7 +166,7 @@ contains
         dot = i
       else if (text(i:i) >= '0' .and. text(i:i) <= '9') then
         digits = digits + 1
-        if (digits <= 15) mant = mant * 10_ik + (iachar(text(i:i)) - iachar('0'))
+        if (digits <= 12) mant = mant * 10_ik + (iachar(text(i:i)) - iachar('0'))
         if (dot /= 0) places = places + 1_ik
       else
         return
@@ -174,7 +174,7 @@ contains
     end do
     if (digits == 0) return
     if (dot /= 0 .and. dot == len(text)) return
-    big = digits > 15
+    big = digits > 12
     ok = .true.
   end subroutine decimal
 
@@ -197,7 +197,7 @@ contains
     text = 'ERR'
     call decimal(value, ok, big, sneg, sm, sd)
     if (.not. ok) return
-    if (big) then
+    if (big .or. sd > 4_ik) then
       text = 'RANGE'
       return
     end if
