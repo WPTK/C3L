@@ -286,6 +286,36 @@ whitespace, accept other digits, or repair the input in any other way.
      - |p-267-decimal|
      - Decimal point
 
+Grammar (non-normative)
+'''''''''''''''''''''''
+
+The grammar below, in the ABNF of :rfc:`5234`, describes the same strings as the parsing algorithm
+in `Parsing`_. It matches exactly the |max-score| strings from ``1/350`` to ``350/350``, and no
+other string. It uses only numeric character values, so letter case plays no part. ``DIGIT`` is the
+core rule of :rfc:`5234` appendix B.1: ``%x30-39``.
+
+::
+
+    ; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+    ; Matches exactly the 350 strings "1/350" through "350/350".
+
+    c3l-string   = score "/" denominator
+
+    denominator  = %x33.35.30                     ; "350"
+
+    score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+    one-digit    = nonzero-digit                  ; 1 to 9
+    two-digit    = nonzero-digit DIGIT            ; 10 to 99
+    low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+    mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+    top-score    = %x33.35.30                     ; 350
+
+    nonzero-digit = %x31-39
+
+If the grammar and the algorithm ever disagree, the algorithm is the definition. A standalone copy
+of the grammar is ``grammar/c3l.abnf`` in the repository.
+
 Aggregation
 -----------
 
@@ -453,6 +483,142 @@ To find the integer 100-point value of a score *W*:
 
    For an integer *W*, none of the four variants in this section ever has to round an exact half.
    The rule that halves go up only decides results in `Aggregation`_ and `From a reference scale`_.
+
+Programming interface
+---------------------
+
+This section defines the interface ``C3LScore`` for environments that use `Web IDL`_, such as
+JavaScript. It adds no new rules: each member is defined by the algorithm it names. An
+implementation that exposes this interface MUST follow this section. Other implementations are not
+required to expose it.
+
+::
+
+    enum BandName { "Poor", "Fair", "Average", "Good", "Excellent" };
+
+    [Exposed=*]
+    interface C3LScore {
+      constructor(any score);
+
+      readonly attribute unsigned short value;
+      readonly attribute BandName band;
+      readonly attribute double halfStars;
+      readonly attribute double quarterStars;
+      readonly attribute double tenPoint;
+      readonly attribute unsigned short hundredPoint;
+
+      static C3LScore parse(DOMString input);
+      static C3LScore aggregate(sequence<C3LScore> scores);
+      static C3LScore fromScale(double value, double max);
+
+      double toScale(double max);
+
+      stringifier;
+    };
+
+A standalone copy of the IDL is ``idl/c3l.webidl`` in the repository.
+
+.. _Web IDL: https://webidl.spec.whatwg.org/
+
+An object of this interface always holds a C3L score. No operation produces an object with a value
+that is not one. Every failure described below is a thrown exception, never a return value.
+
+Errors
+''''''
+
+The interface throws three kinds of exception:
+
+* A ``TypeError`` when an argument is not of the type that the member needs.
+* A ``RangeError`` when an argument has the right type but is not an allowed value: a number that
+  is not a valid C3L score, a scale maximum that is not greater than 0, or a value outside its
+  scale.
+* A ``SyntaxError`` exception when a string is not a conforming C3L string.
+
+Members
+'''''''
+
+``new C3LScore(score)``
+    1. If *score* is not a Number, throw a ``TypeError``.
+    2. If *score* is not an integer from 1 to 350, throw a ``RangeError``. In particular, NaN, the
+       infinities, 0, 351 and any number with a fractional part are not scores. The value is not
+       rounded or converted.
+    3. Set this's ``value`` to *score*.
+
+    A string such as ``267`` is not a Number and is not converted.
+
+``value``
+    The C3L score that the object holds.
+
+``band``
+    The result of `Finding the band`_ for ``value``, as one of the five strings of ``BandName``.
+
+``halfStars``
+    The half-star value of ``value``, from `5-star with half-stars`_.
+
+``quarterStars``
+    The quarter-star value of ``value``, from `5-star with quarter-stars`_.
+
+``tenPoint``
+    The one-decimal 10-point value of ``value``, from `10-point with one decimal`_.
+
+``hundredPoint``
+    The integer 100-point value of ``value``, from `100-point integer`_.
+
+The three attributes that hold decimals are the ``double`` nearest to the exact result of the named
+algorithm. The exact result and the displayed digits are still the ones the algorithm gives: for
+example, the ``double`` nearest to 7.6 is shown as 7.6.
+
+``parse(input)``, static
+    1. Let *result* be the result of parsing a C3L score, from `Parsing`_, from *input*.
+    2. If *result* is failure, throw a ``SyntaxError`` exception.
+    3. Return a new ``C3LScore`` whose ``value`` is *result*.
+
+``aggregate(scores)``, static
+    1. Let *result* be the result of aggregating, as in `Aggregation`_, the ``value`` of each item
+       of *scores*.
+    2. If *result* is failure, throw a ``RangeError``.
+    3. Return a new ``C3LScore`` whose ``value`` is *result*.
+
+    A ``TypeError`` is thrown, by the conversion of the argument, for an item that is not a
+    ``C3LScore``. Plain numbers are aggregated by constructing a ``C3LScore`` from each.
+
+``toScale(max)``
+    1. Let *result* be the result of converting to a reference scale, as in `To a reference
+       scale`_, the ``value``, given *max*.
+    2. If *result* is failure, throw a ``RangeError``.
+    3. Return *result*.
+
+    The result is not rounded to decimals. *max* is a ``double``, so a ``TypeError`` is thrown for
+    NaN and the infinities.
+
+``fromScale(value, max)``, static
+    1. Let *result* be the result of converting from a reference scale, as in `From a reference
+       scale`_, *value*, given *max*.
+    2. If *result* is failure, throw a ``RangeError``.
+    3. Return a new ``C3LScore`` whose ``value`` is *result*.
+
+    *value* and *max* are ``double`` values, so a ``TypeError`` is thrown for NaN and the
+    infinities. Each is read as the shortest decimal that gives back the same ``double``, which is
+    what ToString gives: 0.25 means exactly 1/4, not the binary value nearest to it.
+
+The stringification behavior of ``C3LScore`` returns the result of serializing ``value``, as in
+`Serializing`_.
+
+.. note::
+
+   A ``double`` cannot hold every exact result of ``toScale()``. A program that shows a fixed number
+   of decimals, and has to round an exact half at the last decimal, needs the exact fraction from
+   `To a reference scale`_ and not the ``double``.
+
+For example, ``new C3LScore(267)`` has a ``value`` of 267, a ``band`` of |b267| and a
+``hundredPoint`` of |h100-val|. Its ``quarterStars`` is |q-val|, and converting it to a string
+gives |ser267|.
+
+``C3LScore.parse("267/350")`` returns an object equal to that one. ``C3LScore.parse("0267/350")``
+throws a ``SyntaxError`` exception. ``new C3LScore(0)`` and ``new C3LScore(267.5)`` throw a
+``RangeError``, and ``new C3LScore("267")`` throws a ``TypeError``.
+
+``C3LScore.fromScale(7.5, 10).value`` is |from-7-5|.
 
 Worked examples (non-normative)
 -------------------------------
@@ -642,3 +808,4 @@ repository.
 .. |h100-raw| replace:: 76.2857
 .. |h100-val| replace:: 76
 .. |bottom-raw| replace:: 0.0714
+.. |max-score| replace:: 350
