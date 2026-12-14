@@ -222,3 +222,27 @@ def test_json_output_clean_and_error(tmp_path):
     assert clean.returncode == 0 and json.loads(clean.stdout)["ok"] is True
     bad = run(str(tmp_path / "nope.csv"), "--json")
     assert bad.returncode == 2 and "error" in json.loads(bad.stdout)
+
+
+def test_extra_columns_and_any_order_are_accepted(tmp_path):
+    """A real export carries more columns than the seven the validator reads."""
+    path = tmp_path / "ratings.csv"
+    path.write_text(
+        '"Title","Authors","Contributors","ISBN/UID","Read Status","Date Added",'
+        '"Last Date Read","Dates Read","Star Rating","Review","Key","C3L Rating"\n'
+        '"Example A","Sample Author 1","","","read","","","","3.75","","k1","267"\n'
+        '"Example B","Sample Author 2","","","read","","","","4.0","","k2","267/350"\n'
+        '"Example C","Sample Author 3","","","read","","","","5.0","","k3","351"\n',
+        encoding="utf-8",
+    )
+    result = vr.validate(str(path))
+    assert result["rows"] == 3 and result["checked"] == 3
+    assert [p["row"] for p in result["problems"]] == [3, 4]
+    assert "expected 3.75" in result["problems"][0]["message"]
+
+
+def test_a_missing_required_column_is_an_input_error(tmp_path):
+    path = tmp_path / "ratings.csv"
+    path.write_text('"Title","Authors","Star Rating"\n"Example A","Sample Author 1","4"\n', encoding="utf-8")
+    with pytest.raises(vr.InputError, match="missing: Read Status"):
+        vr.validate(str(path))
