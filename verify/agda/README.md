@@ -27,7 +27,7 @@ General proof means the tool establishes the fact for all integers in the stated
 
 ## Install
 
-`apt-get install agda-bin=2.6.3-1build1` on Ubuntu 24.04.
+`apt-get install agda-bin=2.8.0-2build1` (the Ubuntu release used by `ubuntu-latest` in CI). The file also needs to check with any Agda 2.6.3 or later.
 
 ## Run
 

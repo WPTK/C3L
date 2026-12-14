@@ -1,6 +1,6 @@
 # C3L in Why3
 
-`c3l.mlw` is a WhyML module with the functions and lemmas. `why3 prove` hands every lemma to Z3 (required) and Alt-Ergo (also run).
+`c3l.mlw` is a WhyML module with the functions and lemmas. `why3 prove` hands every lemma to Z3 (required); Alt-Ergo is also run when installed.
 
 Definitions, over integers (W is a score; round half up of a/b is floor((2a + b) / (2b))):
 
@@ -27,7 +27,7 @@ General proof means the tool establishes the fact for all integers in the stated
 
 ## Install
 
-`apt-get install why3=1.6.0-1build7 z3=4.8.12-3.1build1 alt-ergo` on Ubuntu 24.04, then `why3 config detect`.
+`apt-get install why3=1.8.2-3build1 z3=4.13.3-1build1` (the Ubuntu release used by `ubuntu-latest` in CI), then `why3 config detect`. Alt-Ergo is not packaged there; `run_checks.sh` also runs it when it is installed.
 
 ## Run
 
@@ -40,6 +40,6 @@ bash run_checks.sh
 
 ## Notes
 
-`negative_control.mlw` holds two false lemmas; `run_checks.sh` fails if any prover proves one. Serialization is modelled as a digit string (length plus three digits); the constant suffix "/350" is not modelled, and neither is string parsing of arbitrary text (CBMC, Kani and Hypothesis cover real strings).
+`negative_control.mlw` holds two false goals; `run_checks.sh` fails if any prover proves one. Serialization is modelled as a digit string (length plus three digits); the constant suffix "/350" is not modelled, and neither is string parsing of arbitrary text (CBMC, Kani and Hypothesis cover real strings).
 
 Part of the WPTK C3L verification work. MIT license (see the repository LICENSE).

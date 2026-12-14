@@ -72,30 +72,27 @@ jobs:
       - run: bash scripts/check_verify_more.sh kani
 
   why3:
-    name: Why3 1.6.0 with Z3 4.8.12
+    name: Why3 1.8.2 with Z3 4.13.3
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install Why3 and provers
         run: |
           sudo apt-get update
-          apt-cache policy why3 z3 alt-ergo cvc5 cvc4
-          sudo apt-get install -y why3 z3
-          sudo apt-get install -y alt-ergo || echo "alt-ergo is not available from apt"
+          sudo apt-get install -y why3=1.8.2-3build1 z3=4.13.3-1build1
           why3 config detect
           why3 config list-provers
       - run: bash scripts/check_verify_more.sh why3
 
   agda:
-    name: Agda 2.6.3
+    name: Agda 2.8.0
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Install Agda 2.6.3
+      - name: Install Agda 2.8.0
         run: |
           sudo apt-get update
-          apt-cache policy agda-bin
-          sudo apt-get install -y agda-bin
+          sudo apt-get install -y agda-bin=2.8.0-2build1
       - run: bash scripts/check_verify_more.sh agda
 
   spark:

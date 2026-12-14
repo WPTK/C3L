@@ -114,7 +114,7 @@ module C3L
   function cnt (i: int) : int = seg 71 i + seg 141 i + seg 211 i + seg 281 i
 
   (* P8: a program that counts the scores whose round trip changes band returns 32 *)
-  let count_changed () : int
+  let ghost count_changed () : int
     ensures { result = 32 }
   = let ref count = 0 in
     for w = 1 to 350 do
