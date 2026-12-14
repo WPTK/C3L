@@ -1,0 +1,14 @@
+(* Negative control: false lemmas that no prover may report as Valid. *)
+
+module NegativeControl
+
+  use int.Int
+  use int.EuclideanDivision
+
+  function band (w: int) : int = div (w + 69) 70
+
+  lemma false_boundary: band 70 = 2
+
+  lemma false_band_of_71: band 71 = 1
+
+end
