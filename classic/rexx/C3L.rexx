@@ -1,4 +1,4 @@
-/* c3l.rexx - C3L, the 350-point rating scale, as a REXX function package for Regina.
+/* C3L.rexx - C3L, the 350-point rating scale, as a REXX function package for Regina.
  *
  * Call it as an external function: c3l('band', 267). The first argument names the operation.
  * Every rounding is round half up in integer arithmetic: round_half_up(a/b) = (2a + b) % (2b).

@@ -1,4 +1,4 @@
-/* vectors.rexx - replays the tab-separated vector files of classic/_vectors against c3l.rexx.
+/* vectors.rexx - replays the tab-separated vector files of classic/_vectors against C3L.rexx.
  * Usage (from this directory): rexx vectors.rexx <vectors directory>
  * Prints the count of vectors replayed and exits with status 1 on any mismatch.
  */
