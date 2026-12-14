@@ -1,0 +1,71 @@
+name: Formal checks (more)
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tla:
+    name: TLA+ (TLC)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Download TLC
+        run: curl -fsSL -o "$RUNNER_TEMP/tla2tools.jar" https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+      - name: Check
+        run: ONLY=tla TLA2TOOLS="$RUNNER_TEMP/tla2tools.jar" bash scripts/build_formal_more.sh
+
+  rocq:
+    name: Rocq
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Coq
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coq
+          coqc --version
+      - name: Check
+        run: ONLY=rocq bash scripts/build_formal_more.sh
+
+  isabelle:
+    name: Isabelle/HOL
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Download Isabelle
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/isabelle.tar.gz" https://isabelle.in.tum.de/dist/Isabelle2026_linux.tar.gz
+          tar -xzf "$RUNNER_TEMP/isabelle.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/Isabelle2026/bin" >> "$GITHUB_PATH"
+      - name: Check
+        run: ONLY=isabelle bash scripts/build_formal_more.sh
+
+  dafny:
+    name: Dafny
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Download Dafny
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/dafny.zip" https://github.com/dafny-lang/dafny/releases/download/v4.11.0/dafny-4.11.0-x64-ubuntu-22.04.zip
+          unzip -q "$RUNNER_TEMP/dafny.zip" -d "$RUNNER_TEMP"
+          chmod +x "$RUNNER_TEMP/dafny/dafny"
+          echo "$RUNNER_TEMP/dafny" >> "$GITHUB_PATH"
+      - name: Check
+        run: ONLY=dafny bash scripts/build_formal_more.sh
+
+  smt:
+    name: SMT-LIB (Z3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Z3
+        run: |
+          python3 -m pip install z3-solver
+          z3 --version
+      - name: Check
+        run: ONLY=smt bash scripts/build_formal_more.sh
