@@ -11,7 +11,7 @@ Three files, all for Ghostscript:
 From the repository root:
 
 ```sh
-gs -q -dNODISPLAY -dNOSAFER -dBATCH -sVECTORS=impl/_vectors impl/postscript/c3l.ps impl/postscript/test_c3l.ps
+gs -dNOSAFER -q -dNODISPLAY -dBATCH -sVECTORS=impl/_vectors impl/postscript/c3l.ps impl/postscript/test_c3l.ps
 ```
 
 The last line reads `c3l postscript: replayed 3339 vectors, 0 failed`. On a mismatch the program then raises

@@ -91,7 +91,7 @@ run_sed() {
 run_postscript() {
     g=${GS:-gs}
     command -v "$g" > /dev/null 2>&1 || { missing postscript "$g"; return; }
-    "$g" -q -dNODISPLAY -dNOSAFER -dBATCH -sVECTORS="$vectors" \
+    "$g" -dNOSAFER -q -dNODISPLAY -dBATCH --permit-file-read="$vectors/" -sVECTORS="$vectors" \
         impl/postscript/c3l.ps impl/postscript/test_c3l.ps > "$tmp/ps.out" 2>&1
     s=$?
     # The chart: a PDF is produced and its text holds the serialization and the band.
@@ -114,7 +114,7 @@ run_j() {
         fi
     fi
     command -v "$jc" > /dev/null 2>&1 || [ -x "$jc" ] || { missing j jconsole; return; }
-    "$jc" impl/j/test_c3l.ijs > "$tmp/j.out" 2>&1 < /dev/null
+    timeout 120 "$jc" impl/j/test_c3l.ijs > "$tmp/j.out" 2>&1 < /dev/null
     verdict j $? "$tmp/j.out"
 }
 
