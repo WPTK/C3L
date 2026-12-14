@@ -23,8 +23,8 @@ the shade seen in the window, with the name printed in the same sector, is the b
 - Band k (k = 1 to 5) is the sector from `72 (k - 1)` to `72 k` degrees. This works because 350 scores per full turn and
   70 scores per band give exactly 72 degrees per band, so the band of a score is `ceil(W / 70)`.
 - The window is one cell wide, `360 / 350` degrees, centred on the pointer.
-- A window that is one score wide cannot straddle two bands, so the shade it shows is never ambiguous; a score on a
-  band boundary lies in exactly one cell.
+- With the pointer on the middle of a score cell (a label, or midway between two boundary lines), the window
+  lies inside that cell, and a cell never straddles two bands, so the shade it shows is not ambiguous.
 
 ## Check
 
