@@ -58,6 +58,18 @@ the index page at <https://wptk.github.io/C3L/>.
 | Manual pages | mdoc | c3l(7) for the standard and c3l(5) for the text format | [source](docs/man) |
 | Manual | Texinfo | The spec as a GNU Texinfo manual | [source](docs/texinfo/c3l.texi) |
 | Conformance scenarios | Gherkin | The requirements as executable scenarios, run with behave | [source](docs/gherkin) |
+| Roman numerals | CCLXVII/CCCL | The score as a fraction over CCCL, with a strict parser | [source](signals/roman) |
+| Ancient numerals | Unicode | Babylonian, Egyptian, Mayan, counting-rod, Greek and Suzhou numerals | [source](signals/numerals) |
+| Braille | UEB | Unified English Braille as text and a raised-dot SVG | [source](signals/braille) |
+| Morse code | WAV | Text, timing units and audio, decoded back from the samples | [source](signals/morse) |
+| Telephone tones | DTMF | Keypad tones, decoded with the Goertzel algorithm and multimon-ng | [source](signals/dtmf) |
+| Punched card | Hollerith | An IBM 80-column card | [source](signals/punchcard) |
+| Paper tape | ITA2 | Five-level Baudot-Murray tape | [source](signals/papertape) |
+| Barcodes | Code 128, PDF417, Data Matrix, Aztec | Generated with zint and read back by independent decoders | [source](signals/barcode) |
+| Flags | Semaphore and pennants | Flag semaphore positions and signal pennants | [source](signals/semaphore) |
+| Displays | Seven-segment and dot matrix | Which segments and dots are lit for each character | [source](signals/sevensegment) |
+| Notes | MIDI | The score spelled as pitches, then one note for the band | [source](signals/midi) |
+| Tap code | Knocks | The 5 by 5 knock code, extended for digits and the slash | [source](signals/tapcode) |
 <!-- versions:end -->
 
 Every number in every document is checked against the reference implementation by the test suite

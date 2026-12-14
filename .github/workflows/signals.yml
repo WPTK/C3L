@@ -1,0 +1,36 @@
+name: Signals
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  signals:
+    name: Signalling-system encodings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the independent decoders
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zint zbar-tools dmtx-utils multimon-ng
+          python -m pip install pytest mido zxing-cpp pillow
+          zint --version || true
+          zbarimg --version
+          dmtxread --version || true
+          multimon-ng -h 2>&1 | head -n 3 || true
+          python -m pip list 2>/dev/null | grep -i -E "mido|zxing|pillow|pytest"
+      - name: Unit tests (standard library only)
+        run: python -m pytest tests/test_signals.py -q
+      - name: Build every encoding and round-trip all 350 scores
+        run: REQUIRE_TOOLS=1 bash scripts/build_signals.sh "$RUNNER_TEMP/out"
+      - name: Show the round-trip results
+        run: |
+          cat "$RUNNER_TEMP/out/signals/roundtrip.txt"
+          ls -l "$RUNNER_TEMP/out/signals"/*
