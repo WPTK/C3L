@@ -49,7 +49,9 @@ echo "== Internet-Draft"
 
 # --- ReSpec --------------------------------------------------------------------------------
 echo "== ReSpec"
-respec --haltonerror --haltonwarn -t 120 \
+# RESPEC_FLAGS carries extra options, such as --disable-sandbox on CI runners.
+# shellcheck disable=SC2086
+respec --haltonerror --haltonwarn -t 120 ${RESPEC_FLAGS:-} \
   --src "$root/respec/index.html" --out "$out/respec/index.html"
 
 # --- PEP -----------------------------------------------------------------------------------

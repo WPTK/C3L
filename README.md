@@ -17,6 +17,9 @@ the index page at <https://wptk.github.io/C3L/>.
 | Specification | Bikeshed | The normative spec, in W3C/WHATWG style | [Published](https://wptk.github.io/C3L/spec/) · [source](spec/c3l.bs) |
 | Standard | Metanorma | The spec as an ISO-style standard | [Published](https://wptk.github.io/C3L/metanorma/) · [source](metanorma/c3l.adoc) |
 | Language specification | Ecmarkup | The spec in TC39 style, with typed abstract operations | [Published](https://wptk.github.io/C3L/ecmarkup/) · [source](ecmarkup/spec.emu) |
+| Internet-Draft | kramdown-rfc | The spec as an IETF Internet-Draft | [Published](https://wptk.github.io/C3L/ietf/draft-wptk-c3l-00.html) · [source](ietf/draft-wptk-c3l-00.md) |
+| Specification | ReSpec | The spec in the other W3C spec tool | [Published](https://wptk.github.io/C3L/respec/) · [source](respec/index.html) |
+| Enhancement proposal | PEP | The spec in the structure of a Python Enhancement Proposal | [Published](https://wptk.github.io/C3L/pep/) · [source](pep/pep-c3l.rst) |
 | Paper | Typst | A short paper; its results are computed from a ratings CSV | [Published](https://wptk.github.io/C3L/paper/c3l.pdf) · [source](paper/c3l.typ) |
 | Reference implementation | Python | No dependencies | [source](src/c3l) |
 | Test vectors | JSON | Language-neutral inputs and expected outputs | [source](vectors/c3l-vectors.json) |
