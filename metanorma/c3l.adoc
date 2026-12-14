@@ -237,13 +237,13 @@ Several C3L scores for the same thing are combined into one by taking their mean
 To aggregate a list of C3L scores _scores_:
 
 . If _scores_ is empty, return failure.
-. Let _sum_ be the sum of the items in _scores_.
-. Let _count_ be the number of items in _scores_.
-. Return stem:[sum / count], rounded.
+. Let stem:[T] be the sum of the items in _scores_.
+. Let stem:[n] be the number of items in _scores_.
+. Return stem:[T / n], rounded.
 
 [stem]
 ++++
-W = lfloor sum / count + 1/2 rfloor
+W = lfloor T / n + 1/2 rfloor
 ++++
 
 The result of this algorithm is a C3L score. A program shall not present an aggregate as a C3L score with a fractional part: there is no "273.5/350".
@@ -469,4 +469,4 @@ The questions have no point weights, and no calculation turns the answers into a
 [bibliography]
 == Bibliography
 
-* [[[proposal,1]]], _The 350-Star Rating System_, https://wptk.org/350.html
+* [[[proposal,nofetch(WPTK 350)]]], _The 350-Star Rating System_, https://wptk.org/350.html
