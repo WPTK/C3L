@@ -152,13 +152,30 @@ def test_round_trip_keeps_quarter_units():
         assert q_of(rt(w)) == q_of(w)
 
 
-def test_alloy_intermediate_values_fit_12_bit_ints():
-    biggest = max(
-        max(4 * w + 35 for w in SCORES),
-        max(35 * q + 1 for q in range(1, 21)),
-        max(70 * q + 2 for q in range(1, 21)),
-    )
-    assert biggest <= 2047
+def alloy_q_raw(w):
+    """The small form of q_raw used in alloy/c3l.als."""
+    r = w % 35
+    return 2 * (w // 35) + (2 if r >= 27 else (1 if r >= 9 else 0))
+
+
+def alloy_back(q):
+    """The small form of back used in alloy/c3l.als."""
+    return 17 * q + (q + 1) // 2
+
+
+def test_alloy_small_forms_equal_the_specified_formulas():
+    for w in SCORES:
+        assert alloy_q_raw(w) == q_raw(w)
+    for q in range(1, 21):
+        assert alloy_back(q) == back(q)
+
+
+def test_alloy_intermediate_values_fit_10_bit_ints():
+    values = [w + 69 for w in SCORES]
+    values += [2 * (w // 35) for w in SCORES]
+    values += [17 * q for q in range(1, 21)] + [q + 1 for q in range(1, 21)]
+    values += [w - 1 for w in SCORES] + [b * 70 for b in range(1, 6)]
+    assert max(values) <= 511
 
 
 def _code_without_comments(path):

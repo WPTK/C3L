@@ -9,12 +9,13 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # ---- Alloy invocation (the only place that depends on the Alloy CLI) ----
-# Prints one line per command, as Alloy 6.2.0 does:
+# Alloy 6.2.0 prints one result line per command on stderr, so it is merged into stdout:
 #   00. check EveryScoreInExactlyOneBand   0   UNSAT
+#   06. run   NaiveRoundTripBandCounterexample   0   1/1   SAT
 run_alloy() {
   local out
   out="$(mktemp -d)"
-  java -jar "$ALLOY_JAR" exec -f -t text -o "$out" "$root/alloy/c3l.als"
+  java -jar "$ALLOY_JAR" exec -f -t text -o "$out" "$root/alloy/c3l.als" 2>&1
   rm -rf "$out"
 }
 
@@ -26,7 +27,8 @@ echo "$alloy_output"
 
 status=0
 count=0
-while read -r _ kind name _ result; do
+while read -r _ kind name rest; do
+  result="${rest##* }"
   count=$((count + 1))
   case "$kind:$result" in
     check:UNSAT) ;;  # no counterexample, as expected
