@@ -1,0 +1,35 @@
+{
+  "c3l-rating:ratings": {
+    "rating": [
+      {
+        "id": "r1",
+        "title": "Example Book Three",
+        "score": 70,
+        "serialized": "70/350",
+        "band": "Poor"
+      },
+      {
+        "id": "r2",
+        "title": "Example Book Two",
+        "score": 267,
+        "serialized": "267/350",
+        "band": "Good",
+        "authors": [
+          "Example Author"
+        ],
+        "dates": [
+          "2025-03-01",
+          "2025-03-14"
+        ],
+        "review": "Invented example review."
+      },
+      {
+        "id": "r3",
+        "title": "Example Book Ten",
+        "score": 350,
+        "serialized": "350/350",
+        "band": "Excellent"
+      }
+    ]
+  }
+}

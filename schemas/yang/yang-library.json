@@ -1,0 +1,13 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "c3l-1",
+    "module": [
+      {
+        "name": "c3l-rating",
+        "revision": "2026-12-13",
+        "namespace": "https://wptk.github.io/C3L/yang/c3l-rating",
+        "conformance-type": "implement"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "c3l-rating:ratings": {
+    "rating": [
+      {
+        "id": "r1",
+        "title": "Example Book Five",
+        "score": 351
+      }
+    ]
+  }
+}
