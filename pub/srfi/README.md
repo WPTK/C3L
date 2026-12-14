@@ -12,7 +12,7 @@ for failure. `test-c3l.scm` runs it against the shared test vectors, as Scheme d
 ```sh
 python3 pub/srfi/generate_scheme_vectors.py            # regenerate c3l-vectors.scm
 python3 pub/srfi/generate_scheme_vectors.py --check    # exit 1 if it is out of date
-chibi-scheme -I pub/srfi pub/srfi/test-c3l.scm pub/srfi/c3l-vectors.scm    # chibi-scheme 0.9.1
+chibi-scheme -I pub/srfi pub/srfi/test-c3l.scm pub/srfi/c3l-vectors.scm    # chibi-scheme 0.12 (0.9.1 also passes)
 java -jar vnu.jar pub/srfi/srfi-style-c3l.html                             # Nu HTML Checker 26.12.12
 ```
 

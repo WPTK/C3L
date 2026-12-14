@@ -13,7 +13,7 @@ a document here disagrees with it, the document is wrong.
 | `epub/` | EPUB 3 | EPUBCheck 5.4.0, warnings fail |
 | `jats/` | JATS 1.3 article | `xmllint --valid` against the pinned archiving DTD |
 | `akn/` | Akoma Ntoso 3.0 act | `xmllint --schema` against the pinned OASIS XSD |
-| `srfi/` | SRFI-style, with an R7RS sample | Nu HTML Checker 26.12.12, chibi-scheme |
+| `srfi/` | SRFI-style, with an R7RS sample | Nu HTML Checker 26.12.12, chibi-scheme 0.12 |
 | `sphinx/` | Sphinx (reStructuredText) | `sphinx-build -W`, doctests |
 | `org/` | Org mode | Emacs in batch mode, Babel blocks run |
 | `eip/` | EIP-style | eipw 0.11.0 |
