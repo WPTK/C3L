@@ -1,0 +1,107 @@
+<https://wptk.github.io/C3L/ns#Average> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://wptk.github.io/C3L/ns#Average> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://wptk.github.io/C3L/ns#Band> .
+<https://wptk.github.io/C3L/ns#Average> <http://www.w3.org/2000/01/rdf-schema#label> "Average"@en .
+<https://wptk.github.io/C3L/ns#Average> <https://wptk.github.io/C3L/ns#highestScore> "210"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#Average> <https://wptk.github.io/C3L/ns#lowestScore> "141"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#Band> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://wptk.github.io/C3L/ns#Band> <http://www.w3.org/2000/01/rdf-schema#comment> "One of the five named ranges of scores."@en .
+<https://wptk.github.io/C3L/ns#Band> <http://www.w3.org/2000/01/rdf-schema#label> "C3L band"@en .
+<https://wptk.github.io/C3L/ns#Band> <http://www.w3.org/2002/07/owl#equivalentClass> _:cb134a85a577be81872f6ab579b0de44af8c8c7cf267ac9904e89fb1189d2fe4063 .
+<https://wptk.github.io/C3L/ns#Excellent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://wptk.github.io/C3L/ns#Excellent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://wptk.github.io/C3L/ns#Band> .
+<https://wptk.github.io/C3L/ns#Excellent> <http://www.w3.org/2000/01/rdf-schema#label> "Excellent"@en .
+<https://wptk.github.io/C3L/ns#Excellent> <https://wptk.github.io/C3L/ns#highestScore> "350"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#Excellent> <https://wptk.github.io/C3L/ns#lowestScore> "281"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#Fair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://wptk.github.io/C3L/ns#Fair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://wptk.github.io/C3L/ns#Band> .
+<https://wptk.github.io/C3L/ns#Fair> <http://www.w3.org/2000/01/rdf-schema#label> "Fair"@en .
+<https://wptk.github.io/C3L/ns#Fair> <https://wptk.github.io/C3L/ns#highestScore> "140"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#Fair> <https://wptk.github.io/C3L/ns#lowestScore> "71"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#Good> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://wptk.github.io/C3L/ns#Good> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://wptk.github.io/C3L/ns#Band> .
+<https://wptk.github.io/C3L/ns#Good> <http://www.w3.org/2000/01/rdf-schema#label> "Good"@en .
+<https://wptk.github.io/C3L/ns#Good> <https://wptk.github.io/C3L/ns#highestScore> "280"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#Good> <https://wptk.github.io/C3L/ns#lowestScore> "211"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#Poor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://wptk.github.io/C3L/ns#Poor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://wptk.github.io/C3L/ns#Band> .
+<https://wptk.github.io/C3L/ns#Poor> <http://www.w3.org/2000/01/rdf-schema#label> "Poor"@en .
+<https://wptk.github.io/C3L/ns#Poor> <https://wptk.github.io/C3L/ns#highestScore> "70"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#Poor> <https://wptk.github.io/C3L/ns#lowestScore> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#Rating> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://wptk.github.io/C3L/ns#Rating> <http://www.w3.org/2000/01/rdf-schema#comment> "A rating on the C3L scale. It has one score."@en .
+<https://wptk.github.io/C3L/ns#Rating> <http://www.w3.org/2000/01/rdf-schema#label> "C3L rating"@en .
+<https://wptk.github.io/C3L/ns#Rating> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/Rating> .
+<https://wptk.github.io/C3L/ns#Rating> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:cb135b28b7d4ab7f4f9087bda02a43650f88f9353bfadc791cf80a1c56060ed8130 .
+<https://wptk.github.io/C3L/ns#Rating> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:cb1d5e0dbbf76f7fcfc8aa54c46ee506d4f16649bb94e6829d4a6421992657d7296 .
+<https://wptk.github.io/C3L/ns#Rating> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:cb1e6951fd4617204b39bfc5ca6cc5c244be2aea4ce70036de2b2d0e80a6727ecfe .
+<https://wptk.github.io/C3L/ns#Rating> <http://www.w3.org/2004/02/skos/core#closeMatch> <https://schema.org/Rating> .
+<https://wptk.github.io/C3L/ns#ScoreValue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+<https://wptk.github.io/C3L/ns#ScoreValue> <http://www.w3.org/2000/01/rdf-schema#comment> "An integer from 1 to 350 inclusive."@en .
+<https://wptk.github.io/C3L/ns#ScoreValue> <http://www.w3.org/2000/01/rdf-schema#label> "C3L score value"@en .
+<https://wptk.github.io/C3L/ns#ScoreValue> <http://www.w3.org/2002/07/owl#onDatatype> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://wptk.github.io/C3L/ns#ScoreValue> <http://www.w3.org/2002/07/owl#withRestrictions> _:cb0 .
+<https://wptk.github.io/C3L/ns#band> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://wptk.github.io/C3L/ns#band> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://wptk.github.io/C3L/ns#band> <http://www.w3.org/2000/01/rdf-schema#comment> "The band the score of a rating falls in."@en .
+<https://wptk.github.io/C3L/ns#band> <http://www.w3.org/2000/01/rdf-schema#domain> <https://wptk.github.io/C3L/ns#Rating> .
+<https://wptk.github.io/C3L/ns#band> <http://www.w3.org/2000/01/rdf-schema#label> "band"@en .
+<https://wptk.github.io/C3L/ns#band> <http://www.w3.org/2000/01/rdf-schema#range> <https://wptk.github.io/C3L/ns#Band> .
+<https://wptk.github.io/C3L/ns#highestScore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://wptk.github.io/C3L/ns#highestScore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://wptk.github.io/C3L/ns#highestScore> <http://www.w3.org/2000/01/rdf-schema#comment> "The highest score of a band, inclusive."@en .
+<https://wptk.github.io/C3L/ns#highestScore> <http://www.w3.org/2000/01/rdf-schema#domain> <https://wptk.github.io/C3L/ns#Band> .
+<https://wptk.github.io/C3L/ns#highestScore> <http://www.w3.org/2000/01/rdf-schema#label> "highest score"@en .
+<https://wptk.github.io/C3L/ns#highestScore> <http://www.w3.org/2000/01/rdf-schema#range> <https://wptk.github.io/C3L/ns#ScoreValue> .
+<https://wptk.github.io/C3L/ns#lowestScore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://wptk.github.io/C3L/ns#lowestScore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://wptk.github.io/C3L/ns#lowestScore> <http://www.w3.org/2000/01/rdf-schema#comment> "The lowest score of a band, inclusive."@en .
+<https://wptk.github.io/C3L/ns#lowestScore> <http://www.w3.org/2000/01/rdf-schema#domain> <https://wptk.github.io/C3L/ns#Band> .
+<https://wptk.github.io/C3L/ns#lowestScore> <http://www.w3.org/2000/01/rdf-schema#label> "lowest score"@en .
+<https://wptk.github.io/C3L/ns#lowestScore> <http://www.w3.org/2000/01/rdf-schema#range> <https://wptk.github.io/C3L/ns#ScoreValue> .
+<https://wptk.github.io/C3L/ns#score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://wptk.github.io/C3L/ns#score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://wptk.github.io/C3L/ns#score> <http://www.w3.org/2000/01/rdf-schema#comment> "The score of a rating: an integer from 1 to 350."@en .
+<https://wptk.github.io/C3L/ns#score> <http://www.w3.org/2000/01/rdf-schema#domain> <https://wptk.github.io/C3L/ns#Rating> .
+<https://wptk.github.io/C3L/ns#score> <http://www.w3.org/2000/01/rdf-schema#label> "score"@en .
+<https://wptk.github.io/C3L/ns#score> <http://www.w3.org/2000/01/rdf-schema#range> <https://wptk.github.io/C3L/ns#ScoreValue> .
+<https://wptk.github.io/C3L/ns#score> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://schema.org/ratingValue> .
+<https://wptk.github.io/C3L/ns#score> <http://www.w3.org/2004/02/skos/core#closeMatch> <https://schema.org/ratingValue> .
+<https://wptk.github.io/C3L/ns#serialization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://wptk.github.io/C3L/ns#serialization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://wptk.github.io/C3L/ns#serialization> <http://www.w3.org/2000/01/rdf-schema#comment> "The score written as N/350, with no leading zeros, for example 267/350."@en .
+<https://wptk.github.io/C3L/ns#serialization> <http://www.w3.org/2000/01/rdf-schema#domain> <https://wptk.github.io/C3L/ns#Rating> .
+<https://wptk.github.io/C3L/ns#serialization> <http://www.w3.org/2000/01/rdf-schema#label> "serialization"@en .
+<https://wptk.github.io/C3L/ns#serialization> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://wptk.github.io/C3L/ns> <http://purl.org/dc/terms/creator> "WPTK" .
+<https://wptk.github.io/C3L/ns> <http://purl.org/dc/terms/description> "Terms for a C3L rating: an integer score from 1 to 350, its serialization N/350, and its band."@en .
+<https://wptk.github.io/C3L/ns> <http://purl.org/dc/terms/license> <https://opensource.org/license/mit> .
+<https://wptk.github.io/C3L/ns> <http://purl.org/dc/terms/title> "C3L vocabulary"@en .
+<https://wptk.github.io/C3L/ns> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://wptk.github.io/C3L/ns> <http://www.w3.org/2000/01/rdf-schema#comment> "The score range 1 to 350 is a datatype restriction on xsd:integer. That a band, a serialization and a score agree is checked by the SHACL shapes in shapes.ttl, not by OWL."@en .
+_:cb0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:cbf3dca9d0e6720b4714938f373d8b27d8dbf6e37fe8424e0eda6f272454f8e591 .
+_:cb0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:cbd7c96744b860be374134b6eeace4a6009e3d5947219e59b3c009836ad1012775 .
+_:cb121d293bcf9d51c23e50d1a6dd6eae83d827315c8f26024488105992f30ef4d7c <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://wptk.github.io/C3L/ns#Excellent> .
+_:cb121d293bcf9d51c23e50d1a6dd6eae83d827315c8f26024488105992f30ef4d7c <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:cb134a85a577be81872f6ab579b0de44af8c8c7cf267ac9904e89fb1189d2fe4063 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:cb134a85a577be81872f6ab579b0de44af8c8c7cf267ac9904e89fb1189d2fe4063 <http://www.w3.org/2002/07/owl#oneOf> _:cbde1fb79ce079e1e82fdc2036fd5ebbcd24c48f204ed36a13b933aa421c7f9b53 .
+_:cb135b28b7d4ab7f4f9087bda02a43650f88f9353bfadc791cf80a1c56060ed8130 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:cb135b28b7d4ab7f4f9087bda02a43650f88f9353bfadc791cf80a1c56060ed8130 <http://www.w3.org/2002/07/owl#hasValue> "350"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb135b28b7d4ab7f4f9087bda02a43650f88f9353bfadc791cf80a1c56060ed8130 <http://www.w3.org/2002/07/owl#onProperty> <https://schema.org/bestRating> .
+_:cb14463f4e05425d8ee974827035a99971a908f1984c3b01898387ed401458346a <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://wptk.github.io/C3L/ns#Good> .
+_:cb14463f4e05425d8ee974827035a99971a908f1984c3b01898387ed401458346a <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:cb121d293bcf9d51c23e50d1a6dd6eae83d827315c8f26024488105992f30ef4d7c .
+_:cb1d5e0dbbf76f7fcfc8aa54c46ee506d4f16649bb94e6829d4a6421992657d7296 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:cb1d5e0dbbf76f7fcfc8aa54c46ee506d4f16649bb94e6829d4a6421992657d7296 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:cb1d5e0dbbf76f7fcfc8aa54c46ee506d4f16649bb94e6829d4a6421992657d7296 <http://www.w3.org/2002/07/owl#onProperty> <https://wptk.github.io/C3L/ns#score> .
+_:cb1e6951fd4617204b39bfc5ca6cc5c244be2aea4ce70036de2b2d0e80a6727ecfe <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:cb1e6951fd4617204b39bfc5ca6cc5c244be2aea4ce70036de2b2d0e80a6727ecfe <http://www.w3.org/2002/07/owl#hasValue> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb1e6951fd4617204b39bfc5ca6cc5c244be2aea4ce70036de2b2d0e80a6727ecfe <http://www.w3.org/2002/07/owl#onProperty> <https://schema.org/worstRating> .
+_:cbaf5b3c18a0141f20613e6bd0ab4d5907231c48f2903b730c6746ed2411cb72ed <http://www.w3.org/2001/XMLSchema#maxInclusive> "350"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cbd7c96744b860be374134b6eeace4a6009e3d5947219e59b3c009836ad1012775 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:cbaf5b3c18a0141f20613e6bd0ab4d5907231c48f2903b730c6746ed2411cb72ed .
+_:cbd7c96744b860be374134b6eeace4a6009e3d5947219e59b3c009836ad1012775 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:cbde1fb79ce079e1e82fdc2036fd5ebbcd24c48f204ed36a13b933aa421c7f9b53 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://wptk.github.io/C3L/ns#Poor> .
+_:cbde1fb79ce079e1e82fdc2036fd5ebbcd24c48f204ed36a13b933aa421c7f9b53 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:cbf022b5c626b067a5f8e24f452fb772b67b8443bb2ca768622de784e69541d251 .
+_:cbebaa24df773b3e7587cc51624c28c56aca040ed227f4905a52c119228b7065be <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://wptk.github.io/C3L/ns#Average> .
+_:cbebaa24df773b3e7587cc51624c28c56aca040ed227f4905a52c119228b7065be <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:cb14463f4e05425d8ee974827035a99971a908f1984c3b01898387ed401458346a .
+_:cbf022b5c626b067a5f8e24f452fb772b67b8443bb2ca768622de784e69541d251 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://wptk.github.io/C3L/ns#Fair> .
+_:cbf022b5c626b067a5f8e24f452fb772b67b8443bb2ca768622de784e69541d251 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:cbebaa24df773b3e7587cc51624c28c56aca040ed227f4905a52c119228b7065be .
+_:cbf3dca9d0e6720b4714938f373d8b27d8dbf6e37fe8424e0eda6f272454f8e591 <http://www.w3.org/2001/XMLSchema#minInclusive> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .

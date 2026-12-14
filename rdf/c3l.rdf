@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:c3l="https://wptk.github.io/C3L/ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <owl:DatatypeProperty rdf:about="https://wptk.github.io/C3L/ns#highestScore">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">highest score</rdfs:label>
+    <rdfs:comment xml:lang="en">The highest score of a band, inclusive.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://wptk.github.io/C3L/ns#Band"/>
+    <rdfs:range>
+      <rdfs:Datatype rdf:about="https://wptk.github.io/C3L/ns#ScoreValue">
+        <rdfs:label xml:lang="en">C3L score value</rdfs:label>
+        <rdfs:comment xml:lang="en">An integer from 1 to 350 inclusive.</rdfs:comment>
+        <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <owl:withRestrictions rdf:parseType="Collection">
+          <rdf:Description rdf:nodeID="nc76c1c9ea68e435488b2297fc8da83bcb1">
+            <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</xsd:minInclusive>
+          </rdf:Description>
+          <rdf:Description rdf:nodeID="nc76c1c9ea68e435488b2297fc8da83bcb2">
+            <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</xsd:maxInclusive>
+          </rdf:Description>
+        </owl:withRestrictions>
+      </rdfs:Datatype>
+    </rdfs:range>
+  </owl:DatatypeProperty>
+  <owl:Ontology rdf:about="https://wptk.github.io/C3L/ns">
+    <dcterms:title xml:lang="en">C3L vocabulary</dcterms:title>
+    <dcterms:description xml:lang="en">Terms for a C3L rating: an integer score from 1 to 350, its serialization N/350, and its band.</dcterms:description>
+    <dcterms:creator>WPTK</dcterms:creator>
+    <dcterms:license rdf:resource="https://opensource.org/license/mit"/>
+    <rdfs:comment xml:lang="en">The score range 1 to 350 is a datatype restriction on xsd:integer. That a band, a serialization and a score agree is checked by the SHACL shapes in shapes.ttl, not by OWL.</rdfs:comment>
+  </owl:Ontology>
+  <owl:DatatypeProperty rdf:about="https://wptk.github.io/C3L/ns#serialization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">serialization</rdfs:label>
+    <rdfs:comment xml:lang="en">The score written as N/350, with no leading zeros, for example 267/350.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://wptk.github.io/C3L/ns#Rating"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://wptk.github.io/C3L/ns#lowestScore">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">lowest score</rdfs:label>
+    <rdfs:comment xml:lang="en">The lowest score of a band, inclusive.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://wptk.github.io/C3L/ns#Band"/>
+    <rdfs:range rdf:resource="https://wptk.github.io/C3L/ns#ScoreValue"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="https://wptk.github.io/C3L/ns#band">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">band</rdfs:label>
+    <rdfs:comment xml:lang="en">The band the score of a rating falls in.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://wptk.github.io/C3L/ns#Rating"/>
+    <rdfs:range rdf:resource="https://wptk.github.io/C3L/ns#Band"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://wptk.github.io/C3L/ns#Rating">
+    <rdfs:label xml:lang="en">C3L rating</rdfs:label>
+    <rdfs:comment xml:lang="en">A rating on the C3L scale. It has one score.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://schema.org/Rating"/>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="nc76c1c9ea68e435488b2297fc8da83bcb5">
+        <owl:onProperty rdf:resource="https://schema.org/bestRating"/>
+        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</owl:hasValue>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="nc76c1c9ea68e435488b2297fc8da83bcb6">
+        <owl:onProperty rdf:resource="https://schema.org/worstRating"/>
+        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:hasValue>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="nc76c1c9ea68e435488b2297fc8da83bcb7">
+        <owl:onProperty rdf:resource="https://wptk.github.io/C3L/ns#score"/>
+        <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <skos:closeMatch rdf:resource="https://schema.org/Rating"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://wptk.github.io/C3L/ns#Band">
+    <rdfs:label xml:lang="en">C3L band</rdfs:label>
+    <rdfs:comment xml:lang="en">One of the five named ranges of scores.</rdfs:comment>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="nc76c1c9ea68e435488b2297fc8da83bcb8">
+        <owl:oneOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://wptk.github.io/C3L/ns#Poor"/>
+          <rdf:Description rdf:about="https://wptk.github.io/C3L/ns#Fair"/>
+          <rdf:Description rdf:about="https://wptk.github.io/C3L/ns#Average"/>
+          <rdf:Description rdf:about="https://wptk.github.io/C3L/ns#Good"/>
+          <rdf:Description rdf:about="https://wptk.github.io/C3L/ns#Excellent"/>
+        </owl:oneOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <c3l:Band rdf:about="https://wptk.github.io/C3L/ns#Average">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <c3l:lowestScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">141</c3l:lowestScore>
+    <c3l:highestScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">210</c3l:highestScore>
+    <rdfs:label xml:lang="en">Average</rdfs:label>
+  </c3l:Band>
+  <c3l:Band rdf:about="https://wptk.github.io/C3L/ns#Fair">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <c3l:lowestScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">71</c3l:lowestScore>
+    <c3l:highestScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">140</c3l:highestScore>
+    <rdfs:label xml:lang="en">Fair</rdfs:label>
+  </c3l:Band>
+  <owl:DatatypeProperty rdf:about="https://wptk.github.io/C3L/ns#score">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">score</rdfs:label>
+    <rdfs:comment xml:lang="en">The score of a rating: an integer from 1 to 350.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://wptk.github.io/C3L/ns#Rating"/>
+    <rdfs:range rdf:resource="https://wptk.github.io/C3L/ns#ScoreValue"/>
+    <rdfs:subPropertyOf rdf:resource="https://schema.org/ratingValue"/>
+    <skos:closeMatch rdf:resource="https://schema.org/ratingValue"/>
+  </owl:DatatypeProperty>
+  <c3l:Band rdf:about="https://wptk.github.io/C3L/ns#Good">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <c3l:lowestScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">211</c3l:lowestScore>
+    <c3l:highestScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">280</c3l:highestScore>
+    <rdfs:label xml:lang="en">Good</rdfs:label>
+  </c3l:Band>
+  <c3l:Band rdf:about="https://wptk.github.io/C3L/ns#Excellent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <c3l:lowestScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">281</c3l:lowestScore>
+    <c3l:highestScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</c3l:highestScore>
+    <rdfs:label xml:lang="en">Excellent</rdfs:label>
+  </c3l:Band>
+  <c3l:Band rdf:about="https://wptk.github.io/C3L/ns#Poor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <c3l:lowestScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</c3l:lowestScore>
+    <c3l:highestScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</c3l:highestScore>
+    <rdfs:label xml:lang="en">Poor</rdfs:label>
+  </c3l:Band>
+</rdf:RDF>
