@@ -117,7 +117,7 @@ run_j() {
             jc=$(find "$tmp/j" -name jconsole -type f | head -n 1)
         fi
     fi
-    [ -n "$jc" ] && [ -x "$jc" ] || { missing j "jconsole (J 9.4)"; return; }
+    [ -n "$jc" ] && [ -x "$jc" ] || { missing j "jconsole (J 9.7)"; return; }
     timeout 120 "$jc" impl/j/test_c3l.ijs > "$tmp/j.out" 2>&1 < /dev/null
     verdict j $? "$tmp/j.out"
 }
