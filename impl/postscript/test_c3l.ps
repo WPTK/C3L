@@ -1,8 +1,11 @@
 %!PS-Adobe-3.0
 %%Title: Replay the flat C3L vectors
 %
-%   gs -dNOSAFER -q -dNODISPLAY -dBATCH -sVECTORS=impl/_vectors \
-%      impl/postscript/c3l.ps impl/postscript/test_c3l.ps
+%   for op in validate band parse serialize aggregate from_scale rounded; do
+%     echo "@@$op"; cat impl/_vectors/$op.tsv
+%   done | gs -q -dNODISPLAY -dBATCH impl/postscript/c3l.ps impl/postscript/test_c3l.ps
+%
+% The vector files arrive on standard input, each introduced by a line @@name.
 %
 % Prints the number of vectors replayed and failed. Ghostscript exits with
 % status 1 on a mismatch (the program forces an undefined-name error), and 0

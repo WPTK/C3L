@@ -117,7 +117,17 @@ run_j() {
     fi
     command -v "$jc" > /dev/null 2>&1 || [ -x "$jc" ] || { missing j jconsole; return; }
     timeout 120 "$jc" impl/j/test_c3l.ijs > "$tmp/j.out" 2>&1 < /dev/null
-    verdict j $? "$tmp/j.out"
+    s=$?
+    if [ $s -ne 0 ]; then
+        echo "--- jconsole diagnostics"
+        ls -la "$(dirname "$jc")" | head -20
+        echo "echo 'hello'
+exit 0" > "$tmp/hello.ijs"
+        timeout 20 "$jc" "$tmp/hello.ijs" < /dev/null 2>&1 | head -5
+        echo "script form status: $?"
+        printf "echo 'hello stdin'\nexit 0\n" | timeout 20 "$jc" 2>&1 | head -5
+    fi
+    verdict j $s "$tmp/j.out"
 }
 
 run_spreadsheet() {
