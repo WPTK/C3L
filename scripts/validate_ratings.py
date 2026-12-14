@@ -7,8 +7,9 @@ Usage:
     python scripts/validate_ratings.py ratings.csv [--json]
 
 Input
-    A UTF-8 CSV file (a leading byte order mark is accepted) with this exact
-    header, in this order:
+    A UTF-8 CSV file (a leading byte order mark is accepted) whose header
+    contains these columns. Other columns may be present and are ignored, and
+    the order does not matter:
 
         Title, Authors, Read Status, Dates Read, Star Rating, Review, C3L Rating
 
@@ -170,10 +171,18 @@ def validate(path: str) -> dict:
     records = read_rows(path)
     if not records:
         raise InputError(f"{path} is empty")
-    if records[0] != COLUMNS:
+    header = records[0]
+    absent = [name for name in COLUMNS if name not in header]
+    repeated = sorted({name for name in COLUMNS if header.count(name) > 1})
+    if absent or repeated:
         raise InputError(
-            "header must be exactly: " + ", ".join(COLUMNS) + "; found: " + ", ".join(records[0])
+            "header must contain each of: " + ", ".join(COLUMNS)
+            + ("; missing: " + ", ".join(absent) if absent else "")
+            + ("; repeated: " + ", ".join(repeated) if repeated else "")
         )
+    title_at, stars_at, rating_at = (
+        header.index("Title"), header.index("Star Rating"), header.index("C3L Rating")
+    )
 
     problems: list[dict] = []
     rows = checked = skipped = 0
@@ -181,19 +190,19 @@ def validate(path: str) -> dict:
         if not fields:
             continue
         rows += 1
-        title = fields[0]
-        if len(fields) != len(COLUMNS):
-            kind = "missing" if len(fields) < len(COLUMNS) else "extra"
+        title = fields[title_at] if len(fields) > title_at else ""
+        if len(fields) != len(header):
+            kind = "missing" if len(fields) < len(header) else "extra"
             problems.append(
                 _problem(
                     row,
                     title,
                     "column_count",
-                    f"expected {len(COLUMNS)} columns, found {len(fields)} ({kind} columns)",
+                    f"expected {len(header)} columns, found {len(fields)} ({kind} columns)",
                 )
             )
             continue
-        rating = fields[6]
+        rating = fields[rating_at]
         if rating == "":
             skipped += 1
             continue
@@ -201,7 +210,7 @@ def validate(path: str) -> dict:
         score, found = check_c3l_rating(rating, row, title)
         problems.extend(found)
         if score is not None:
-            problems.extend(check_star_rating(fields[4], score, row, title))
+            problems.extend(check_star_rating(fields[stars_at], score, row, title))
 
     return {
         "file": path,
