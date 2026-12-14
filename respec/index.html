@@ -10,6 +10,7 @@
       shortName: "c3l",
       editors: [{ name: "WPTK", url: "https://wptk.org" }],
       github: "WPTK/C3L",
+      xref: true,
       localBiblio: {
         "C3L-ORIGINAL": {
           title: "The 350-Star Rating System",
@@ -360,6 +361,41 @@
         </table>
       </div>
     </section>
+
+    <section id="grammar" class="informative">
+      <h3>Grammar</h3>
+      <p>
+        The grammar below, in the ABNF of [[RFC5234]], describes the same strings as the
+        [=parse a C3L score=] algorithm. It matches exactly the
+        <span data-check="MAX_SCORE">350</span> strings from "<code>1/350</code>" to
+        "<code>350/350</code>", and no other string. It uses only numeric character values, so
+        letter case plays no part. <code>DIGIT</code> is the core rule of [[RFC5234]] appendix
+        B.1: <code>%x30-39</code>.
+      </p>
+<pre class="abnf nohighlight" id="abnf-c3l">
+; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; Matches exactly the 350 strings "1/350" through "350/350".
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39
+</pre>
+      <p>
+        If the grammar and the algorithm ever disagree, the algorithm is the definition. A
+        standalone copy of the grammar is <code>grammar/c3l.abnf</code> in the
+        <a href="https://github.com/WPTK/C3L">WPTK/C3L repository</a>.
+      </p>
+    </section>
   </section>
 
   <section id="aggregation">
@@ -608,6 +644,192 @@
         [=round=] an exact half. The rule that halves go up only decides results in
         [[[#aggregation]]] and [[[#from-reference-scale]]].
       </p>
+    </section>
+  </section>
+
+  <section id="api">
+    <h2>Programming interface</h2>
+    <p>
+      This section defines the interface {{C3LScore}} for environments that use [[WEBIDL]], such
+      as JavaScript. It adds no new rules: each member is defined by the algorithm it names. An
+      implementation that exposes this interface MUST follow this section. Other implementations
+      are not required to expose it.
+    </p>
+
+<pre class="idl">
+enum BandName { "Poor", "Fair", "Average", "Good", "Excellent" };
+
+[Exposed=*]
+interface C3LScore {
+  constructor(any score);
+
+  readonly attribute unsigned short value;
+  readonly attribute BandName band;
+  readonly attribute double halfStars;
+  readonly attribute double quarterStars;
+  readonly attribute double tenPoint;
+  readonly attribute unsigned short hundredPoint;
+
+  static C3LScore parse(DOMString input);
+  static C3LScore aggregate(sequence&lt;C3LScore&gt; scores);
+  static C3LScore fromScale(double value, double max);
+
+  double toScale(double max);
+
+  stringifier;
+};
+</pre>
+
+    <p>
+      A standalone copy of the IDL is <code>idl/c3l.webidl</code> in the
+      <a href="https://github.com/WPTK/C3L">WPTK/C3L repository</a>.
+    </p>
+    <p>
+      An object of this interface always holds a [=C3L score=]. No operation produces an object
+      with a value that is not one. Every failure described below is a thrown exception, never a
+      return value.
+    </p>
+
+    <section id="api-errors">
+      <h3>Errors</h3>
+      <p>The interface throws three kinds of exception:</p>
+      <ul>
+        <li>A {{TypeError}} when an argument is not of the type that the member needs.</li>
+        <li>A {{RangeError}} when an argument has the right type but is not an allowed value: a
+          number that is not a valid [=C3L score=], a scale maximum that is not greater than 0, or
+          a value outside its scale.</li>
+        <li>A {{SyntaxError}} [=exception=] when a string is not a [=conforming C3L
+          string=].</li>
+      </ul>
+    </section>
+
+    <section id="api-members">
+      <h3>Members</h3>
+
+      <dl data-dfn-for="C3LScore">
+        <dt><dfn data-dfn-type="constructor" data-lt="C3LScore(score)|constructor(score)">new C3LScore(<var>score</var>)</dfn></dt>
+        <dd>
+          <ol class="algorithm">
+            <li>If <var>score</var> is not a Number, <a data-cite="WEBIDL#dfn-throw">throw</a> a {{TypeError}}.</li>
+            <li>If <var>score</var> is not an integer from 1 to 350, <a data-cite="WEBIDL#dfn-throw">throw</a> a
+              {{RangeError}}. In particular, NaN, the infinities, 0, 351 and any number with a
+              fractional part are not [=scores=]. The value is not rounded or converted.</li>
+            <li>Set [=this=]'s {{C3LScore/value}} to <var>score</var>.</li>
+          </ol>
+          <p>A string such as "<code>267</code>" is not a Number and is not converted.</p>
+        </dd>
+      </dl>
+
+      <dl data-dfn-for="C3LScore">
+        <dt><dfn data-dfn-type="attribute">value</dfn></dt>
+        <dd>The [=C3L score=] that the object holds.</dd>
+        <dt><dfn data-dfn-type="attribute">band</dfn></dt>
+        <dd>The result of [=find the band=] for {{C3LScore/value}}, as one of the five strings
+          of {{BandName}}.</dd>
+        <dt><dfn data-dfn-type="attribute">halfStars</dfn></dt>
+        <dd>The [=half-star value=] of {{C3LScore/value}}.</dd>
+        <dt><dfn data-dfn-type="attribute">quarterStars</dfn></dt>
+        <dd>The [=quarter-star value=] of {{C3LScore/value}}.</dd>
+        <dt><dfn data-dfn-type="attribute">tenPoint</dfn></dt>
+        <dd>The [=one-decimal 10-point value=] of {{C3LScore/value}}.</dd>
+        <dt><dfn data-dfn-type="attribute">hundredPoint</dfn></dt>
+        <dd>The [=integer 100-point value=] of {{C3LScore/value}}.</dd>
+      </dl>
+
+      <p>
+        The three attributes that hold decimals are the {{double}} nearest to the exact result of
+        the named algorithm. The exact result and the displayed digits are still the ones the
+        algorithm gives: for example, the {{double}} nearest to 7.6 is shown as 7.6.
+      </p>
+
+      <dl data-dfn-for="C3LScore">
+        <dt><dfn data-dfn-type="method" data-lt="parse(input)">parse(<var>input</var>)</dfn>, static</dt>
+        <dd>
+          <ol class="algorithm">
+            <li>Let <var>result</var> be the result of [=parse a C3L score|parsing a C3L score=]
+              from <var>input</var>.</li>
+            <li>If <var>result</var> is failure, <a data-cite="WEBIDL#dfn-throw">throw</a> a {{SyntaxError}} [=exception=].</li>
+            <li>Return a new {{C3LScore}} whose {{C3LScore/value}} is <var>result</var>.</li>
+          </ol>
+        </dd>
+        <dt><dfn data-dfn-type="method" data-lt="aggregate(scores)">aggregate(<var>scores</var>)</dfn>, static</dt>
+        <dd>
+          <ol class="algorithm">
+            <li>Let <var>result</var> be the result of [=aggregate|aggregating=] the
+              {{C3LScore/value}} of each item of <var>scores</var>.</li>
+            <li>If <var>result</var> is failure, <a data-cite="WEBIDL#dfn-throw">throw</a> a {{RangeError}}.</li>
+            <li>Return a new {{C3LScore}} whose {{C3LScore/value}} is <var>result</var>.</li>
+          </ol>
+          <p>
+            A {{TypeError}} is thrown, by the conversion of the argument, for an item that is not
+            a {{C3LScore}}. Plain numbers are aggregated by constructing a {{C3LScore}} from
+            each.
+          </p>
+        </dd>
+        <dt><dfn data-dfn-type="method" data-lt="toScale(max)">toScale(<var>max</var>)</dfn></dt>
+        <dd>
+          <ol class="algorithm">
+            <li>Let <var>result</var> be the result of [=convert to a reference
+              scale|converting to a reference scale=] the {{C3LScore/value}}, given
+              <var>max</var>.</li>
+            <li>If <var>result</var> is failure, <a data-cite="WEBIDL#dfn-throw">throw</a> a {{RangeError}}.</li>
+            <li>Return <var>result</var>.</li>
+          </ol>
+          <p>
+            The result is not rounded to decimals. <var>max</var> is a {{double}}, so a
+            {{TypeError}} is thrown for NaN and the infinities.
+          </p>
+        </dd>
+        <dt><dfn data-dfn-type="method" data-lt="fromScale(value, max)">fromScale(<var>value</var>, <var>max</var>)</dfn>, static</dt>
+        <dd>
+          <ol class="algorithm">
+            <li>Let <var>result</var> be the result of [=convert from a reference
+              scale|converting from a reference scale=] <var>value</var>, given
+              <var>max</var>.</li>
+            <li>If <var>result</var> is failure, <a data-cite="WEBIDL#dfn-throw">throw</a> a {{RangeError}}.</li>
+            <li>Return a new {{C3LScore}} whose {{C3LScore/value}} is <var>result</var>.</li>
+          </ol>
+          <p>
+            <var>value</var> and <var>max</var> are {{double}} values, so a {{TypeError}} is
+            thrown for NaN and the infinities. Each is read as the shortest decimal that gives back
+            the same {{double}}, which is what ToString gives: 0.25 means exactly 1/4, not the
+            binary value nearest to it.
+          </p>
+        </dd>
+      </dl>
+
+      <p>
+        The <dfn class="export" data-dfn-type="dfn" data-dfn-for="C3LScore">stringification behavior</dfn> of
+        {{C3LScore}} returns the result of [=serialize a C3L score|serializing=]
+        {{C3LScore/value}}.
+      </p>
+
+      <p class="note">
+        A {{double}} cannot hold every exact result of {{C3LScore/toScale()}}. A program that
+        shows a fixed number of decimals, and has to [=round=] an exact half at the last decimal,
+        needs the exact fraction from [[[#to-reference-scale]]] and not the {{double}}.
+      </p>
+
+      <div class="example" id="example-api">
+        <p>
+          <code>new C3LScore(267)</code> has a {{C3LScore/value}} of 267, a
+          {{C3LScore/band}} of "<code><span data-check="band(267)">Good</span></code>" and a
+          {{C3LScore/hundredPoint}} of <span data-check="hundred_point(267)">76</span>. Its
+          {{C3LScore/quarterStars}} is
+          <span data-check="to_fixed(quarter_stars(267), 2)">3.75</span>, and converting it to a
+          string gives "<code><span data-check="serialize(267)">267/350</span></code>".
+        </p>
+        <p>
+          <code>C3LScore.parse("267/350")</code> returns an object equal to that one.
+          <code>C3LScore.parse("0267/350")</code> throws a {{SyntaxError}} [=exception=].
+          <code>new C3LScore(0)</code> and <code>new C3LScore(267.5)</code> throw a
+          {{RangeError}}, and <code>new C3LScore("267")</code> throws a {{TypeError}}.
+        </p>
+        <p>
+          <code>C3LScore.fromScale(7.5, 10).value</code> is
+          <span data-check="from_scale('7.5', 10)">263</span>.
+        </p>
+      </div>
     </section>
   </section>
 
