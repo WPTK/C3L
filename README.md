@@ -70,6 +70,77 @@ the index page at <https://wptk.github.io/C3L/>.
 | Displays | Seven-segment and dot matrix | Which segments and dots are lit for each character | [source](signals/sevensegment) |
 | Notes | MIDI | The score spelled as pitches, then one note for the band | [source](signals/midi) |
 | Tap code | Knocks | The 5 by 5 knock code, extended for digits and the slash | [source](signals/tapcode) |
+| Model | Smithy | Smithy 2.0 shapes with range and pattern traits | [source](lang/smithy) |
+| Definitions | CUE | Constraints and the full set of operations in CUE | [source](lang/cue) |
+| Module | Pkl | Constrained types and functions, with tests | [source](lang/pkl) |
+| Policy | Rego | Open Policy Agent rules with tests | [source](lang/rego) |
+| Schema | LinkML | LinkML schema with rules that the band agrees with the score | [source](lang/linkml) |
+| Model | TypeSpec | TypeSpec scalars and models, compiled to JSON Schema | [source](lang/typespec) |
+| Contracts | Nickel | Nickel contracts and functions | [source](lang/nickel) |
+| Schema | KCL | KCL schema with check blocks | [source](lang/kcl) |
+| Library | Jsonnet | The operations as a Jsonnet library | [source](lang/jsonnet) |
+| Expressions | CEL | Common Expression Language checks, run with cel-go | [source](lang/cel) |
+| Rules | Schematron | ISO Schematron rules over an XML rating | [source](lang/schematron) |
+| Table schema | Frictionless | Table Schema for ratings in CSV | [source](lang/frictionless) |
+| Document | AsciiDoc | The spec in AsciiDoc | [source](pub/asciidoc/c3l.adoc) |
+| Book | EPUB | The spec as an EPUB 3 book that passes EPUBCheck | [source](pub/epub) |
+| Article | JATS | The spec in the Journal Article Tag Set | [source](pub/jats/c3l.xml) |
+| Model act | Akoma Ntoso | The spec as legal XML, written as model text with numbered sections | [source](pub/akn/c3l-act.xml) |
+| Request for implementation | SRFI-style | An SRFI-style document with a Scheme implementation and tests | [source](pub/srfi) |
+| Documentation | Sphinx | A Sphinx project whose examples run as doctests | [source](pub/sphinx) |
+| Document | Org-mode | The spec in Org-mode with executable source blocks | [source](pub/org/c3l.org) |
+| Improvement proposal | EIP-style | The spec in the structure of an Ethereum Improvement Proposal | [source](pub/eip/eip-0.md) |
+| Paper | groff ms | The spec in the classic Unix paper macros | [source](pub/groff-ms/c3l.ms) |
+| Document | SGML | The spec in SGML with its own DTD | [source](pub/sgml) |
+| Header field | HTTP | A C3L-Score structured field | [source](carriers/protocol/http-header) |
+| URI scheme | c3l: | A c3l: URI scheme template, not registered | [source](carriers/protocol/uri-scheme) |
+| Media type | application/c3l+json | A media type template, not registered | [source](carriers/protocol/media-type) |
+| Record | DNS TXT | A TXT record convention | [source](carriers/protocol/dns-txt) |
+| Markup | HTML meta, microdata, RDFa | Carrying a score in a web page | [source](carriers/protocol/html) |
+| Feed element | Atom and RSS | A c3l:score extension element | [source](carriers/protocol/feed) |
+| Metadata | XMP | Image and PDF metadata, written and read with ExifTool | [source](carriers/protocol/xmp) |
+| Tags | ID3 and Vorbis | Audio file tags | [source](carriers/protocol/audio) |
+| Properties | iCalendar and vCard | Calendar and contact properties | [source](carriers/protocol/calendar) |
+| Trailer | Git | A commit trailer and a notes convention | [source](carriers/protocol/git) |
+| Procedure | Dice | Drawing a uniformly random score with a d10, a d7 and a d5 | [source](carriers/procedure/dice) |
+| Procedure | Playing cards | Drawing a uniformly random score from a deck | [source](carriers/procedure/cards) |
+| Slide rule | SVG | A printable linear and circular slide rule | [source](carriers/procedure/slide-rule) |
+| Lookup wheel | SVG | A printable wheel that shows the band | [source](carriers/procedure/volvelle) |
+| Turing machine | State table | A 19-state machine that halts with the band | [source](carriers/machine/turing) |
+| Lambda calculus | Church numerals | Validate and band with no primitives | [source](carriers/machine/lambda) |
+| Counter machine | Program | A register machine that computes the band | [source](carriers/machine/counter) |
+| Project | Scratch | A Scratch block that reports the band | [source](carriers/machine/scratch) |
+| Vocabulary | RDF and OWL | An OWL vocabulary aligned to Schema.org | [source](rdf/c3l.ttl) |
+| Concept scheme | SKOS | The five bands as a SKOS scheme | [source](rdf/bands.skos.ttl) |
+| Shapes | SHACL | Shapes that validate a rating graph | [source](rdf/shapes.ttl) |
+| Queries | SPARQL | Band, aggregate and mismatch queries | [source](rdf/queries) |
+| Specification | TLA+ | The facts as invariants, checked by TLC | [source](formal/tla/C3L.tla) |
+| Proofs | Rocq | Machine-checked proofs in Rocq (Coq) | [source](formal/rocq/C3L.v) |
+| Proofs | Isabelle/HOL | A checked Isabelle theory | [source](formal/isabelle/C3L.thy) |
+| Verified program | Dafny | Functions with contracts and lemmas, verified by Dafny | [source](formal/dafny/C3L.dfy) |
+| Scripts | SMT-LIB | Each fact as an unsatisfiable query for Z3 | [source](formal/smt) |
+| Lookup table | CSV and regex | All 350 scores, and one regular expression tested in three engines | [source](media/table) |
+| State machine | Graphviz | The strict parser as a finite automaton | [source](media/fsm) |
+| Calculator | HTML and CSS | A calculator with no script | [source](media/html-css) |
+| Conversion chart | SVG and PDF | A printable one-page chart with aligned rulers | [source](media/chart) |
+| QR code | QR | The serialization as a QR payload, encoded and read back | [source](media/qr) |
+| Sheet music | LilyPond | A score for a score: the band as a pitch | [source](media/music) |
+| Slider | OpenSCAD | A 3D model of a 350-tick ruler with a marker | [source](media/openscad) |
+| Unit definitions | GNU units | The linear conversions as a units file | [source](media/units) |
+| Font | OpenType | A font whose ligatures turn the serialization into stars | [source](media/font) |
+| Programs | Brainfuck, Shakespeare, INTERCAL | Three programs that print the band | [source](media/esolang) |
+| Implementation | Ada | A range type holds the score | [source](classic/ada) |
+| Implementation | Pascal | Free Pascal unit with a subrange type | [source](classic/pascal) |
+| Implementation | ALGOL 68 | For Algol 68 Genie | [source](classic/algol68) |
+| Implementation | REXX | For Regina REXX | [source](classic/rexx) |
+| Implementation | Erlang | Binary pattern matching for the parser | [source](classic/erlang) |
+| Implementation | Elixir | An Elixir module | [source](classic/elixir) |
+| Implementation | jq | A jq library that reads the vectors directly | [source](classic/jq) |
+| Implementation | Nix | The scale as pure Nix functions | [source](classic/nix) |
+| Implementation | WebAssembly | The integer functions in WebAssembly text format | [source](classic/wat) |
+| Implementation | x86-64 assembly | NASM routines with a C driver | [source](classic/nasm) |
+| Circuit | VHDL | A combinational band decoder, simulated with GHDL | [source](classic/vhdl) |
+| Circuit | Verilog | The same circuit, simulated with Icarus Verilog | [source](classic/verilog) |
 <!-- versions:end -->
 
 Every number in every document is checked against the reference implementation by the test suite

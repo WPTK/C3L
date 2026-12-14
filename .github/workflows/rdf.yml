@@ -1,0 +1,20 @@
+name: RDF
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rdf:
+    name: Linked data checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install rdflib pyshacl
+      - run: python scripts/check_rdf.py

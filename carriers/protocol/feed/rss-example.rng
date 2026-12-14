@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A small RSS 2.0 schema, enough for the example feed, with c3l:score allowed once in an item.
+     It is not a full RSS schema. -->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <include href="c3l-feed.rng">
+    <start>
+      <element name="rss">
+        <attribute name="version"><value>2.0</value></attribute>
+        <element name="channel">
+          <element name="title"><text/></element>
+          <element name="link"><data type="anyURI"/></element>
+          <element name="description"><text/></element>
+          <oneOrMore>
+            <element name="item">
+              <element name="title"><text/></element>
+              <optional><element name="link"><data type="anyURI"/></element></optional>
+              <optional>
+                <ref name="c3l.score"/>
+              </optional>
+            </element>
+          </oneOrMore>
+        </element>
+      </element>
+    </start>
+  </include>
+</grammar>

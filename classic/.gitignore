@@ -1,0 +1,11 @@
+# Build outputs of the classic implementations.
+_build/
+obj/
+*.o
+*.beam
+*.ali
+*.ppu
+*.wasm
+*.wast
+*.vcd
+*.cf

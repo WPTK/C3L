@@ -1,0 +1,9 @@
+$ORIGIN example.org.
+$TTL 3600
+@               IN SOA ns1.example.org. hostmaster.example.org. 1 7200 3600 1209600 3600
+@               IN NS  ns1.example.org.
+ns1             IN A   192.0.2.1
+_c3l            IN TXT "v=C3L1; score=267/350"
+_c3l.one        IN TXT "v=C3L1; score=1/350"
+_c3l.top        IN TXT "v=C3L1; score=350/350; band=Excellent"
+_c3l.mid        IN TXT "v=C3L1; score=175/350; band=Average"

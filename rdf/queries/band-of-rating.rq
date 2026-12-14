@@ -1,0 +1,18 @@
+# The band of each rating, computed from its score.
+# Run over the ratings plus c3l.ttl (which holds the bands and their lowest scores).
+#
+# The band index is FLOOR((score - 1) / 70), 0 to 4. The lowest score of that
+# band is 70 * index + 1. Only whole numbers take part; the quotient is
+# a decimal with no rounding error because it is floored at once.
+PREFIX c3l: <https://wptk.github.io/C3L/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?rating ?score ?band
+WHERE {
+  ?rating a c3l:Rating ;
+          c3l:score ?score .
+  FILTER (datatype(?score) = xsd:integer && ?score >= 1 && ?score <= 350)
+  BIND (xsd:integer(70 * FLOOR((?score - 1) / 70) + 1) AS ?lowest)
+  ?band c3l:lowestScore ?lowest .
+}
+ORDER BY ?rating ?score

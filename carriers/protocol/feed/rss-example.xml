@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:c3l="https://wptk.github.io/C3L/ns/feed">
+  <channel>
+    <title>Example Ratings</title>
+    <link>https://example.org/</link>
+    <description>Ratings with a C3L score</description>
+    <item>
+      <title>Example Work</title>
+      <link>https://example.org/work/1</link>
+      <c3l:score>350/350</c3l:score>
+    </item>
+    <item>
+      <title>Unrated Work</title>
+    </item>
+  </channel>
+</rss>
