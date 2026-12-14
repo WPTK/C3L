@@ -61,15 +61,15 @@ Definition fold (ds : list Z) (acc : Z) : Z :=
   fold_left (fun a d => a * 10 + d) ds acc.
 
 Definition allDigits (ds : list Z) : bool :=
-  forallb (fun d => (0 <=? d) && (d <=? 9)) ds.
+  forallb (fun d => andb (0 <=? d) (d <=? 9)) ds.
 
 (* Parse: 1 to 3 digits, no leading zero, value 1..350. *)
 Definition parse (ds : list Z) : option Z :=
   match ds with
   | [] => None
   | d0 :: _ =>
-    if (Nat.leb (length ds) 3) && allDigits ds && negb (d0 =? 0)
-       && (1 <=? fold ds 0) && (fold ds 0 <=? 350)
+    if andb (andb (andb (andb (Nat.leb (length ds) 3) (allDigits ds)) (negb (d0 =? 0)))
+            (1 <=? fold ds 0)) (fold ds 0 <=? 350)
     then Some (fold ds 0) else None
   end.
 
@@ -130,6 +130,7 @@ Proof.
   pose proof (forall_range
     (fun w => match parse (serialize w) with Some v => v =? w | None => false end)
     ltac:(vm_compute; reflexivity) w Hw) as H.
+  cbv beta in H.
   destruct (parse (serialize w)) as [v|]; [|discriminate].
   apply Z.eqb_eq in H. subst. reflexivity.
 Qed.
@@ -139,7 +140,8 @@ Qed.
 (* The rounded mean of any two valid scores is a valid score. *)
 Theorem aggregate2_valid :
   forall a b, valid a -> valid b -> valid (roundDiv (a + b) 2).
-Proof. unfold valid, roundDiv. intros. lia. Qed.
+Proof. unfold valid, roundDiv. intros a b Ha Hb.
+  replace (2 * 2) with 4 by reflexivity. lia. Qed.
 
 (* For every n >= 1 and every sum s with n <= s <= 350 n, the rounded mean s / n
    is between 1 and 350. *)
@@ -153,7 +155,7 @@ Proof.
   set (m := (2 * s + n) mod (2 * n)) in *.
   split.
   - destruct (Z_lt_ge_dec r 1) as [Hr | Hr]; [|lia].
-    assert (n * r <= 0) by (apply Z.mul_nonpos_nonneg; lia).
+    assert (n * r <= 0) by (apply Z.mul_nonneg_nonpos; lia).
     nia.
   - destruct (Z_le_gt_dec r 350) as [Hr | Hr]; [lia|].
     assert (n * 351 <= n * r) by (apply Z.mul_le_mono_nonneg_l; lia).
@@ -166,7 +168,7 @@ Proof.
   induction xs as [|x t IH]; intros H.
   - simpl. lia.
   - inversion H as [|? ? Hx Ht]; subst. specialize (IH Ht).
-    unfold valid in Hx. simpl length. rewrite Nat2Z.inj_succ. unfold sumZ in *. simpl. lia.
+    unfold valid in Hx. unfold sumZ in *. cbn [fold_right length]. lia.
 Qed.
 
 (* The rounded mean of a non-empty list of valid scores is a valid score. *)
@@ -175,8 +177,8 @@ Theorem aggregate_valid :
 Proof.
   intros xs Hne H. unfold aggregate, valid.
   pose proof (sumZ_bounds xs H) as [B1 B2].
-  destruct xs as [|x t]; [contradiction|].
-  apply roundDiv_mean_bounds; [simpl length; lia | exact B1 | exact B2].
+  destruct xs as [|x t]; [exfalso; apply Hne; reflexivity|].
+  apply roundDiv_mean_bounds; [cbn [length]; lia | exact B1 | exact B2].
 Qed.
 
 (* ---------- conversion from another scale ---------- *)

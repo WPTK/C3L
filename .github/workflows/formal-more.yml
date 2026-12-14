@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Download Isabelle
         run: |
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/isabelle.tar.gz" https://isabelle.in.tum.de/dist/Isabelle2026_linux.tar.gz
+          curl -fsSL --retry 3 --max-time 900 -o "$RUNNER_TEMP/isabelle.tar.gz" "https://dists.isabelle.cit.tum.de/dist/Isabelle2026_linux.tar.gz?token=Isabelle"
           tar -xzf "$RUNNER_TEMP/isabelle.tar.gz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/Isabelle2026/bin" >> "$GITHUB_PATH"
       - name: Check
