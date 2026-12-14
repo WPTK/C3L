@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Aggregation</title>
+  </head>
+  <body>
+    <section epub:type="chapter" id="aggregation">
+      <h1>Aggregation</h1>
+      <p>Several scores for the same thing are combined into one by taking their mean.</p>
+      <div class="algorithm" id="algo-aggregate">
+        <p>To <em>aggregate</em> a list of scores:</p>
+        <ol>
+          <li>If the list is empty, return failure.</li>
+          <li>Let sum be the sum of the items in the list.</li>
+          <li>Let count be the number of items in the list.</li>
+          <li>Return sum ÷ count, rounded.</li>
+        </ol>
+      </div>
+      <p>The result of this algorithm is a C3L score. A program MUST NOT present an aggregate as a C3L score with a fractional part: there is no <code>273.5/350</code>.</p>
+      <p>The mean MUST be rounded once, after the division. A program SHOULD aggregate the original scores, because an aggregate of aggregates can differ from the aggregate of the scores behind them.</p>
+      <div class="example" id="example-aggregation">
+        <p>The mean of 267 and 280 is 273.5, which lands exactly on a half and goes up: the aggregate is <span data-check="aggregate([267, 280])">274</span>.</p>
+        <p>The mean of 70 and 71 is 70.5, so the aggregate is <span data-check="aggregate([70, 71])">71</span>. One <span data-check="band(70)">Poor</span> score and one <span data-check="band(71)">Fair</span> score aggregate to <span data-check="band(aggregate([70, 71]))">Fair</span>.</p>
+        <p>The mean of 267, 300 and 141 is exactly <span data-check="aggregate([267, 300, 141])">236</span>.</p>
+      </div>
+    </section>
+  </body>
+</html>

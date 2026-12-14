@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Conformance classes</title>
+  </head>
+  <body>
+    <section epub:type="chapter" id="conformance-classes">
+      <h1>Conformance classes</h1>
+      <p>This document defines requirements for four kinds of thing.</p>
+      <dl>
+        <dt>Conforming C3L score</dt>
+        <dd>A value that meets the requirements of <a href="03-scores-and-bands.xhtml#valid-scores">Valid scores</a>.</dd>
+        <dt>Conforming C3L string</dt>
+        <dd>A string for which the algorithm to parse a C3L score does not return failure.</dd>
+        <dt>Conforming C3L producer</dt>
+        <dd>A program that writes scores as text. Everything it writes as a score MUST be a conforming C3L string, produced as described in <a href="05-serialization.xhtml#serializing">Serializing</a>. If it offers input controls, they MUST meet the requirements of <a href="04-entering.xhtml#input-methods">Input methods</a>.</dd>
+        <dt>Conforming C3L processor</dt>
+        <dd>A program that reads, combines or converts scores. It MUST parse as described in <a href="05-serialization.xhtml#parsing">Parsing</a>, aggregate as described in <a href="06-aggregation.xhtml#aggregation">Aggregation</a>, and convert as described in <a href="07-conversion.xhtml#conversion">Conversion</a> and <a href="08-rounded-variants.xhtml#rounded-variants">Rounded variants</a>, for each of those operations that it supports. It MUST round as defined in <a href="02-terminology.xhtml#terminology">Terminology</a> wherever those sections say "rounded".</dd>
+      </dl>
+      <p>A program MAY implement the algorithms in this document in any way, as long as the results are the same as the results of the algorithms as written.</p>
+      <p>A reference implementation in Python, with tests for every example in this document, is in the WPTK/C3L repository on GitHub.</p>
+    </section>
+  </body>
+</html>
