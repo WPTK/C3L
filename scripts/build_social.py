@@ -197,7 +197,7 @@ def cards() -> dict[str, str]:
         f'<div><div style="display:flex;align-items:baseline;gap:22px;margin-bottom:16px">'
         f'<span class="huge tnum" style="font-size:104px">{len(versions)}</span>'
         f'<span style="font-size:36px">versions of one rating scale</span></div>'
-        f'<div class="mute" style="font-size:17px;line-height:1.45">{wall}</div></div>',
+        f'<div class="mute" style="font-size:16.7px;line-height:1.48">{wall}</div></div>',
         "wptk.github.io/C3L",
     )
     return out
