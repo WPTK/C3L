@@ -11,8 +11,8 @@
 # Commands can be overridden with environment variables: GAWK, MAWK, GFORTRAN,
 # COBC, SWIPL, GFORTH, GS, JCONSOLE, SOFFICE, PYTHON.
 #
-# J is not packaged for Ubuntu; when jconsole is not on the PATH the official 9.4
-# release is downloaded into a temporary directory.
+# J is not packaged for Ubuntu; unless JCONSOLE is set, the official 9.4 release is
+# downloaded into a temporary directory.
 
 cd "$(dirname "$0")/.." || exit 2
 root=$(pwd)
@@ -108,26 +108,18 @@ run_postscript() {
 }
 
 run_j() {
-    jc=${JCONSOLE:-jconsole}
-    if ! command -v "$jc" > /dev/null 2>&1; then
+    # A program called jconsole on the PATH is usually the Java monitoring tool, so
+    # J is taken from JCONSOLE, or else downloaded.
+    jc=${JCONSOLE:-}
+    if [ -z "$jc" ]; then
         mkdir -p "$tmp/j"
         if curl -fsSL https://www.jsoftware.com/download/j9.4/install/j9.4_linux64.tar.gz | tar xz -C "$tmp/j"; then
             jc=$(find "$tmp/j" -name jconsole -type f | head -n 1)
         fi
     fi
-    command -v "$jc" > /dev/null 2>&1 || [ -x "$jc" ] || { missing j jconsole; return; }
+    [ -n "$jc" ] && [ -x "$jc" ] || { missing j "jconsole (J 9.4)"; return; }
     timeout 120 "$jc" impl/j/test_c3l.ijs > "$tmp/j.out" 2>&1 < /dev/null
-    s=$?
-    if [ $s -ne 0 ]; then
-        echo "--- jconsole diagnostics"
-        ls -la "$(dirname "$jc")" | head -20
-        echo "echo 'hello'
-exit 0" > "$tmp/hello.ijs"
-        timeout 20 "$jc" "$tmp/hello.ijs" < /dev/null 2>&1 | head -5
-        echo "script form status: $?"
-        printf "echo 'hello stdin'\nexit 0\n" | timeout 20 "$jc" 2>&1 | head -5
-    fi
-    verdict j $s "$tmp/j.out"
+    verdict j $? "$tmp/j.out"
 }
 
 run_spreadsheet() {
