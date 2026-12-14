@@ -5,8 +5,16 @@
 C3L is a rating scale with 350 points. The name is short for CCCL, which is 350 in Roman numerals.
 It is also called the 350-star rating system.
 
-- **Spec:** <https://wptk.github.io/C3L/>
-- **Original proposal:** <https://wptk.org/350.html>
+## Documents
+
+| Document | What it is | Where |
+| -------- | ---------- | ----- |
+| C3L specification | The normative spec: scores, bands, serialization, aggregation, conversion | [Published](https://wptk.github.io/C3L/) · [source](spec/c3l.bs) |
+| The 350-Star Rating System | The original proposal, and the source of truth for the scale | [wptk.org/350.html](https://wptk.org/350.html) |
+| Reference implementation | Python, no dependencies | [src/c3l/\_\_init\_\_.py](src/c3l/__init__.py) |
+| Test suite | Every example from the proposal and every number in the spec | [tests/](tests/) |
+
+Each later phase in the [roadmap](#roadmap) adds a document. It gets a row here when it lands.
 
 This repo holds the spec (written in [Bikeshed](https://speced.github.io/bikeshed/)), a reference
 implementation in Python with no dependencies, and tests that check every number in the spec against
