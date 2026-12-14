@@ -177,6 +177,9 @@ An input control should show the band of the current C3L score, and may show the
 [[serialization]]
 == Serialization and parsing
 
+[[serialization-general]]
+=== General
+
 A C3L score is written as text in the form "267/350": the C3L score, a slash, and 350.
 
 [[serializing]]
@@ -208,9 +211,6 @@ A parser shall return failure for every character string that this algorithm fai
 
 NOTE: The check for a leading U+0030 (0) rejects both "0/350" and numbers with leading zeros such as "0267/350". Because the denominator has to match "350" exactly, "267/5", "267/0350" and "267/350.0" all fail.
 
-[[example-parsing]]
-[example]
-====
 [[table-parsing]]
 .Parsing examples
 [cols="2,1,3",options="header"]
@@ -228,7 +228,6 @@ NOTE: The check for a leading U+0030 (0) rejects both "0/350" and numbers with l
 | "267 / 350" | failure | Spaces
 | "267.0/350" | failure | Decimal point
 |===
-====
 
 [[aggregation]]
 == Aggregation
@@ -332,6 +331,9 @@ The result is always a C3L score. The floor of 1 in step 4 exists because a refe
 
 [[rounded-variants]]
 == Rounded variants
+
+[[rounded-variants-general]]
+=== General
 
 Most sites that show stars show them in fixed steps. This clause defines four common displays. Each takes a C3L score stem:[W] and returns a value on a reference scale.
 
@@ -467,4 +469,4 @@ The questions have no point weights, and no calculation turns the answers into a
 [bibliography]
 == Bibliography
 
-* [[[proposal,WPTK 350]]], _The 350-Star Rating System_, https://wptk.org/350.html
+* [[[proposal,1]]], _The 350-Star Rating System_, https://wptk.org/350.html
