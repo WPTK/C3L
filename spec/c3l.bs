@@ -281,6 +281,40 @@ exactly, "<code>267/5</code>", "<code>267/0350</code>" and "<code>267/350.0</cod
   </table>
 </div>
 
+Grammar {#grammar}
+------------------
+
+<em>This section is non-normative.</em>
+
+The grammar below, in the ABNF of [[RFC5234]], describes the same strings as the
+[=parse a C3L score=] algorithm. It matches exactly the
+<span data-check="MAX_SCORE">350</span> strings from "<code>1/350</code>" to
+"<code>350/350</code>", and no other string. It uses only numeric character values, so letter case
+plays no part. <code>DIGIT</code> is the core rule of [[RFC5234]] appendix B.1: <code>%x30-39</code>.
+
+<pre class="abnf" id="abnf-c3l">
+; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; Matches exactly the 350 strings "1/350" through "350/350".
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39
+</pre>
+
+If the grammar and the algorithm ever disagree, the algorithm is the definition. A standalone copy of
+the grammar is `grammar/c3l.abnf` in the repository, and a test checks that it is identical to the
+block above.
+
 Aggregation {#aggregation}
 ==========================
 
