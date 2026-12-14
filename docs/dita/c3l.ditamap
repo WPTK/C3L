@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<!-- Computed values in the topics are marked with a processing instruction placed directly
+     before the element that holds the text (the target is named c3l-check, its data is the expression).
+     tests/test_docs_more_numbers.py evaluates each EXPRESSION against the reference
+     implementation and compares the result with TEXT. -->
+<map xml:lang="en">
+  <title>C3L: The 350-Star Rating System</title>
+  <topicmeta>
+    <author>WPTK</author>
+    <publisher>WPTK</publisher>
+    <othermeta name="license" content="Licensed under the MIT License"/>
+  </topicmeta>
+  <topicref href="topics/intro.dita" type="concept"/>
+  <topicref href="topics/terminology.dita" type="concept"/>
+  <topicref href="topics/scores-and-bands.dita" type="concept">
+    <topicref href="topics/band-table.dita" type="reference"/>
+    <topicref href="topics/find-the-band.dita" type="task"/>
+  </topicref>
+  <topicref href="topics/input-methods.dita" type="concept">
+    <topicref href="topics/quiz.dita" type="concept"/>
+  </topicref>
+  <topicref href="topics/serialization.dita" type="concept">
+    <topicref href="topics/serialize.dita" type="task"/>
+    <topicref href="topics/parse.dita" type="task"/>
+    <topicref href="topics/grammar.dita" type="reference"/>
+  </topicref>
+  <topicref href="topics/aggregate.dita" type="task"/>
+  <topicref href="topics/conversion.dita" type="concept">
+    <topicref href="topics/convert-to-scale.dita" type="task"/>
+    <topicref href="topics/convert-from-scale.dita" type="task"/>
+    <topicref href="topics/common-scales.dita" type="reference"/>
+  </topicref>
+  <topicref href="topics/rounded-variants.dita" type="concept">
+    <topicref href="topics/half-stars.dita" type="task"/>
+    <topicref href="topics/quarter-stars.dita" type="task"/>
+    <topicref href="topics/ten-point.dita" type="task"/>
+    <topicref href="topics/hundred-point.dita" type="task"/>
+  </topicref>
+  <topicref href="topics/api.dita" type="reference"/>
+  <topicref href="topics/examples.dita" type="concept"/>
+  <topicref href="topics/conformance.dita" type="concept"/>
+</map>
