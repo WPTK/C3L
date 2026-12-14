@@ -1,0 +1,9 @@
+{
+  "@context": "../context.jsonld",
+  "@graph": [
+    {
+      "id": "https://example.org/ratings#r1",
+      "type": "Rating"
+    }
+  ]
+}

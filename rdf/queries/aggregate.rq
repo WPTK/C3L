@@ -1,0 +1,17 @@
+# The C3L aggregate of every rating in the graph: the mean of the scores,
+# rounded half up to a whole score.
+#
+# For n scores with sum S the mean is S / n, and rounding it half up is
+# FLOOR(S / n + 1/2) = FLOOR((2 * S + n) / (2 * n)). The numerator and the
+# denominator are integers, so no floating-point rounding takes place.
+# Ratings whose score is not an integer from 1 to 350 are left out.
+PREFIX c3l: <https://wptk.github.io/C3L/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (FLOOR((2 * SUM(?s) + COUNT(?s)) / (2 * COUNT(?s))) AS ?aggregate)
+       (COUNT(?s) AS ?count)
+WHERE {
+  ?rating a c3l:Rating ;
+          c3l:score ?s .
+  FILTER (datatype(?s) = xsd:integer && ?s >= 1 && ?s <= 350)
+}

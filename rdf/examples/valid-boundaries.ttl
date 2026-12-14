@@ -1,0 +1,53 @@
+@prefix c3l: <https://wptk.github.io/C3L/ns#> .
+@prefix ex:  <https://example.org/ratings#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:r1 a c3l:Rating ;
+    c3l:score 1 ;
+    c3l:serialization "1/350" ;
+    c3l:band c3l:Poor .
+
+ex:r2 a c3l:Rating ;
+    c3l:score 70 ;
+    c3l:serialization "70/350" ;
+    c3l:band c3l:Poor .
+
+ex:r3 a c3l:Rating ;
+    c3l:score 71 ;
+    c3l:serialization "71/350" ;
+    c3l:band c3l:Fair .
+
+ex:r4 a c3l:Rating ;
+    c3l:score 140 ;
+    c3l:serialization "140/350" ;
+    c3l:band c3l:Fair .
+
+ex:r5 a c3l:Rating ;
+    c3l:score 141 ;
+    c3l:serialization "141/350" ;
+    c3l:band c3l:Average .
+
+ex:r6 a c3l:Rating ;
+    c3l:score 210 ;
+    c3l:serialization "210/350" ;
+    c3l:band c3l:Average .
+
+ex:r7 a c3l:Rating ;
+    c3l:score 211 ;
+    c3l:serialization "211/350" ;
+    c3l:band c3l:Good .
+
+ex:r8 a c3l:Rating ;
+    c3l:score 280 ;
+    c3l:serialization "280/350" ;
+    c3l:band c3l:Good .
+
+ex:r9 a c3l:Rating ;
+    c3l:score 281 ;
+    c3l:serialization "281/350" ;
+    c3l:band c3l:Excellent .
+
+ex:r10 a c3l:Rating ;
+    c3l:score 350 ;
+    c3l:serialization "350/350" ;
+    c3l:band c3l:Excellent .

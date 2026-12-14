@@ -1,0 +1,6 @@
+@prefix c3l: <https://wptk.github.io/C3L/ns#> .
+@prefix ex:  <https://example.org/ratings#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:r1 a c3l:Rating ;
+    c3l:score 267 .
