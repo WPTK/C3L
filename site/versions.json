@@ -1022,5 +1022,77 @@
     "repo": "classic/verilog",
     "tree": true,
     "about": "The same circuit, simulated with Icarus Verilog"
+  },
+  {
+    "name": "Implementation",
+    "format": "COBOL",
+    "site": null,
+    "repo": "impl/cobol",
+    "tree": true,
+    "about": "GnuCOBOL, free format"
+  },
+  {
+    "name": "Implementation",
+    "format": "Fortran",
+    "site": null,
+    "repo": "impl/fortran",
+    "tree": true,
+    "about": "Fortran 2008, integer kinds only"
+  },
+  {
+    "name": "Implementation",
+    "format": "J",
+    "site": null,
+    "repo": "impl/j",
+    "tree": true,
+    "about": "An array language of the APL family"
+  },
+  {
+    "name": "Implementation",
+    "format": "Prolog",
+    "site": null,
+    "repo": "impl/prolog",
+    "tree": true,
+    "about": "SWI-Prolog, with the parser as a grammar"
+  },
+  {
+    "name": "Implementation",
+    "format": "Forth",
+    "site": null,
+    "repo": "impl/forth",
+    "tree": true,
+    "about": "For Gforth"
+  },
+  {
+    "name": "Implementation",
+    "format": "awk",
+    "site": null,
+    "repo": "impl/awk",
+    "tree": true,
+    "about": "POSIX awk, tested under gawk and mawk"
+  },
+  {
+    "name": "Script",
+    "format": "sed",
+    "site": null,
+    "repo": "impl/sed",
+    "tree": true,
+    "about": "Validates a serialization and prints the band, with regular expressions only"
+  },
+  {
+    "name": "Workbook",
+    "format": "Spreadsheet formulas",
+    "site": null,
+    "repo": "impl/spreadsheet",
+    "tree": true,
+    "about": "Formulas for Excel and LibreOffice, recalculated in CI"
+  },
+  {
+    "name": "Program",
+    "format": "PostScript",
+    "site": null,
+    "repo": "impl/postscript",
+    "tree": true,
+    "about": "Computes and typesets a conversion chart"
   }
 ]
