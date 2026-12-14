@@ -39,6 +39,14 @@ def index_html(versions: list[dict]) -> str:
   <title>C3L</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="C3L, the 350-star rating system.">
+  <meta property="og:title" content="C3L">
+  <meta property="og:description" content="The 350-star rating system.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wptk.github.io/C3L/">
+  <meta property="og:image" content="https://wptk.github.io/C3L/social/c3l-social-01-wordmark-light.png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/Arimo-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="base.css">
 </head>
