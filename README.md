@@ -72,7 +72,7 @@ to print them.
 
 ## Building locally
 
-Tests (Python 3.9 or later):
+Tests (Python 3.11 or later):
 
 ```sh
 pip install pytest
