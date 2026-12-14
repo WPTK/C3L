@@ -7,19 +7,30 @@ It is also called the 350-star rating system.
 
 ## Documents
 
-| Document | What it is | Where |
-| -------- | ---------- | ----- |
-| Index | Links to every version of C3L | [wptk.github.io/C3L](https://wptk.github.io/C3L/) · [source](site/index.html) |
-| C3L specification (Bikeshed) | The normative spec: scores, bands, serialization, aggregation, conversion | [Published](https://wptk.github.io/C3L/spec/) · [source](spec/c3l.bs) |
-| The 350-Star Rating System | The original proposal, and the source of truth for the scale | [wptk.org/350.html](https://wptk.org/350.html) |
-| Reference implementation | Python, no dependencies | [src/c3l/\_\_init\_\_.py](src/c3l/__init__.py) |
-| Test suite | Every example from the proposal and every number in the spec | [tests/](tests/) |
+Every version of C3L, generated from [`site/versions.json`](site/versions.json). The same list is
+the index page at <https://wptk.github.io/C3L/>.
 
-Each later phase in the [roadmap](#roadmap) adds a document. It gets a row here when it lands.
+<!-- versions:begin -->
+| Document | Format | What it is | Where |
+| --- | --- | --- | --- |
+| The 350-Star Rating System | wptk.org | The original proposal, and the source of truth for the scale | [Published](https://wptk.org/350.html) |
+| Specification | Bikeshed | The normative spec, in W3C/WHATWG style | [Published](https://wptk.github.io/C3L/spec/) · [source](spec/c3l.bs) |
+| Standard | Metanorma | The spec as an ISO-style standard | [Published](https://wptk.github.io/C3L/metanorma/) · [source](metanorma/c3l.adoc) |
+| Language specification | Ecmarkup | The spec in TC39 style, with typed abstract operations | [Published](https://wptk.github.io/C3L/ecmarkup/) · [source](ecmarkup/spec.emu) |
+| Paper | Typst | A short paper; its results are computed from a ratings CSV | [Published](https://wptk.github.io/C3L/paper/c3l.pdf) · [source](paper/c3l.typ) |
+| Reference implementation | Python | No dependencies | [source](src/c3l) |
+| Test vectors | JSON | Language-neutral inputs and expected outputs | [source](vectors/c3l-vectors.json) |
+| Grammar | ABNF | The serialization, as in RFC 5234 | [source](grammar/c3l.abnf) |
+| Interface | WebIDL | The `C3LScore` interface | [source](idl/c3l.webidl) |
+| Data definition | CDDL | A C3L record, as in RFC 8610 | [source](cddl/c3l.cddl) |
+| Record schema | JSON Schema | A C3L record, draft 2020-12 | [source](schema/c3l-record.schema.json) |
+| Structured data | JSON-LD | Schema.org `Rating` with `bestRating` 350 and `worstRating` 1 | [source](jsonld) |
+| Table | SQL | CHECK constraints, a generated band column and a quarter-star view | [source](sql/c3l.sql) |
+| Ratings validator | Python | Checks a `ratings.csv` export | [source](scripts/validate_ratings.py) |
+<!-- versions:end -->
 
-This repo holds the spec (written in [Bikeshed](https://speced.github.io/bikeshed/)), a reference
-implementation in Python with no dependencies, and tests that check every number in the spec against
-the implementation.
+Every number in every document is checked against the reference implementation by the test suite
+in [`tests/`](tests/).
 
 ## The scale
 
@@ -108,21 +119,6 @@ in the spec, change or add its check.
 CI runs the tests, builds the spec and publishes it to GitHub Pages on every push to `main`.
 Workflow actions are pinned in `.github/workflows/actions.lock`; after editing a workflow, run
 `gh actions-lock` (from the [gh-actions-lock](https://github.com/github/gh-actions-lock) extension).
-
-## Roadmap
-
-Phase 1 (this repo as it stands): spec, reference implementation, tests and CI.
-
-- **Phase 2:** a WebIDL `C3LScore` interface in the spec, and an ABNF grammar for the serialization.
-- **Phase 3:** a JSON Schema for a C3L record, plus a script that validates a `ratings.csv` export
-  (columns: Title, Authors, Read Status, Dates Read, Star Rating, Review, C3L Rating). It will flag
-  invalid scores, bad formatting, and star ratings that disagree with the C3L score.
-- **Phase 4:** the spec as an Internet-Draft in kramdown-rfc or xml2rfc, in the April Fools RFC
-  tradition.
-- **Phase 5:** Schema.org JSON-LD for ratings on wptk.org (`bestRating` 350, `worstRating` 1).
-- **Phase 6:** an Alloy model checking that quarter-star round trips stay in the same band, and a
-  SQL table with CHECK constraints and a band column.
-- **Phase 7:** a Typst paper with real statistics from real ratings.
 
 ## License
 
