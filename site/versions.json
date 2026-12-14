@@ -246,5 +246,69 @@
     "repo": "schemas/graphql/c3l.graphql",
     "tree": false,
     "about": "SDL with a C3LScore scalar and a Band enum"
+  },
+  {
+    "name": "Proofs",
+    "format": "Why3",
+    "site": null,
+    "repo": "verify/why3/c3l.mlw",
+    "tree": false,
+    "about": "General SMT proofs, including the mean of any number of scores"
+  },
+  {
+    "name": "Proofs",
+    "format": "SPARK Ada",
+    "site": null,
+    "repo": "verify/spark",
+    "tree": true,
+    "about": "Contracts proved by GNATprove"
+  },
+  {
+    "name": "Proofs",
+    "format": "Agda",
+    "site": null,
+    "repo": "verify/agda/C3L.agda",
+    "tree": false,
+    "about": "Every fact decided by computation over all scores"
+  },
+  {
+    "name": "Model check",
+    "format": "CBMC",
+    "site": null,
+    "repo": "verify/cbmc",
+    "tree": true,
+    "about": "Bit-precise bounded model checking of the C functions"
+  },
+  {
+    "name": "Model check",
+    "format": "Kani",
+    "site": null,
+    "repo": "verify/kani",
+    "tree": true,
+    "about": "Bit-precise model checking of the Rust functions and parser"
+  },
+  {
+    "name": "Logic program",
+    "format": "clingo",
+    "site": null,
+    "repo": "verify/clingo",
+    "tree": true,
+    "about": "Answer set programming: each fact as an unsatisfiable violation"
+  },
+  {
+    "name": "Constraint model",
+    "format": "MiniZinc",
+    "site": null,
+    "repo": "verify/minizinc",
+    "tree": true,
+    "about": "Searches for a counterexample to each fact and finds none"
+  },
+  {
+    "name": "Property tests",
+    "format": "Hypothesis",
+    "site": null,
+    "repo": "verify/hypothesis",
+    "tree": true,
+    "about": "Property-based and exhaustive tests of the facts"
   }
 ]
