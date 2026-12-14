@@ -18,7 +18,7 @@ jconsole impl/j/test_c3l.ijs
 
 The vector directory is `impl/_vectors`, or the value of the environment variable `C3L_VECTORS`. The last
 line reads `c3l j: replayed 3339 vectors, 0 failed`, and the exit status is 1 if any vector failed and 2 if
-a vector file cannot be read. `scripts/test_impl_vintage.sh j` downloads J 9.4 into a temporary directory
+a vector file cannot be read. `scripts/test_impl_vintage.sh j` downloads J 9.7 into a temporary directory
 unless the environment variable `JCONSOLE` names a J console.
 
 ## Verbs

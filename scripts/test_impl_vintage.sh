@@ -11,7 +11,7 @@
 # Commands can be overridden with environment variables: GAWK, MAWK, GFORTRAN,
 # COBC, SWIPL, GFORTH, GS, JCONSOLE, SOFFICE, PYTHON.
 #
-# J is not packaged for Ubuntu; unless JCONSOLE is set, the official 9.4 release is
+# J is not packaged for Ubuntu; unless JCONSOLE is set, the official 9.7 release is
 # downloaded into a temporary directory.
 
 cd "$(dirname "$0")/.." || exit 2
@@ -113,7 +113,7 @@ run_j() {
     jc=${JCONSOLE:-}
     if [ -z "$jc" ]; then
         mkdir -p "$tmp/j"
-        if curl -fsSL https://www.jsoftware.com/download/j9.4/install/j9.4_linux64.tar.gz | tar xz -C "$tmp/j"; then
+        if curl -fsSL https://www.jsoftware.com/download/j9.7/install/j9.7_linux64.tar.gz | tar xz -C "$tmp/j"; then
             jc=$(find "$tmp/j" -name jconsole -type f | head -n 1)
         fi
     fi
