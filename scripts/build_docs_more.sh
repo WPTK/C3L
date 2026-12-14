@@ -72,7 +72,7 @@ test -s "$out/docbook/index.html"
 # --- DITA -------------------------------------------------------------------------------------
 echo "== DITA"
 for file in docs/dita/topics/*.dita docs/dita/c3l.ditamap; do
-  XML_CATALOG_FILES="$DITA_OT/catalog-dita.xml" xmllint --noout --valid "$file"
+  XML_CATALOG_FILES="$DITA_OT/catalog-dita.xml" xmllint --huge --noout --valid "$file"
 done
 "$DITA_OT/bin/dita" --input docs/dita/c3l.ditamap --format html5 --output "$out/dita" \
   --processing-mode=strict

@@ -19,7 +19,7 @@ the element that holds it, for example `<?c3l-check band(70)?><ph>Poor</ph>`.
 Each file has a DITA 1.3 DOCTYPE. With the [DITA Open Toolkit](https://www.dita-ot.org/) (release
 zip, needs Java 17 or later) unpacked in `$DITA_OT`:
 
-    XML_CATALOG_FILES=$DITA_OT/catalog-dita.xml xmllint --noout --valid docs/dita/topics/*.dita docs/dita/c3l.ditamap
+    XML_CATALOG_FILES=$DITA_OT/catalog-dita.xml xmllint --huge --noout --valid docs/dita/topics/*.dita docs/dita/c3l.ditamap
 
 ## Build HTML5
 
