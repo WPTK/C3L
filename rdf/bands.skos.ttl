@@ -1,0 +1,51 @@
+@prefix c3l:     <https://wptk.github.io/C3L/ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+# The five C3L bands as a SKOS concept scheme. The concept IRIs are the same as
+# the band individuals in c3l.ttl.
+
+c3l:BandScheme a skos:ConceptScheme ;
+    dcterms:title "C3L bands"@en ;
+    dcterms:creator "WPTK" ;
+    dcterms:license <https://opensource.org/license/mit> ;
+    skos:hasTopConcept c3l:Poor, c3l:Fair, c3l:Average, c3l:Good, c3l:Excellent .
+
+c3l:BandOrder a skos:OrderedCollection ;
+    skos:prefLabel "C3L bands, lowest to highest"@en ;
+    skos:memberList ( c3l:Poor c3l:Fair c3l:Average c3l:Good c3l:Excellent ) .
+
+c3l:Poor a skos:Concept ;
+    skos:inScheme c3l:BandScheme ;
+    skos:topConceptOf c3l:BandScheme ;
+    skos:prefLabel "Poor"@en ;
+    skos:notation "1-70" ;
+    skos:scopeNote "Scores 1 to 70, inclusive."@en .
+
+c3l:Fair a skos:Concept ;
+    skos:inScheme c3l:BandScheme ;
+    skos:topConceptOf c3l:BandScheme ;
+    skos:prefLabel "Fair"@en ;
+    skos:notation "71-140" ;
+    skos:scopeNote "Scores 71 to 140, inclusive."@en .
+
+c3l:Average a skos:Concept ;
+    skos:inScheme c3l:BandScheme ;
+    skos:topConceptOf c3l:BandScheme ;
+    skos:prefLabel "Average"@en ;
+    skos:notation "141-210" ;
+    skos:scopeNote "Scores 141 to 210, inclusive."@en .
+
+c3l:Good a skos:Concept ;
+    skos:inScheme c3l:BandScheme ;
+    skos:topConceptOf c3l:BandScheme ;
+    skos:prefLabel "Good"@en ;
+    skos:notation "211-280" ;
+    skos:scopeNote "Scores 211 to 280, inclusive."@en .
+
+c3l:Excellent a skos:Concept ;
+    skos:inScheme c3l:BandScheme ;
+    skos:topConceptOf c3l:BandScheme ;
+    skos:prefLabel "Excellent"@en ;
+    skos:notation "281-350" ;
+    skos:scopeNote "Scores 281 to 350, inclusive."@en .
