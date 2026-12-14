@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Review",
+  "itemReviewed": {
+    "@type": "Book",
+    "name": "Example Book One"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Example Reviewer"
+  },
+  "reviewRating": {
+    "@type": "Rating",
+    "ratingValue": 267,
+    "bestRating": 350,
+    "worstRating": 1
+  },
+  "reviewBody": "Invented example review."
+}
