@@ -1,0 +1,138 @@
+[
+  {
+    "name": "The 350-Star Rating System",
+    "format": "wptk.org",
+    "site": "https://wptk.org/350.html",
+    "repo": null,
+    "tree": false,
+    "about": "The original proposal, and the source of truth for the scale"
+  },
+  {
+    "name": "Specification",
+    "format": "Bikeshed",
+    "site": "spec/",
+    "repo": "spec/c3l.bs",
+    "tree": false,
+    "about": "The normative spec, in W3C/WHATWG style"
+  },
+  {
+    "name": "Standard",
+    "format": "Metanorma",
+    "site": "metanorma/",
+    "repo": "metanorma/c3l.adoc",
+    "tree": false,
+    "about": "The spec as an ISO-style standard"
+  },
+  {
+    "name": "Language specification",
+    "format": "Ecmarkup",
+    "site": "ecmarkup/",
+    "repo": "ecmarkup/spec.emu",
+    "tree": false,
+    "about": "The spec in TC39 style, with typed abstract operations"
+  },
+  {
+    "name": "Internet-Draft",
+    "format": "kramdown-rfc",
+    "site": "ietf/draft-wptk-c3l-00.html",
+    "repo": "ietf/draft-wptk-c3l-00.md",
+    "tree": false,
+    "about": "The spec as an IETF Internet-Draft"
+  },
+  {
+    "name": "Specification",
+    "format": "ReSpec",
+    "site": "respec/",
+    "repo": "respec/index.html",
+    "tree": false,
+    "about": "The spec in the other W3C spec tool"
+  },
+  {
+    "name": "Enhancement proposal",
+    "format": "PEP",
+    "site": "pep/",
+    "repo": "pep/pep-c3l.rst",
+    "tree": false,
+    "about": "The spec in the structure of a Python Enhancement Proposal"
+  },
+  {
+    "name": "Paper",
+    "format": "Typst",
+    "site": "paper/c3l.pdf",
+    "repo": "paper/c3l.typ",
+    "tree": false,
+    "about": "A short paper; its results are computed from a ratings CSV"
+  },
+  {
+    "name": "Reference implementation",
+    "format": "Python",
+    "site": null,
+    "repo": "src/c3l",
+    "tree": true,
+    "about": "No dependencies"
+  },
+  {
+    "name": "Test vectors",
+    "format": "JSON",
+    "site": null,
+    "repo": "vectors/c3l-vectors.json",
+    "tree": false,
+    "about": "Language-neutral inputs and expected outputs"
+  },
+  {
+    "name": "Grammar",
+    "format": "ABNF",
+    "site": null,
+    "repo": "grammar/c3l.abnf",
+    "tree": false,
+    "about": "The serialization, as in RFC 5234"
+  },
+  {
+    "name": "Interface",
+    "format": "WebIDL",
+    "site": null,
+    "repo": "idl/c3l.webidl",
+    "tree": false,
+    "about": "The `C3LScore` interface"
+  },
+  {
+    "name": "Data definition",
+    "format": "CDDL",
+    "site": null,
+    "repo": "cddl/c3l.cddl",
+    "tree": false,
+    "about": "A C3L record, as in RFC 8610"
+  },
+  {
+    "name": "Record schema",
+    "format": "JSON Schema",
+    "site": null,
+    "repo": "schema/c3l-record.schema.json",
+    "tree": false,
+    "about": "A C3L record, draft 2020-12"
+  },
+  {
+    "name": "Structured data",
+    "format": "JSON-LD",
+    "site": null,
+    "repo": "jsonld",
+    "tree": true,
+    "about": "Schema.org `Rating` with `bestRating` 350 and `worstRating` 1"
+  },
+  {
+    "name": "Table",
+    "format": "SQL",
+    "site": null,
+    "repo": "sql/c3l.sql",
+    "tree": false,
+    "about": "CHECK constraints, a generated band column and a quarter-star view"
+  },
+  {
+    "name": "Ratings validator",
+    "format": "Python",
+    "site": null,
+    "repo": "scripts/validate_ratings.py",
+    "tree": false,
+    "about": "Checks a `ratings.csv` export"
+  }
+]

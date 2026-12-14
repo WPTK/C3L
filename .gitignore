@@ -7,3 +7,4 @@ dist/
 .venv/
 _site/
 spec/c3l.html
+.claude/
