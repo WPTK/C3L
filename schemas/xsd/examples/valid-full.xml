@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<record xmlns="https://wptk.github.io/C3L/ns/1.0">
+  <title>Example Book Two</title>
+  <score>267</score>
+  <serialized>267/350</serialized>
+  <band>Good</band>
+  <authors>
+    <author>Example Author</author>
+  </authors>
+  <dates>
+    <date>2025-03-01</date>
+    <date>2025-03-14</date>
+  </dates>
+  <review>Invented example review.</review>
+</record>

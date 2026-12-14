@@ -370,6 +370,8 @@ To find the quarter-star value of a C3L score stem:[W]:
 
 NOTE: The clamp in step 3 only changes the result for C3L scores from 1 to 8, which would otherwise come out as 0.00. A C3L score of 9 already reaches 0.25 by rounding. The clamp in step 4 never changes the result, because the highest C3L score, 350, is exactly 5.00.
 
+NOTE: Converting a quarter-star value back to C3L does not always give a C3L score in the starting band. Of the 350 C3L scores, 32 come back one band lower: 71 to 78, 141 to 148, 211 to 218 and 281 to 288. These are the first eight scores of the Fair, Average, Good and Excellent bands. No score comes back in a higher band, and none moves by more than one band. A program that needs the band has to keep the C3L score itself, not a rounded display of it.
+
 [[ten-point]]
 === 10-point with one decimal
 
@@ -438,6 +440,7 @@ Rounded displays lose information, so a round trip does not always return the st
 * 267 shows as 3.75 quarter-stars. Converting 3.75 stars back gives 350 x 0.75 = 262.5, which is 263, not 267. Both are Good.
 * 267 shows as 4.0 half-stars. Converting 4 stars back gives 280.
 * 267 shows as 76 out of 100. Converting 76 back gives 266.
+* 71 is Fair and shows as 1.00 quarter-stars. Converting 1 star back gives 70, which is Poor. A quarter-star round trip lowers the band for 32 of the 350 C3L scores; see <<quarter-stars>>.
 
 [[example-bottom]]
 === The bottom of the scale

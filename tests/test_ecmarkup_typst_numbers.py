@@ -37,7 +37,7 @@ def parse_result(text):
 
 
 NAMESPACE = {name: getattr(c3l, name) for name in c3l.__all__}
-NAMESPACE.update(parse_result=parse_result, max=max, min=min, range=range)
+NAMESPACE.update(parse_result=parse_result, max=max, min=min, range=range, len=len)
 
 
 def evaluate(expression):

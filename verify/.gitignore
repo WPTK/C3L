@@ -1,0 +1,9 @@
+target/
+obj/
+alire/
+config/
+.hypothesis/
+__pycache__/
+*.pyc
+Cargo.lock
+*.agdai

@@ -51,8 +51,9 @@ def read_scores(path: Path) -> tuple[int, list[int], list[tuple[int, Fraction | 
     """Return (row count, scores, [(score, star rating or None), ...])."""
     with path.open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
-        if reader.fieldnames != COLUMNS:
-            raise SystemExit(f"{path}: columns must be exactly {COLUMNS}, got {reader.fieldnames}")
+        absent = [name for name in COLUMNS if name not in (reader.fieldnames or [])]
+        if absent:
+            raise SystemExit(f"{path}: missing columns {absent}; other columns are ignored")
         rows = 0
         scores: list[int] = []
         pairs: list[tuple[int, Fraction | None]] = []

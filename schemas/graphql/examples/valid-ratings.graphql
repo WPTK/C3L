@@ -1,0 +1,7 @@
+query {
+  ratings(band: GOOD, minScore: 211, maxScore: 280) {
+    title
+    score
+    band
+  }
+}
