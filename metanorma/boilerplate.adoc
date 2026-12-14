@@ -1,0 +1,23 @@
+== copyright-statement
+=== {blank}
+© {{ publisher }}
+
+== license-statement
+=== {blank}
+This document is licensed under the MIT License:
+https://github.com/WPTK/C3L/blob/main/LICENSE
+
+== legal-statement
+=== {blank}
+Permission is granted to use, copy, modify and distribute this document under
+the terms of the MIT License.
+
+== feedback-statement
+=== {blank}
+[[boilerplate-name]]
+[align="left"]
+{{ publisher }}
+
+[[boilerplate-address]]
+[align="left"]
+https://github.com/WPTK/C3L

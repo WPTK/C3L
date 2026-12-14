@@ -17,3 +17,18 @@ Exit status: 0 clean, 1 problems found, 2 unreadable input. `tests/fixtures/rati
 ## c3l_jsonld.py
 
 Builds Schema.org JSON-LD for a C3L score. See `jsonld/README.md`.
+
+## ratings_stats.py
+
+Reads a ratings CSV and writes summary statistics as JSON for the paper:
+
+```
+python scripts/ratings_stats.py paper/sample-ratings.csv --sample --output paper/stats.json
+```
+
+## build_ecmarkup_typst.sh
+
+`build_ecmarkup_typst.sh <output-dir>` builds `ecmarkup/spec.emu` into `<output-dir>/ecmarkup/index.html`
+and `paper/c3l.typ` into `<output-dir>/paper/c3l.pdf`, failing on warnings. It installs nothing: it needs
+`ecmarkup` (`npm install -g ecmarkup`) and `typst` on `PATH`, or the `ECMARKUP` and `TYPST` variables set to
+the commands to run.
