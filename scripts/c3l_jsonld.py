@@ -15,8 +15,12 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
-import c3l
+# Run straight from a checkout: the package lives in ../src and is not installed.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+import c3l  # noqa: E402
 
 CONTEXT = "https://schema.org"
 ITEM_TYPE = "Book"
