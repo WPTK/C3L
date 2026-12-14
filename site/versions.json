@@ -134,5 +134,21 @@
     "repo": "scripts/validate_ratings.py",
     "tree": false,
     "about": "Checks a `ratings.csv` export"
+  },
+  {
+    "name": "Model",
+    "format": "Alloy",
+    "site": null,
+    "repo": "alloy/c3l.als",
+    "tree": false,
+    "about": "Bands and the quarter-star round trip, checked by the Alloy analyzer"
+  },
+  {
+    "name": "Proofs",
+    "format": "Lean 4",
+    "site": null,
+    "repo": "lean/C3L.lean",
+    "tree": false,
+    "about": "Machine-checked proofs of the scale's properties"
   }
 ]

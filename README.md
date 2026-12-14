@@ -30,6 +30,8 @@ the index page at <https://wptk.github.io/C3L/>.
 | Structured data | JSON-LD | Schema.org `Rating` with `bestRating` 350 and `worstRating` 1 | [source](jsonld) |
 | Table | SQL | CHECK constraints, a generated band column and a quarter-star view | [source](sql/c3l.sql) |
 | Ratings validator | Python | Checks a `ratings.csv` export | [source](scripts/validate_ratings.py) |
+| Model | Alloy | Bands and the quarter-star round trip, checked by the Alloy analyzer | [source](alloy/c3l.als) |
+| Proofs | Lean 4 | Machine-checked proofs of the scale's properties | [source](lean/C3L.lean) |
 <!-- versions:end -->
 
 Every number in every document is checked against the reference implementation by the test suite
