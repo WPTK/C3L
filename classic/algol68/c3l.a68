@@ -1,0 +1,109 @@
+COMMENT
+  C3L, the 350-point rating scale, for Algol 68 Genie.
+
+  Every rounding is round half up in integer arithmetic:
+  round half up of a / b = (2 * a + b) OVER (2 * b), for a >= 0 and b > 0.
+  Algol 68 has no exceptions. An operation that can fail returns a RESULT or SRESULT whose
+  ok field is FALSE for invalid input; its value field is then meaningless.
+  Include it with:  PR read "c3l.a68" PR
+COMMENT
+
+MODE RESULT = STRUCT (BOOL ok, INT value);
+MODE SRESULT = STRUCT (BOOL ok, STRING value);
+
+[] STRING band names = ("Poor", "Fair", "Average", "Good", "Excellent");
+
+PROC round half up = (INT a, b) INT: (2 * a + b) OVER (2 * b);
+
+PROC is valid = (INT x) BOOL: x >= 1 AND x <= 350;
+
+PROC is ascii digit = (CHAR c) BOOL: c >= "0" AND c <= "9";
+
+PROC digit value = (CHAR c) INT: ABS c - ABS "0";
+
+PROC int image = (INT n) STRING: whole (n, 0);
+
+PROC band number = (INT w) RESULT: IF is valid (w) THEN (TRUE, (w + 69) OVER 70) ELSE (FALSE, 0) FI;
+
+PROC band = (INT w) SRESULT:
+  (RESULT n = band number (w); IF ok OF n THEN (TRUE, band names[value OF n]) ELSE (FALSE, "") FI);
+
+PROC serialize = (INT w) SRESULT:
+  IF is valid (w) THEN (TRUE, int image (w) + "/350") ELSE (FALSE, "") FI;
+
+COMMENT
+  Strict parser: exactly one "/", denominator exactly "350", numerator of 1 to 3 ASCII digits
+  without a leading zero, 1 to 350.
+COMMENT
+PROC parse = (STRING text) RESULT:
+BEGIN
+  INT slashes := 0, slash := 0;
+  FOR i FROM LWB text TO UPB text DO
+    IF text[i] = "/" THEN slashes +:= 1; slash := i FI
+  OD;
+  IF slashes /= 1 THEN
+    (FALSE, 0)
+  ELIF UPB text - slash /= 3 OR text[slash + 1 : UPB text] /= "350" THEN
+    (FALSE, 0)
+  ELSE
+    INT length = slash - LWB text;
+    IF length < 1 OR length > 3 THEN
+      (FALSE, 0)
+    ELIF text[LWB text] = "0" THEN
+      (FALSE, 0)
+    ELSE
+      BOOL digits := TRUE;
+      INT value := 0;
+      FOR i FROM LWB text TO slash - 1 DO
+        IF is ascii digit (text[i]) THEN value := value * 10 + digit value (text[i]) ELSE digits := FALSE FI
+      OD;
+      IF digits AND is valid (value) THEN (TRUE, value) ELSE (FALSE, 0) FI
+    FI
+  FI
+END;
+
+COMMENT Mean of the scores, rounded half up. An empty row or an invalid score is not ok. COMMENT
+PROC aggregate = ([] INT scores) RESULT:
+BEGIN
+  INT sum := 0;
+  BOOL ok := UPB scores >= LWB scores;
+  FOR i FROM LWB scores TO UPB scores DO
+    IF is valid (scores[i]) THEN sum +:= scores[i] ELSE ok := FALSE FI
+  OD;
+  IF ok THEN (TRUE, round half up (sum, UPB scores - LWB scores + 1)) ELSE (FALSE, 0) FI
+END;
+
+PROC power of ten = (INT places) INT:
+BEGIN
+  INT result := 1;
+  TO places DO result *:= 10 OD;
+  result
+END;
+
+COMMENT
+  Value S = value units / 10 ^ value places on a scale with maximum M = max units / 10 ^ max places.
+  W = max (1, round half up (350 * S / M)), for M > 0 and 0 <= S <= M.
+COMMENT
+PROC from scale = (INT value units, INT value places, INT max units, INT max places) RESULT:
+IF max units <= 0 OR value units < 0 THEN
+  (FALSE, 0)
+ELSE
+  INT s = value units * power of ten (max places);
+  INT m = max units * power of ten (value places);
+  IF s > m THEN (FALSE, 0)
+  ELSE (TRUE, (INT w = round half up (350 * s, m); IF w < 1 THEN 1 ELSE w FI))
+  FI
+FI;
+
+COMMENT The four rounded variants, in whole steps. The score must be valid. COMMENT
+PROC half steps = (INT w) INT: round half up (2 * w, 70);
+PROC quarter steps = (INT w) INT:
+  (INT q = round half up (4 * w, 70); IF q < 1 THEN 1 ELIF q > 20 THEN 20 ELSE q FI);
+PROC tenths = (INT w) INT: round half up (10 * w, 35);
+PROC hundred point = (INT w) INT: round half up (2 * w, 7);
+
+COMMENT Steps as text: 5 half steps is "2.5", 17 quarter steps is "4.25", 76 tenths is "7.6". COMMENT
+PROC half text = (INT n) STRING: int image (n OVER 2) + "." + int image ((n MOD 2) * 5);
+PROC quarter text = (INT n) STRING:
+  (INT f = (n MOD 4) * 25; int image (n OVER 4) + "." + (IF f < 10 THEN "0" ELSE "" FI) + int image (f));
+PROC ten text = (INT n) STRING: int image (n OVER 10) + "." + int image (n MOD 10);
