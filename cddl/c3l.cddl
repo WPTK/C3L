@@ -1,0 +1,24 @@
+; C3L data types, RFC 8610 CDDL. Intended for JSON.
+
+; A score: an integer from 1 to 350. 0 and decimals are not scores.
+c3l-score = 1..350
+
+; The serialized form, "267/350". The regular expression is implicitly anchored (RFC 8610,
+; section 3.8.3.2) and in XSD syntax, so it has to match the whole string.
+c3l-string = tstr .regexp "([1-9]|[1-9][0-9]|[12][0-9][0-9]|3[0-4][0-9]|350)/350"
+
+; The five bands. Poor is 1 to 70, Fair 71 to 140, Average 141 to 210, Good 211 to 280,
+; Excellent 281 to 350. CDDL cannot express that a band matches the score next to it.
+c3l-band = "Poor" / "Fair" / "Average" / "Good" / "Excellent"
+
+; A calendar date, "2026-12-13".
+c3l-date = tstr .regexp "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+
+; A rating of one item.
+c3l-rating = {
+  title: tstr,
+  score: c3l-score,
+  ? band: c3l-band,
+  ? date: c3l-date,
+  ? review: tstr,
+}
