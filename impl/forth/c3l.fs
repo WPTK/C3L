@@ -7,7 +7,7 @@ decimal
 
 350 constant max-score
 
-: digit? ( c -- f ) [char] 0 [char] : within ;
+: ascii-digit? ( c -- f ) [char] 0 [char] : within ;
 : err$ ( -- c-addr u ) s" ERR" ;
 : range$ ( -- c-addr u ) s" RANGE" ;
 
@@ -28,7 +28,7 @@ variable rlen
   dup 1 4 within 0= if 2drop 0 exit then
   over c@ [char] 1 [char] : within 0= if 2drop 0 exit then
   0 -rot bounds ?do
-    i c@ dup digit? 0= if 2drop 0 unloop exit then
+    i c@ dup ascii-digit? 0= if 2drop 0 unloop exit then
     [char] 0 - swap 10 * +
   loop
   dup max-score > if drop 0 then ;
@@ -75,7 +75,7 @@ variable at
   at @ 1 4 within 0= if -1 exit then
   0 b@ 48 = if -1 exit then
   0 at @ 0 do
-    i b@ dup digit? 0= if 2drop -1 unloop exit then
+    i b@ dup ascii-digit? 0= if 2drop -1 unloop exit then
     [char] 0 - swap 10 * +
   loop
   dup max-score > if drop -1 then ;
@@ -121,7 +121,7 @@ variable dlast
     dup [char] . = if
       drop ddot @ ddig @ 0= or if 1 dbad ! then
       1 ddot !
-    else dup digit? if
+    else dup ascii-digit? if
       [char] 0 - dmant @ 10 * + dmant !
       1 ddig +! ddot @ if 1 dplaces +! then
     else
