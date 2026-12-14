@@ -50,9 +50,13 @@ import io
 import json
 import re
 import sys
+from pathlib import Path
 from fractions import Fraction
 
-import c3l
+# Run straight from a checkout: the package lives in ../src and is not installed.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+import c3l  # noqa: E402
 
 COLUMNS = [
     "Title",
