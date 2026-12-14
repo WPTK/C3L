@@ -1,0 +1,5 @@
+query {
+  ratings(band: GREAT) {
+    title
+  }
+}

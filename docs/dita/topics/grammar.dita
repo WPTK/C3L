@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="grammar">
+  <title>Grammar</title>
+  <shortdesc>The serialization as ABNF. This topic is non-normative.</shortdesc>
+  <refbody>
+    <section id="abnf-section">
+      <title>ABNF</title>
+      <p>The grammar below, in the ABNF of RFC 5234, describes the same strings as the parsing task.
+      It matches exactly the <?c3l-check MAX_SCORE?><ph>350</ph> strings from
+      <codeph>1/350</codeph> to <codeph>350/350</codeph>, and no other string. It uses only numeric
+      character values, so letter case plays no part. <codeph>DIGIT</codeph> is the core rule of RFC
+      5234 appendix B.1: <codeph>%x30-39</codeph>.</p>
+      <codeblock id="abnf-c3l" outputclass="language-abnf">; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; Matches exactly the 350 strings "1/350" through "350/350".
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39
+</codeblock>
+      <p>If the grammar and the algorithm ever disagree, the algorithm is the definition. A
+      standalone copy of the grammar is <filepath>grammar/c3l.abnf</filepath> in the repository, and
+      a test checks that it is identical to the block above.</p>
+    </section>
+  </refbody>
+</reference>

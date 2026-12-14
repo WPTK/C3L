@@ -1,0 +1,5 @@
+query {
+  ratings(maxScore: 351) {
+    title
+  }
+}

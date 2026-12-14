@@ -150,5 +150,213 @@
     "repo": "lean/C3L.lean",
     "tree": false,
     "about": "Machine-checked proofs of the scale's properties"
+  },
+  {
+    "name": "Implementation",
+    "format": "JavaScript",
+    "site": null,
+    "repo": "impl/js",
+    "tree": true,
+    "about": "ES module with TypeScript declarations, for browsers and Node"
+  },
+  {
+    "name": "Implementation",
+    "format": "Rust",
+    "site": null,
+    "repo": "impl/rust",
+    "tree": true,
+    "about": "Crate with no dependencies"
+  },
+  {
+    "name": "Implementation",
+    "format": "Go",
+    "site": null,
+    "repo": "impl/go",
+    "tree": true,
+    "about": "Module using only the standard library"
+  },
+  {
+    "name": "Implementation",
+    "format": "C",
+    "site": null,
+    "repo": "impl/c",
+    "tree": true,
+    "about": "C11, integer arithmetic only"
+  },
+  {
+    "name": "Module",
+    "format": "ASN.1",
+    "site": null,
+    "repo": "schemas/asn1/c3l.asn",
+    "tree": false,
+    "about": "Constrained INTEGER (1..350), with DER and UPER encodings"
+  },
+  {
+    "name": "Messages",
+    "format": "Protocol Buffers",
+    "site": null,
+    "repo": "schemas/protobuf/c3l/v1/c3l.proto",
+    "tree": false,
+    "about": "proto3 messages; ranges are documented, not enforced"
+  },
+  {
+    "name": "Schema",
+    "format": "XML Schema",
+    "site": null,
+    "repo": "schemas/xsd/c3l.xsd",
+    "tree": false,
+    "about": "Restricted simple types for the score and serialization"
+  },
+  {
+    "name": "Schema",
+    "format": "RELAX NG and Schematron",
+    "site": null,
+    "repo": "schemas/relaxng",
+    "tree": true,
+    "about": "Grammar plus rules that the band agrees with the score"
+  },
+  {
+    "name": "Module",
+    "format": "YANG",
+    "site": null,
+    "repo": "schemas/yang/c3l-rating.yang",
+    "tree": false,
+    "about": "YANG 1.1 with range, pattern and must statements"
+  },
+  {
+    "name": "Schema",
+    "format": "Avro",
+    "site": null,
+    "repo": "schemas/avro",
+    "tree": true,
+    "about": "Avro schema and IDL; ranges are documented, not enforced"
+  },
+  {
+    "name": "API description",
+    "format": "OpenAPI",
+    "site": null,
+    "repo": "schemas/openapi/c3l-ratings.yaml",
+    "tree": false,
+    "about": "A small read-only ratings API"
+  },
+  {
+    "name": "Schema",
+    "format": "GraphQL",
+    "site": null,
+    "repo": "schemas/graphql/c3l.graphql",
+    "tree": false,
+    "about": "SDL with a C3LScore scalar and a Band enum"
+  },
+  {
+    "name": "Proofs",
+    "format": "Why3",
+    "site": null,
+    "repo": "verify/why3/c3l.mlw",
+    "tree": false,
+    "about": "General SMT proofs, including the mean of any number of scores"
+  },
+  {
+    "name": "Proofs",
+    "format": "SPARK Ada",
+    "site": null,
+    "repo": "verify/spark",
+    "tree": true,
+    "about": "Contracts proved by GNATprove"
+  },
+  {
+    "name": "Proofs",
+    "format": "Agda",
+    "site": null,
+    "repo": "verify/agda/C3L.agda",
+    "tree": false,
+    "about": "Every fact decided by computation over all scores"
+  },
+  {
+    "name": "Model check",
+    "format": "CBMC",
+    "site": null,
+    "repo": "verify/cbmc",
+    "tree": true,
+    "about": "Bit-precise bounded model checking of the C functions"
+  },
+  {
+    "name": "Model check",
+    "format": "Kani",
+    "site": null,
+    "repo": "verify/kani",
+    "tree": true,
+    "about": "Bit-precise model checking of the Rust functions and parser"
+  },
+  {
+    "name": "Logic program",
+    "format": "clingo",
+    "site": null,
+    "repo": "verify/clingo",
+    "tree": true,
+    "about": "Answer set programming: each fact as an unsatisfiable violation"
+  },
+  {
+    "name": "Constraint model",
+    "format": "MiniZinc",
+    "site": null,
+    "repo": "verify/minizinc",
+    "tree": true,
+    "about": "Searches for a counterexample to each fact and finds none"
+  },
+  {
+    "name": "Property tests",
+    "format": "Hypothesis",
+    "site": null,
+    "repo": "verify/hypothesis",
+    "tree": true,
+    "about": "Property-based and exhaustive tests of the facts"
+  },
+  {
+    "name": "Article",
+    "format": "DocBook",
+    "site": null,
+    "repo": "docs/docbook/c3l.xml",
+    "tree": false,
+    "about": "The spec as a DocBook 5.1 article"
+  },
+  {
+    "name": "Topic map",
+    "format": "DITA",
+    "site": null,
+    "repo": "docs/dita",
+    "tree": true,
+    "about": "The spec as DITA 1.3 concept, reference and task topics"
+  },
+  {
+    "name": "Document",
+    "format": "TEI",
+    "site": null,
+    "repo": "docs/tei/c3l.xml",
+    "tree": false,
+    "about": "The spec as a TEI P5 document"
+  },
+  {
+    "name": "Manual pages",
+    "format": "mdoc",
+    "site": null,
+    "repo": "docs/man",
+    "tree": true,
+    "about": "c3l(7) for the standard and c3l(5) for the text format"
+  },
+  {
+    "name": "Manual",
+    "format": "Texinfo",
+    "site": null,
+    "repo": "docs/texinfo/c3l.texi",
+    "tree": false,
+    "about": "The spec as a GNU Texinfo manual"
+  },
+  {
+    "name": "Conformance scenarios",
+    "format": "Gherkin",
+    "site": null,
+    "repo": "docs/gherkin",
+    "tree": true,
+    "about": "The requirements as executable scenarios, run with behave"
   }
 ]

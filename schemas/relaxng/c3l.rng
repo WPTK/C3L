@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  C3L score, serialization, band and record. RELAX NG, compact syntax.
+  WPTK, MIT license. Spec: https://wptk.github.io/C3L/spec/
+  
+  Bands: Poor 1 to 70, Fair 71 to 140, Average 141 to 210, Good 211 to 280,
+  Excellent 281 to 350. RELAX NG cannot state that a band agrees with the score
+  next to it; c3l.sch does that.
+-->
+<grammar ns="https://wptk.github.io/C3L/ns/1.0" xmlns="http://relaxng.org/ns/structure/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <start>
+    <ref name="record"/>
+  </start>
+  <!-- A score: an integer from 1 to 350. The pattern rules out a leading zero or plus sign. -->
+  <define name="score">
+    <data type="integer">
+      <param name="minInclusive">1</param>
+      <param name="maxInclusive">350</param>
+      <param name="pattern">[1-9][0-9]{0,2}</param>
+    </data>
+  </define>
+  <!-- The serialized form, "267/350". Patterns are implicitly anchored. -->
+  <define name="serialized">
+    <data type="string">
+      <param name="pattern">([1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-4][0-9]|350)/350</param>
+    </data>
+  </define>
+  <define name="band">
+    <choice>
+      <value>Poor</value>
+      <value>Fair</value>
+      <value>Average</value>
+      <value>Good</value>
+      <value>Excellent</value>
+    </choice>
+  </define>
+  <!-- A calendar date, "2026-12-13". -->
+  <define name="date">
+    <data type="date">
+      <param name="pattern">[0-9]{4}-[0-9]{2}-[0-9]{2}</param>
+    </data>
+  </define>
+  <define name="non-empty">
+    <data type="string">
+      <param name="minLength">1</param>
+    </data>
+  </define>
+  <define name="record">
+    <element name="record">
+      <interleave>
+        <element name="title">
+          <ref name="non-empty"/>
+        </element>
+        <element name="score">
+          <ref name="score"/>
+        </element>
+        <optional>
+          <element name="serialized">
+            <ref name="serialized"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="band">
+            <ref name="band"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="authors">
+            <oneOrMore>
+              <element name="author">
+                <ref name="non-empty"/>
+              </element>
+            </oneOrMore>
+          </element>
+        </optional>
+        <optional>
+          <element name="dates">
+            <oneOrMore>
+              <element name="date">
+                <ref name="date"/>
+              </element>
+            </oneOrMore>
+          </element>
+        </optional>
+        <optional>
+          <element name="review">
+            <text/>
+          </element>
+        </optional>
+      </interleave>
+    </element>
+  </define>
+</grammar>

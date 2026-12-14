@@ -1,0 +1,52 @@
+name: Docs in more formats
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs-more:
+    name: DocBook, DITA, TEI, man, Texinfo and Gherkin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install Python packages
+        run: python -m pip install pytest behave
+      - name: Check the numbers in every document
+        run: python -m pytest tests/test_docs_more_numbers.py
+      - name: Install packaged tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            docbook5-xml docbook-xsl-ns xsltproc libxml2-utils jing mandoc texinfo
+      - name: Download schemas, stylesheets and toolkits
+        run: |
+          tools="$RUNNER_TEMP/tools"
+          mkdir -p "$tools"
+          cd "$tools"
+          curl -fsSL -o docbook.zip https://docs.oasis-open.org/docbook/docbook/v5.1/os/docbook-v5.1-os.zip
+          python -m zipfile -e docbook.zip docbook
+          curl -fsSL -o tei_all.rng https://tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng
+          curl -fsSL -o tei-xsl.zip https://github.com/TEIC/Stylesheets/releases/download/v7.61.0/tei-xsl-7.61.0.zip
+          python -m zipfile -e tei-xsl.zip tei-xsl
+          curl -fsSL -o saxon.jar https://repo1.maven.org/maven2/net/sf/saxon/Saxon-HE/12.5/Saxon-HE-12.5.jar
+          curl -fsSL -o xmlresolver.jar https://repo1.maven.org/maven2/org/xmlresolver/xmlresolver/5.2.2/xmlresolver-5.2.2.jar
+          curl -fsSL -o dita-ot.zip https://github.com/dita-ot/dita-ot/releases/download/4.4.2/dita-ot-4.4.2.zip
+          python -m zipfile -e dita-ot.zip dita-ot
+          chmod +x dita-ot/dita-ot-4.4.2/bin/dita dita-ot/dita-ot-4.4.2/bin/ant
+          {
+            echo "DOCBOOK_RNG=$tools/docbook/schemas/rng/docbook.rng"
+            echo "TEI_RNG=$tools/tei_all.rng"
+            echo "TEI_XSL=$tools/tei-xsl/xml/tei/stylesheet"
+            echo "SAXON_CP=$tools/saxon.jar:$tools/xmlresolver.jar"
+            echo "DITA_OT=$tools/dita-ot/dita-ot-4.4.2"
+          } >> "$GITHUB_ENV"
+          ls docbook
+      - name: Validate and build every format
+        run: scripts/build_docs_more.sh "$RUNNER_TEMP/docs-more"
