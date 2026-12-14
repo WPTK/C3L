@@ -1,0 +1,78 @@
+# C3L score, serialization, band and rating. GraphQL SDL.
+# WPTK, MIT license. Spec: https://wptk.github.io/C3L/spec/
+
+"""
+A C3L score: an integer from 1 to 350. 0, 351 and decimals are not scores.
+
+The scalar rules, for every server that implements this schema:
+- Input (variable or literal): accept only a whole number from 1 to 350. A
+  string, a boolean, a decimal such as 267.5, 0 and 351 are errors.
+- Output: serialize an integer from 1 to 350 as an Int. Anything else is a
+  server error, never a silently clamped value.
+SDL cannot state these rules; they live in the scalar's coercion functions.
+"""
+scalar C3LScore @specifiedBy(url: "https://wptk.github.io/C3L/spec/")
+
+"""
+The serialized form, such as "267/350": the score, a slash, and 350, with no
+leading zero and no whitespace. It must match
+^([1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-4][0-9]|350)/350$
+and must equal the score of the record it belongs to. A string on the wire.
+"""
+scalar C3LSerialized @specifiedBy(url: "https://wptk.github.io/C3L/spec/")
+
+"""
+The five C3L bands. POOR is 1 to 70, FAIR 71 to 140, AVERAGE 141 to 210,
+GOOD 211 to 280, EXCELLENT 281 to 350. The band of a rating contains its score.
+"""
+enum Band {
+  "Poor, scores 1 to 70."
+  POOR
+  "Fair, scores 71 to 140."
+  FAIR
+  "Average, scores 141 to 210."
+  AVERAGE
+  "Good, scores 211 to 280."
+  GOOD
+  "Excellent, scores 281 to 350."
+  EXCELLENT
+}
+
+"One rated work."
+type Rating {
+  id: ID!
+  title: String!
+  score: C3LScore!
+  "Equals the score over 350."
+  serialized: C3LSerialized!
+  "The band that contains the score."
+  band: Band!
+  authors: [String!]!
+  "Dates in the form 2026-12-13."
+  dates: [String!]!
+  review: String
+}
+
+"The aggregate of a set of ratings: the mean score, rounded half up."
+type Aggregate {
+  "Number of ratings aggregated."
+  count: Int!
+  score: C3LScore!
+  serialized: C3LSerialized!
+  band: Band!
+}
+
+type Query {
+  "Ratings, optionally limited to a band or a score range, both ends inclusive."
+  ratings(
+    band: Band
+    minScore: C3LScore
+    maxScore: C3LScore
+    limit: Int = 20
+    offset: Int = 0
+  ): [Rating!]!
+  "One rating, or null when there is none with that id."
+  rating(id: ID!): Rating
+  "The aggregate of the matching ratings, or null when none match."
+  aggregate(band: Band, minScore: C3LScore, maxScore: C3LScore): Aggregate
+}
