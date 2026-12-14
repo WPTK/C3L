@@ -1,0 +1,196 @@
+%!PS-Adobe-3.0
+%%Title: C3L procedures
+%
+% C3L in PostScript. Load this file first; the procedures live in the
+% dictionary c3l. Integers only: Ghostscript integers are 64 bits, and
+% `idiv` truncates, which is floor for the non-negative operands used here.
+% Round half up of a/b is floor((2a + b) / 2b).
+%
+% Every procedure that can fail leaves the string (ERR) for a rejected input.
+% Strings in, strings out, so a result compares with `eq`.
+
+/c3l 80 dict def
+c3l begin
+
+% ( a b -- r )  round half up of a/b
+/rhu { dup 2 mul 3 1 roll exch 2 mul add exch idiv } bind def
+
+% PostScript has no max or min.
+/max { 2 copy lt { exch } if pop } bind def
+/min { 2 copy gt { exch } if pop } bind def
+
+% ( s1 s2 -- s )
+/cat {
+  4 dict begin
+    /b exch def /a exch def
+    a length b length add string
+    dup 0 a putinterval
+    dup a length b putinterval
+  end
+} bind def
+
+% ( n -- string )
+/itos { 20 string cvs } bind def
+
+% ( string -- bool ) true if every byte is an ASCII digit
+/alldigits { true exch { dup 47 gt exch 58 lt and and } forall } bind def
+
+% validate: ( json-text -- score ) the score, or 0 if the text is not a JSON
+% integer from 1 to 350.
+/json-score {
+  4 dict begin
+    /s exch def
+    s length 1 ge s length 3 le and
+    {
+      s 0 get 48 gt s alldigits and
+      { s cvi dup 350 gt { pop 0 } if }
+      { 0 }
+      ifelse
+    }
+    { 0 }
+    ifelse
+  end
+} bind def
+
+/band-names [ (Poor) (Fair) (Average) (Good) (Excellent) ] def
+
+% band: ( score -- name ) for a valid score, 1 to 350
+/band { 69 add 70 idiv 1 sub band-names exch get } bind def
+
+% serialize: ( json-text -- string )
+/serialize {
+  json-score dup 0 eq { pop (ERR) } { itos (/350) cat } ifelse
+} bind def
+
+% one hex digit pair of the string at index i
+/hexbyte {
+  3 dict begin
+    /i exch def /h exch def
+    h i get dup 97 ge { 87 sub } { 48 sub } ifelse 16 mul
+    h i 1 add get dup 97 ge { 87 sub } { 48 sub } ifelse add
+  end
+} bind def
+
+% parse: ( hex-string -- string ) the input as hexadecimal bytes. The result is
+% the score as a string, or (ERR). Follows the spec step by step.
+/parse-hex {
+  16 dict begin
+    /h exch def
+    /n h length 2 idiv def
+    /b n array def
+    /res (ERR) def
+    0 1 n 1 sub { /i exch def b i h i 2 mul hexbyte put } for
+    /ns 0 def /at -1 def
+    0 1 n 1 sub { dup b exch get 47 eq { /ns ns 1 add def /at exch def } { pop } ifelse } for
+    ns 1 eq {
+      n at sub 4 eq {
+        b at 1 add get 51 eq b at 2 add get 53 eq and b at 3 add get 48 eq and
+        at 1 ge at 3 le and and
+        b 0 get 48 ne and
+        {
+          /v 0 def /ok true def
+          0 1 at 1 sub {
+            b exch get /c exch def
+            c 47 gt c 58 lt and { /v v 10 mul c 48 sub add def } { /ok false def } ifelse
+          } for
+          ok v 350 le and { v itos /res exch def } if
+        } if
+      } if
+    } if
+    res
+  end
+} bind def
+
+% aggregate: ( list -- string ) JSON text of each score joined by commas.
+/aggregate {
+  16 dict begin
+    /s exch def
+    /res (ERR) def
+    s length 0 gt {
+      /sum 0 def /cnt 0 def /bad false def /start 0 def
+      0 1 s length {
+        /i exch def
+        i s length eq { true } { s i get 44 eq } ifelse
+        {
+          s start i start sub getinterval json-score
+          dup 0 eq { pop /bad true def } { sum add /sum exch def /cnt cnt 1 add def } ifelse
+          /start i 1 add def
+        } if
+      } for
+      bad not { sum cnt rhu itos /res exch def } if
+    } if
+    res
+  end
+} bind def
+
+% decimal: ( string -- code neg mant places ). code is 0 for a decimal, 1 if the
+% text is not one, 2 if it has more than 12 digits or 4 places.
+/decimal {
+  16 dict begin
+    /s exch def
+    /isneg false def /mant 0 def /places 0 def /dig 0 def /dot false def /code 0 def /st 0 def
+    s length 0 eq { /code 1 def } {
+      s 0 get 45 eq { /isneg true def /st 1 def } if
+      st 1 s length 1 sub {
+        s exch get /c exch def
+        c 46 eq
+        { dot dig 0 eq or { /code 1 def } if /dot true def }
+        {
+          c 47 gt c 58 lt and
+          {
+            /dig dig 1 add def
+            dig 12 le { /mant mant 10 mul c 48 sub add def } if
+            dot { /places places 1 add def } if
+          }
+          { /code 1 def }
+          ifelse
+        }
+        ifelse
+      } for
+      dig 0 eq s s length 1 sub get 46 eq or { /code 1 def } if
+      code 0 eq dig 12 gt places 4 gt or and { /code 2 def } if
+    } ifelse
+    code isneg mant places
+  end
+} bind def
+
+/pow10 { 1 exch { 10 mul } repeat } bind def
+
+% from_scale: ( value max -- string ) decimal strings. W = max(1, round(350 S / M)),
+% 0 <= S <= M, M > 0.
+/from-scale {
+  16 dict begin
+    decimal /md exch def /mm exch def /mneg exch def /mcode exch def
+    decimal /sd exch def /sm exch def /sneg exch def /scode exch def
+    scode 1 eq mcode 1 eq or { (ERR) } {
+    scode 2 eq mcode 2 eq or { (RANGE) } {
+    mm 0 eq mneg or { (ERR) } {
+    sneg sm 0 ne and { (ERR) } {
+      sm md pow10 mul mm sd pow10 mul
+      2 copy gt { pop pop (ERR) } {
+        exch 350 mul exch rhu 1 max itos
+      } ifelse
+    } ifelse } ifelse } ifelse } ifelse
+  end
+} bind def
+
+% ( whole frac places -- string ) whole, a point, and frac padded to places digits
+/fixed {
+  3 dict begin
+    /places exch def /frac exch def /whole exch def
+    whole itos (.) cat
+    frac itos
+    places 2 eq { frac 10 lt { (0) exch cat } if } if
+    cat
+  end
+} bind def
+
+% The four rounded variants: ( score -- string ).
+/half-stars { 4 mul 70 add 140 idiv dup 2 idiv exch 2 mod 5 mul 1 fixed } bind def
+/quarter-stars {
+  8 mul 70 add 140 idiv 1 max 20 min dup 4 idiv exch 4 mod 25 mul 2 fixed
+} bind def
+/ten-point { 20 mul 35 add 70 idiv dup 10 idiv exch 10 mod 1 fixed } bind def
+/hundred-point { 4 mul 7 add 14 idiv itos } bind def
+
+end

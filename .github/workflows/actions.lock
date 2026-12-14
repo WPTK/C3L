@@ -23,6 +23,9 @@ workflows:
     '.github/workflows/impl-classic.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
+    '.github/workflows/impl-vintage.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-python@v7.1.0'
     '.github/workflows/impl.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/media.yml':

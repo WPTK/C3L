@@ -141,6 +141,15 @@ the index page at <https://wptk.github.io/C3L/>.
 | Implementation | x86-64 assembly | NASM routines with a C driver | [source](classic/nasm) |
 | Circuit | VHDL | A combinational band decoder, simulated with GHDL | [source](classic/vhdl) |
 | Circuit | Verilog | The same circuit, simulated with Icarus Verilog | [source](classic/verilog) |
+| Implementation | COBOL | GnuCOBOL, free format | [source](impl/cobol) |
+| Implementation | Fortran | Fortran 2008, integer kinds only | [source](impl/fortran) |
+| Implementation | J | An array language of the APL family | [source](impl/j) |
+| Implementation | Prolog | SWI-Prolog, with the parser as a grammar | [source](impl/prolog) |
+| Implementation | Forth | For Gforth | [source](impl/forth) |
+| Implementation | awk | POSIX awk, tested under gawk and mawk | [source](impl/awk) |
+| Script | sed | Validates a serialization and prints the band, with regular expressions only | [source](impl/sed) |
+| Workbook | Spreadsheet formulas | Formulas for Excel and LibreOffice, recalculated in CI | [source](impl/spreadsheet) |
+| Program | PostScript | Computes and typesets a conversion chart | [source](impl/postscript) |
 <!-- versions:end -->
 
 Every number in every document is checked against the reference implementation by the test suite

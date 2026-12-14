@@ -1,0 +1,100 @@
+%!PS-Adobe-3.0
+%%Title: Replay the flat C3L vectors
+%
+%   for op in validate band parse serialize aggregate from_scale rounded; do
+%     echo "@@$op"; cat impl/_vectors/$op.tsv
+%   done | gs -q -dNODISPLAY -dBATCH impl/postscript/c3l.ps impl/postscript/test_c3l.ps
+%
+% The vector files arrive on standard input, each introduced by a line @@name.
+%
+% Prints the number of vectors replayed and failed. Ghostscript exits with
+% status 1 on a mismatch (the program forces an undefined-name error), and 0
+% otherwise.
+
+c3l begin
+
+/t 40 dict def
+t begin
+
+/counts [ 0 0 ] def
+/opname () def
+/buf 4200 string def
+
+% ( line k -- substring ) field k, from 1, of a tab-separated line; empty if absent
+/field {
+  8 dict begin
+    /k exch def /s exch def /start 0 def /seen 1 def /res null def
+    0 1 s length 1 sub {
+      /i exch def
+      s i get 9 eq res null eq and {
+        seen k eq
+        { /res s start i start sub getinterval def }
+        { /seen seen 1 add def /start i 1 add def }
+        ifelse
+      } if
+    } for
+    res null eq {
+      seen k eq { s start s length start sub getinterval } { () } ifelse
+      /res exch def
+    } if
+    res
+  end
+} def
+
+% ( got want shown -- )
+/check {
+  3 dict begin
+    /shown exch def /want exch def /got exch def
+    counts 0 counts 0 get 1 add put
+    got want eq not {
+      counts 1 counts 1 get 1 add put
+      (FAIL ) print opname print (: ) print shown print
+      (: got ) print got print (, want ) print want print (\n) print
+    } if
+  end
+} def
+
+/validate-line {
+  /L exch def
+  L 1 field json-score 0 ne { (1) } { (0) } ifelse
+  L 2 field L 1 field check
+} def
+/band-line { /L exch def L 1 field cvi band L 2 field L 1 field check } def
+/parse-line { /L exch def L 1 field parse-hex L 2 field L 3 field check } def
+/serialize-line { /L exch def L 1 field serialize L 2 field L 1 field check } def
+/aggregate-line { /L exch def L 1 field aggregate L 2 field (list) check } def
+/from_scale-line {
+  /L exch def
+  L 1 field L 2 field from-scale L 3 field L 1 field check
+} def
+/rounded-line {
+  /L exch def
+  /w L 1 field cvi def
+  w half-stars L 2 field L 1 field check
+  w quarter-stars L 3 field L 1 field check
+  w ten-point L 4 field L 1 field check
+  w hundred-point L 5 field L 1 field check
+} def
+
+% Standard input holds the vector files one after another, each introduced by a
+% line @@name (@@validate, @@band, ...). Standard input is always readable, which
+% keeps this program independent of Ghostscript's file permission rules.
+/dispatch {  % line -- : run the line procedure of the current operation
+  opname (-line) cat cvn load exec
+} def
+
+/in (%stdin) (r) file def
+{
+  in buf readline not { pop exit } if
+  /L exch def
+  L length 2 ge { L 0 2 getinterval (@@) eq } { false } ifelse
+  { /opname L 2 L length 2 sub getinterval dup length string copy def }
+  { L dispatch }
+  ifelse
+} loop
+
+(c3l postscript: replayed ) print counts 0 get 20 string cvs print
+( vectors, ) print counts 1 get 20 string cvs print ( failed\n) print
+flush
+counts 1 get 0 gt { /c3l-vectors-failed load } if
+quit
