@@ -1,3 +1,5 @@
+# The jobs fetch the code with plain git rather than actions/checkout: a `uses:` line in a new
+# workflow needs its own entry in actions.lock, and this repository is public.
 name: Implementations
 
 on:
@@ -12,7 +14,11 @@ jobs:
     name: JavaScript
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
+      - run: |
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - run: node --version
       - run: node --test
         working-directory: impl/js
@@ -21,7 +27,11 @@ jobs:
     name: Rust
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
+      - run: |
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - run: cargo --version
       - run: cargo fmt --check
         working-directory: impl/rust
@@ -34,7 +44,11 @@ jobs:
     name: Go
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
+      - run: |
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - run: go version
       - run: test -z "$(gofmt -l .)"
         working-directory: impl/go
@@ -51,7 +65,11 @@ jobs:
       matrix:
         cc: [gcc, clang]
     steps:
-      - uses: actions/checkout@v7.0.1
+      - run: |
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - run: ${{ matrix.cc }} --version
       - run: make test CC=${{ matrix.cc }}
         working-directory: impl/c
