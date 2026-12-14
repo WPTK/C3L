@@ -1,0 +1,35 @@
+{
+  "$schema": "https://frictionlessdata.io/schemas/table-schema.json",
+  "description": "C3L, a 350-point rating scale, as a Frictionless Table Schema. Maintained by WPTK, MIT license. Spec: https://wptk.github.io/C3L/spec/. Declarative: it enforces the range of the score, the pattern of the serialized form and the band names. It cannot say that the band and the serialized form agree with the score.",
+  "fields": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "The rated work.",
+      "constraints": { "required": true, "minLength": 1 }
+    },
+    {
+      "name": "score",
+      "type": "integer",
+      "description": "A C3L score, an integer from 1 to 350.",
+      "constraints": { "required": true, "minimum": 1, "maximum": 350 }
+    },
+    {
+      "name": "serialized",
+      "type": "string",
+      "description": "The score written as N/350, N from 1 to 350, no whitespace.",
+      "constraints": { "pattern": "^([1-9]|[1-9][0-9]|[12][0-9][0-9]|3[0-4][0-9]|350)/350$" }
+    },
+    {
+      "name": "band",
+      "type": "string",
+      "description": "Poor is 1 to 70, Fair 71 to 140, Average 141 to 210, Good 211 to 280, Excellent 281 to 350.",
+      "constraints": { "enum": ["Poor", "Fair", "Average", "Good", "Excellent"] }
+    },
+    {
+      "name": "review",
+      "type": "string"
+    }
+  ],
+  "missingValues": [""]
+}
