@@ -26,6 +26,20 @@ jobs:
           dmtxread --version || true
           multimon-ng -h 2>&1 | head -n 3 || true
           python -m pip list 2>/dev/null | grep -i -E "mido|zxing|pillow|pytest"
+      - name: Probe dmtxread
+        continue-on-error: true
+        run: |
+          cd "$RUNNER_TEMP"
+          zint -b 71 --scale=4 -w 10 -o dm.png -d "1/350"
+          file dm.png || true
+          dmtxread dm.png; echo "plain exit $?"
+          dmtxread -N1 -m5000 dm.png; echo "N1 exit $?"
+          zint -b 71 --scale=8 -w 20 -o dm2.png -d "1/350"
+          dmtxread dm2.png; echo "scale8 exit $?"
+          zint -b 71 -o dm3.png -d "1/350"
+          dmtxread dm3.png; echo "default exit $?"
+          zint -b 71 -o dm4.png -d "267/350"
+          dmtxread dm4.png; echo "267 default exit $?"
       - name: Unit tests (standard library only)
         run: python -m pytest tests/test_signals.py -q
       - name: Build every encoding and round-trip all 350 scores
