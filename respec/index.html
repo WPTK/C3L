@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>C3L: The 350-Star Rating System</title>
+  <script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove" async></script>
+  <script class="remove">
+    var respecConfig = {
+      specStatus: "unofficial",
+      shortName: "c3l",
+      editors: [{ name: "WPTK", url: "https://wptk.org" }],
+      github: "WPTK/C3L",
+      xref: true,
+      localBiblio: {
+        "C3L-ORIGINAL": {
+          title: "The 350-Star Rating System",
+          href: "https://wptk.org/350.html",
+          publisher: "WPTK"
+        }
+      }
+    };
+  </script>
+</head>
+<body>
+  <section id="abstract">
+    <p>
+      C3L is a rating scale with 350 points. This document defines the valid scores and the five
+      bands they fall in, a text serialization ("267/350") and its parser, how several scores are
+      aggregated, and how a score is converted to and from 5-star, 10-point, 100-point and other
+      scales.
+    </p>
+  </section>
+
+  <section id="sotd">
+    <p>
+      This document is the ReSpec edition of the C3L specification. It carries the same normative
+      content as the other editions in the
+      <a href="https://github.com/WPTK/C3L">WPTK/C3L repository</a>.
+    </p>
+  </section>
+
+  <section id="intro" class="informative">
+    <h2>Introduction</h2>
+    <p>
+      The usual rating scales have 3, 5, 10 or 100 points. Each one pushes a rater into a few fixed
+      categories. C3L has 350 points. It was first described in [[C3L-ORIGINAL]], and this document
+      is the precise version of that page: what counts as a score, how to write one down, and how
+      to turn one into the scales that everyone else uses.
+    </p>
+
+    <section id="why-350">
+      <h3>Why 350 points</h3>
+      <p>The original proposal gives four reasons:</p>
+      <ul>
+        <li><strong>Psychological effect.</strong> An unusual number breaks the habits that come
+          with familiar scales, so the rater has to think about the rating.</li>
+        <li><strong>Enhanced granularity.</strong> With 350 discrete points a rater can express
+          small differences. Or just be difficult.</li>
+        <li><strong>Comparative depth.</strong> Closely rated items can be told apart, which
+          reduces clustering.</li>
+        <li><strong>Entertainment value.</strong> Somebody has to explain the difference between a
+          78-star rating and a 103-star rating.</li>
+      </ul>
+    </section>
+
+    <section id="name">
+      <h3>The name</h3>
+      <p>
+        350 in Roman numerals is CCCL: three Cs and an L. "C3L" is short for that. The scale is
+        also called the 350-star rating system.
+      </p>
+    </section>
+
+    <section id="disclaimer">
+      <h3>Disclaimer</h3>
+      <p>
+        The original proposal closes by describing itself as having "absolutely no backing for it"
+        and "no academic standing outside of unrelated degrees", from "someone who likes books but
+        hates stars". This document keeps that standing. It is exact about the arithmetic and makes
+        no claim that 350 points measure anything better than 5 do.
+      </p>
+    </section>
+  </section>
+
+  <section id="terminology">
+    <h2>Terminology</h2>
+    <p>
+      A <dfn data-lt="score|C3L scores|scores" data-dfn-type="dfn">C3L score</dfn> is an integer
+      from 1 to 350, both inclusive. [[[#valid-scores]]] states the requirements.
+    </p>
+    <p>
+      A <dfn data-lt="band|bands">band</dfn> is one of the five named ranges of [=scores=] defined
+      in [[[#bands]]].
+    </p>
+    <p>
+      A <dfn data-lt="rater|raters">rater</dfn> is the person or program that assigns a [=score=]
+      to something.
+    </p>
+    <p>
+      A <dfn data-lt="reference scale|reference scales">reference scale</dfn> is any other rating
+      scale that runs from 0 to a maximum greater than 0. The maximum is called <var>M</var>, and a
+      value on the scale is called <var>S</var>. The 5-star scale is a [=reference scale=] with a
+      maximum of 5. A value on a [=reference scale=] is not a [=C3L score=]: it can be 0 and it can
+      have decimals.
+    </p>
+    <p>
+      To <dfn data-lt="round|rounded|rounds|rounding">round</dfn> a number <var>x</var> is to take
+      the largest integer that is less than or equal to <var>x</var> + 0.5. Exact halves go up:
+      262.5 [=rounds=] to <span data-check="round_half_up('262.5')">263</span>, and 2.5 [=rounds=]
+      to <span data-check="round_half_up('2.5')">3</span>. Every use of "round" in this document
+      has this meaning.
+    </p>
+    <p class="note">
+      Many programming languages round exact halves to the nearest even integer by default, which
+      turns 262.5 into 262. That is not [=rounding=] as defined here.
+    </p>
+    <p>
+      In this document, "÷" is division, "×" is multiplication, and an <dfn>ASCII digit</dfn> is a
+      code point in the range U+0030 (0) to U+0039 (9), inclusive.
+    </p>
+  </section>
+
+  <section id="scores-and-bands">
+    <h2>Scores and bands</h2>
+
+    <section id="valid-scores">
+      <h3>Valid scores</h3>
+      <p>
+        A [=C3L score=] MUST be an integer. It MUST NOT be less than 1 and MUST NOT be greater than
+        350.
+      </p>
+      <p>0 is not a [=score=]. There is no way to give something no stars.</p>
+      <p>
+        A [=score=] MUST NOT have a fractional part. Any calculation defined in this document that
+        produces a [=score=], including aggregation ([[[#aggregation]]]) and conversion from a
+        [=reference scale=] ([[[#from-reference-scale]]]), [=rounds=] its result to an integer.
+      </p>
+    </section>
+
+    <section id="bands">
+      <h3>Bands</h3>
+      <p>Each [=score=] falls in exactly one of five [=bands=]. Each [=band=] covers 70 [=scores=].</p>
+
+      <table class="simple" id="band-table">
+        <caption>The five bands</caption>
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Band</th>
+            <th>Lowest score</th>
+            <th>Highest score</th>
+            <th>Description (non-normative)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><dfn class="export">Poor</dfn></td>
+            <td><span data-check="band_range('Poor')[0]">1</span></td>
+            <td><span data-check="band_range('Poor')[1]">70</span></td>
+            <td>Significant flaws, low satisfaction, font hurt brain, possibly made you question
+              life choices.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><dfn class="export">Fair</dfn></td>
+            <td><span data-check="band_range('Fair')[0]">71</span></td>
+            <td><span data-check="band_range('Fair')[1]">140</span></td>
+            <td>Below average, full of errors, yet still weirdly charming, like a movie so bad
+              it’s good.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><dfn class="export">Average</dfn></td>
+            <td><span data-check="band_range('Average')[0]">141</span></td>
+            <td><span data-check="band_range('Average')[1]">210</span></td>
+            <td>Meets basic expectations, neutral satisfaction, the oatmeal of ratings: filling but
+              forgettable.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><dfn class="export">Good</dfn></td>
+            <td><span data-check="band_range('Good')[0]">211</span></td>
+            <td><span data-check="band_range('Good')[1]">280</span></td>
+            <td>Exceeds expectations, genuinely enjoyable, would probably recommend but might not
+              remember it exists.</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><dfn class="export">Excellent</dfn></td>
+            <td><span data-check="band_range('Excellent')[0]">281</span></td>
+            <td><span data-check="band_range('Excellent')[1]">350</span></td>
+            <td>Superior quality, outstanding performance, made you feel like you discovered
+              gravity or invented your own complex rating system.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        The band names and their ranges are normative. The descriptions come from the original
+        proposal and are guidance for [=raters=] only.
+      </p>
+    </section>
+
+    <section id="finding-the-band">
+      <h3>Finding the band</h3>
+      <div class="algorithm">
+        <p>To <dfn class="export">find the band</dfn> of a [=score=] <var>W</var>:</p>
+        <ol class="algorithm">
+          <li>Let <var>n</var> be <var>W</var> ÷ 70, rounded up to the nearest integer.</li>
+          <li>Return the [=band=] whose number in the <a href="#band-table">band table</a> is
+            <var>n</var>.</li>
+        </ol>
+      </div>
+
+      <div class="example" id="example-band-boundaries">
+        <p>
+          70 ÷ 70 is exactly 1, so 70 is <span data-check="band(70)">Poor</span>. 71 ÷ 70 is a
+          little more than 1 and goes up to 2, so 71 is <span data-check="band(71)">Fair</span>. In
+          the same way 140 is <span data-check="band(140)">Fair</span> and 141 is
+          <span data-check="band(141)">Average</span>, 210 is
+          <span data-check="band(210)">Average</span> and 211 is
+          <span data-check="band(211)">Good</span>, and 280 is
+          <span data-check="band(280)">Good</span> and 281 is
+          <span data-check="band(281)">Excellent</span>.
+        </p>
+      </div>
+    </section>
+  </section>
+
+  <section id="entering">
+    <h2>Entering a score</h2>
+
+    <section id="input-methods">
+      <h3>Input methods</h3>
+      <p>A [=rater=] can enter a [=score=] in three ways:</p>
+      <dl>
+        <dt><dfn>Number input</dfn></dt>
+        <dd>The [=rater=] types the [=score=] as a number.</dd>
+        <dt><dfn>Slider</dfn></dt>
+        <dd>The [=rater=] drags a control along a track that runs from 1 to 350.</dd>
+        <dt><dfn>Incremental selector</dfn></dt>
+        <dd>The [=rater=] moves the [=score=] up or down in fixed steps, for example with plus and
+          minus buttons.</dd>
+      </dl>
+      <p>
+        Whichever method is used, the value that an input control hands on MUST be a
+        [=C3L score=] as defined in [[[#valid-scores]]]. In particular:
+      </p>
+      <ul>
+        <li>A [=number input=] MUST NOT accept 0, a number greater than 350, a negative number, or
+          a number with a fractional part. It MUST NOT quietly change such an entry into a valid
+          [=score=]; the [=rater=] has to correct it.</li>
+        <li>A [=slider=] MUST have a lowest position of 1, a highest position of 350, and a step
+          of 1.</li>
+        <li>An [=incremental selector=] MUST move in whole-number steps, MUST NOT go below 1 and
+          MUST NOT go above 350.</li>
+      </ul>
+      <p>
+        An input control SHOULD show the [=band=] of the current [=score=], and MAY show the five
+        [=bands=] as labeled segments of the track.
+      </p>
+    </section>
+
+    <section id="quiz" class="informative">
+      <h3>The quiz</h3>
+      <p>
+        The original proposal offers five questions to help a [=rater=] settle on a [=score=]:
+      </p>
+      <ol>
+        <li><strong>Story development.</strong> Did the plot unfold gracefully or trip over
+          itself?</li>
+        <li><strong>Character depth.</strong> Were they cardboard cutouts or oddly relatable human
+          beings?</li>
+        <li><strong>Pacing.</strong> Was it a sprint, a marathon, or a belly-crawl over glass?</li>
+        <li><strong>Originality.</strong> Did this break new ground, or was it a pile of
+          tropes?</li>
+        <li><strong>Overall enjoyment.</strong> Would you repeat it voluntarily or under
+          duress?</li>
+      </ol>
+      <p>
+        The questions have no point weights, and no calculation turns the answers into a
+        [=score=]. They are there to make the [=rater=] think. The [=score=] is still whatever the
+        [=rater=] says it is.
+      </p>
+    </section>
+  </section>
+
+  <section id="serialization">
+    <h2>Serialization</h2>
+    <p>
+      A [=C3L score=] is written as text in the form "<code>267/350</code>": the [=score=], a
+      slash, and 350.
+    </p>
+
+    <section id="serializing">
+      <h3>Serializing</h3>
+      <div class="algorithm">
+        <p>To <dfn class="export">serialize a C3L score</dfn> <var>W</var>:</p>
+        <ol class="algorithm">
+          <li>Let <var>digits</var> be <var>W</var> in base ten, using [=ASCII digits=], with no
+            leading zeros, no sign and no decimal point.</li>
+          <li>Return the concatenation of <var>digits</var>, U+002F (/), and
+            "<code>350</code>".</li>
+        </ol>
+      </div>
+      <p>
+        A program that writes [=C3L scores=] as text MUST produce exactly this output. It MUST NOT
+        add spaces, pad the number with zeros, or use any denominator other than 350.
+      </p>
+    </section>
+
+    <section id="parsing">
+      <h3>Parsing</h3>
+      <div class="algorithm">
+        <p>To <dfn>parse a C3L score</dfn> from a string <var>input</var>:</p>
+        <ol class="algorithm">
+          <li>If <var>input</var> does not contain exactly one U+002F (/) code point, return
+            failure.</li>
+          <li>Let <var>numerator</var> be the part of <var>input</var> before the U+002F (/), and
+            let <var>denominator</var> be the part after it.</li>
+          <li>If <var>denominator</var> is not exactly "<code>350</code>", return failure.</li>
+          <li>If <var>numerator</var> is the empty string, or contains a code point that is not an
+            [=ASCII digit=], return failure.</li>
+          <li>If the first code point of <var>numerator</var> is U+0030 (0), return failure.</li>
+          <li>If <var>numerator</var> is more than three code points long, return failure.</li>
+          <li>Let <var>value</var> be <var>numerator</var> interpreted as a base-ten integer.</li>
+          <li>If <var>value</var> is greater than 350, return failure.</li>
+          <li>Return <var>value</var>.</li>
+        </ol>
+      </div>
+      <p>
+        A parser MUST return failure for every string that this algorithm fails on. It MUST NOT
+        trim whitespace, accept other digits, or repair the input in any other way.
+      </p>
+      <p class="note">
+        The check for a leading U+0030 (0) rejects both "<code>0/350</code>" and numbers with
+        leading zeros such as "<code>0267/350</code>". Because the denominator has to match
+        "<code>350</code>" exactly, "<code>267/5</code>", "<code>267/0350</code>" and
+        "<code>267/350.0</code>" all fail.
+      </p>
+
+      <div class="example" id="example-parsing">
+        <table class="simple">
+          <caption>Parsing examples</caption>
+          <thead>
+            <tr><th>Input</th><th>Result</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>"<code>267/350</code>"</td><td><span data-check="parse('267/350')">267</span></td><td></td></tr>
+            <tr><td>"<code>1/350</code>"</td><td><span data-check="parse('1/350')">1</span></td><td></td></tr>
+            <tr><td>"<code>350/350</code>"</td><td><span data-check="parse('350/350')">350</span></td><td></td></tr>
+            <tr><td>"<code>0/350</code>"</td><td><span data-check="parse_result('0/350')">failure</span></td><td>0 is not a score</td></tr>
+            <tr><td>"<code>0267/350</code>"</td><td><span data-check="parse_result('0267/350')">failure</span></td><td>Leading zero</td></tr>
+            <tr><td>"<code>351/350</code>"</td><td><span data-check="parse_result('351/350')">failure</span></td><td>Greater than 350</td></tr>
+            <tr><td>"<code>267/100</code>"</td><td><span data-check="parse_result('267/100')">failure</span></td><td>Denominator is not 350</td></tr>
+            <tr><td>"<code>267</code>"</td><td><span data-check="parse_result('267')">failure</span></td><td>No slash</td></tr>
+            <tr><td>"<code>267 / 350</code>"</td><td><span data-check="parse_result('267 / 350')">failure</span></td><td>Spaces</td></tr>
+            <tr><td>"<code>267.0/350</code>"</td><td><span data-check="parse_result('267.0/350')">failure</span></td><td>Decimal point</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="grammar" class="informative">
+      <h3>Grammar</h3>
+      <p>
+        The grammar below, in the ABNF of [[RFC5234]], describes the same strings as the
+        [=parse a C3L score=] algorithm. It matches exactly the
+        <span data-check="MAX_SCORE">350</span> strings from "<code>1/350</code>" to
+        "<code>350/350</code>", and no other string. It uses only numeric character values, so
+        letter case plays no part. <code>DIGIT</code> is the core rule of [[RFC5234]] appendix
+        B.1: <code>%x30-39</code>.
+      </p>
+<pre class="abnf nohighlight" id="abnf-c3l">
+; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; Matches exactly the 350 strings "1/350" through "350/350".
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39
+</pre>
+      <p>
+        If the grammar and the algorithm ever disagree, the algorithm is the definition. A
+        standalone copy of the grammar is <code>grammar/c3l.abnf</code> in the
+        <a href="https://github.com/WPTK/C3L">WPTK/C3L repository</a>.
+      </p>
+    </section>
+  </section>
+
+  <section id="aggregation">
+    <h2>Aggregation</h2>
+    <p>Several [=scores=] for the same thing are combined into one by taking their mean.</p>
+
+    <div class="algorithm">
+      <p>To <dfn class="export">aggregate</dfn> a list of [=scores=] <var>scores</var>:</p>
+      <ol class="algorithm">
+        <li>If <var>scores</var> is empty, return failure.</li>
+        <li>Let <var>sum</var> be the sum of the items in <var>scores</var>.</li>
+        <li>Let <var>count</var> be the number of items in <var>scores</var>.</li>
+        <li>Return <var>sum</var> ÷ <var>count</var>, [=rounded=].</li>
+      </ol>
+    </div>
+
+    <p>
+      The result of this algorithm is a [=C3L score=]. A program MUST NOT present an aggregate as a
+      [=C3L score=] with a fractional part: there is no "273.5/350".
+    </p>
+    <p>
+      The mean MUST be [=rounded=] once, after the division. A program SHOULD aggregate the
+      original [=scores=], because an aggregate of aggregates can differ from the aggregate of the
+      [=scores=] behind them.
+    </p>
+
+    <div class="example" id="example-aggregation">
+      <p>
+        The mean of 267 and 280 is 273.5, which lands exactly on a half and goes up: the aggregate
+        is <span data-check="aggregate([267, 280])">274</span>.
+      </p>
+      <p>
+        The mean of 70 and 71 is 70.5, so the aggregate is
+        <span data-check="aggregate([70, 71])">71</span>. One
+        <span data-check="band(70)">Poor</span> score and one
+        <span data-check="band(71)">Fair</span> score aggregate to
+        <span data-check="band(aggregate([70, 71]))">Fair</span>.
+      </p>
+      <p>
+        The mean of 267, 300 and 141 is exactly
+        <span data-check="aggregate([267, 300, 141])">236</span>.
+      </p>
+    </div>
+  </section>
+
+  <section id="conversion">
+    <h2>Conversion</h2>
+
+    <section id="to-reference-scale">
+      <h3>To a reference scale</h3>
+      <div class="algorithm">
+        <p>
+          To <dfn class="export">convert to a reference scale</dfn> a [=score=] <var>W</var>, given the scale’s
+          maximum <var>M</var>:
+        </p>
+        <ol class="algorithm">
+          <li>If <var>M</var> is not greater than 0, return failure.</li>
+          <li>Return <var>W</var> × <var>M</var> ÷ 350.</li>
+        </ol>
+      </div>
+      <p>
+        The result is a value on the [=reference scale=], not a [=C3L score=], so it can have
+        decimals. The algorithm itself does not round. A program that shows the result with a fixed
+        number of decimals MUST [=round=] at the last decimal shown, with exact halves going up.
+      </p>
+      <p class="note">
+        <var>W</var> ÷ 350 is the score normalized to the range 0 to 1. The original proposal calls
+        it <var>p</var>.
+      </p>
+    </section>
+
+    <section id="from-reference-scale">
+      <h3>From a reference scale</h3>
+      <div class="algorithm">
+        <p>
+          To <dfn class="export">convert from a reference scale</dfn> a value <var>S</var>, given the scale’s
+          maximum <var>M</var>:
+        </p>
+        <ol class="algorithm">
+          <li>If <var>M</var> is not greater than 0, return failure.</li>
+          <li>If <var>S</var> is less than 0 or greater than <var>M</var>, return failure.</li>
+          <li>Let <var>W</var> be 350 × (<var>S</var> ÷ <var>M</var>), [=rounded=].</li>
+          <li>If <var>W</var> is less than 1, set <var>W</var> to 1.</li>
+          <li>Return <var>W</var>.</li>
+        </ol>
+      </div>
+      <p>
+        The result is always a [=C3L score=]. The floor of 1 in step 4 exists because a
+        [=reference scale=] can hold 0 and C3L cannot.
+      </p>
+
+      <div class="example" id="example-from">
+        <p>
+          7.5 on a 10-point scale is 350 × 0.75 = 262.5, which goes up to
+          <span data-check="from_scale('7.5', 10)">263</span>.
+        </p>
+        <p>
+          0 stars on a 5-star scale is 350 × 0 = 0, which is raised to
+          <span data-check="from_scale(0, 5)">1</span>.
+        </p>
+      </div>
+    </section>
+
+    <section id="common-scales">
+      <h3>Common reference scales</h3>
+      <p>
+        The table below applies the two algorithms above to six common scales. The last column
+        converts a [=score=] of 267 and shows two decimals.
+      </p>
+
+      <table class="simple" id="scale-table">
+        <caption>Common reference scales</caption>
+        <thead>
+          <tr>
+            <th>Scale</th>
+            <th><var>M</var></th>
+            <th>From C3L</th>
+            <th>To C3L, before rounding</th>
+            <th>267 is</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>5-star</td>
+            <td>5</td>
+            <td><var>W</var> ÷ 70</td>
+            <td>70 × <var>S</var></td>
+            <td><span data-check="to_fixed(to_scale(267, 5), 2)">3.81</span></td>
+          </tr>
+          <tr>
+            <td>10-point (IMDb-style)</td>
+            <td>10</td>
+            <td><var>W</var> ÷ 35</td>
+            <td>35 × <var>S</var></td>
+            <td><span data-check="to_fixed(to_scale(267, 10), 2)">7.63</span></td>
+          </tr>
+          <tr>
+            <td>100-point (Metacritic-style)</td>
+            <td>100</td>
+            <td><var>W</var> ÷ 3.5</td>
+            <td>3.5 × <var>S</var></td>
+            <td><span data-check="to_fixed(to_scale(267, 100), 2)">76.29</span></td>
+          </tr>
+          <tr>
+            <td>Percentage</td>
+            <td>100</td>
+            <td><var>W</var> ÷ 3.5, with a percent sign</td>
+            <td>3.5 × <var>S</var></td>
+            <td><span data-check="to_fixed(to_scale(267, 100), 2)">76.29</span>%</td>
+          </tr>
+          <tr>
+            <td>4.0 scale (GPA-style)</td>
+            <td>4</td>
+            <td><var>W</var> ÷ 87.5</td>
+            <td>87.5 × <var>S</var></td>
+            <td><span data-check="to_fixed(to_scale(267, 4), 2)">3.05</span></td>
+          </tr>
+          <tr>
+            <td>3-star</td>
+            <td>3</td>
+            <td>3 × <var>W</var> ÷ 350</td>
+            <td>350 × <var>S</var> ÷ 3</td>
+            <td><span data-check="to_fixed(to_scale(267, 3), 2)">2.29</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+  <section id="rounded-variants">
+    <h2>Rounded variants</h2>
+    <p>
+      Most sites that show stars show them in fixed steps. This section defines four common
+      displays. Each takes a [=score=] <var>W</var> and returns a value on a [=reference scale=].
+    </p>
+
+    <section id="half-stars">
+      <h3>5-star with half-stars</h3>
+      <div class="algorithm">
+        <p>To find the <dfn>half-star value</dfn> of a [=score=] <var>W</var>:</p>
+        <ol class="algorithm">
+          <li>Let <var>stars</var> be <var>W</var> ÷ 70.</li>
+          <li>Return (<var>stars</var> × 2, [=rounded=]) ÷ 2.</li>
+        </ol>
+      </div>
+      <p>The result is one of 0, 0.5, 1.0 and so on up to 5.0.</p>
+      <p class="note">
+        [=Scores=] from 1 to
+        <span data-check="max(w for w in range(1, 351) if half_stars(w) == 0)">17</span> have a
+        [=half-star value=] of 0. That 0 is a value on the 5-star scale. It is not a
+        [=C3L score=], and converting it back gives
+        <span data-check="from_scale(0, 5)">1</span>.
+      </p>
+    </section>
+
+    <section id="quarter-stars">
+      <h3>5-star with quarter-stars</h3>
+      <p>
+        This is the StoryGraph-style display: steps of 0.25, a lowest value of 0.25 and a highest
+        value of 5.00.
+      </p>
+      <div class="algorithm">
+        <p>To find the <dfn class="export">quarter-star value</dfn> of a [=score=] <var>W</var>:</p>
+        <ol class="algorithm">
+          <li>Let <var>stars</var> be <var>W</var> ÷ 70.</li>
+          <li>Let <var>quarters</var> be (<var>stars</var> × 4, [=rounded=]) ÷ 4.</li>
+          <li>If <var>quarters</var> is less than 0.25, set <var>quarters</var> to 0.25.</li>
+          <li>If <var>quarters</var> is greater than 5.00, set <var>quarters</var> to 5.00.</li>
+          <li>Return <var>quarters</var>.</li>
+        </ol>
+      </div>
+      <p class="note">
+        The clamp in step 3 only changes the result for [=scores=] from
+        <span data-check="min(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0)">1</span>
+        to
+        <span data-check="max(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0)">8</span>,
+        which would otherwise come out as 0.00. A [=score=] of 9 already reaches
+        <span data-check="to_fixed(quarter_stars(9), 2)">0.25</span> by [=rounding=]. The clamp in
+        step 4 never changes the result, because the highest [=score=], 350, is exactly
+        <span data-check="to_fixed(quarter_stars(350), 2)">5.00</span>.
+      </p>
+    </section>
+
+    <section id="ten-point">
+      <h3>10-point with one decimal</h3>
+      <div class="algorithm">
+        <p>To find the <dfn class="export">one-decimal 10-point value</dfn> of a [=score=] <var>W</var>:</p>
+        <ol class="algorithm">
+          <li>Let <var>points</var> be <var>W</var> ÷ 35.</li>
+          <li>Return (<var>points</var> × 10, [=rounded=]) ÷ 10.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="hundred-point">
+      <h3>100-point integer</h3>
+      <div class="algorithm">
+        <p>To find the <dfn class="export">integer 100-point value</dfn> of a [=score=] <var>W</var>:</p>
+        <ol class="algorithm">
+          <li>Let <var>points</var> be <var>W</var> ÷ 3.5.</li>
+          <li>Return <var>points</var>, [=rounded=].</li>
+        </ol>
+      </div>
+      <p class="note">
+        For an integer <var>W</var>, none of the four variants in this section ever has to
+        [=round=] an exact half. The rule that halves go up only decides results in
+        [[[#aggregation]]] and [[[#from-reference-scale]]].
+      </p>
+    </section>
+  </section>
+
+  <section id="api">
+    <h2>Programming interface</h2>
+    <p>
+      This section defines the interface {{C3LScore}} for environments that use [[WEBIDL]], such
+      as JavaScript. It adds no new rules: each member is defined by the algorithm it names. An
+      implementation that exposes this interface MUST follow this section. Other implementations
+      are not required to expose it.
+    </p>
+
+<pre class="idl">
+enum BandName { "Poor", "Fair", "Average", "Good", "Excellent" };
+
+[Exposed=*]
+interface C3LScore {
+  constructor(any score);
+
+  readonly attribute unsigned short value;
+  readonly attribute BandName band;
+  readonly attribute double halfStars;
+  readonly attribute double quarterStars;
+  readonly attribute double tenPoint;
+  readonly attribute unsigned short hundredPoint;
+
+  static C3LScore parse(DOMString input);
+  static C3LScore aggregate(sequence&lt;C3LScore&gt; scores);
+  static C3LScore fromScale(double value, double max);
+
+  double toScale(double max);
+
+  stringifier;
+};
+</pre>
+
+    <p>
+      A standalone copy of the IDL is <code>idl/c3l.webidl</code> in the
+      <a href="https://github.com/WPTK/C3L">WPTK/C3L repository</a>.
+    </p>
+    <p>
+      An object of this interface always holds a [=C3L score=]. No operation produces an object
+      with a value that is not one. Every failure described below is a thrown exception, never a
+      return value.
+    </p>
+
+    <section id="api-errors">
+      <h3>Errors</h3>
+      <p>The interface throws three kinds of exception:</p>
+      <ul>
+        <li>A {{TypeError}} when an argument is not of the type that the member needs.</li>
+        <li>A {{RangeError}} when an argument has the right type but is not an allowed value: a
+          number that is not a valid [=C3L score=], a scale maximum that is not greater than 0, or
+          a value outside its scale.</li>
+        <li>A {{SyntaxError}} [=exception=] when a string is not a [=conforming C3L
+          string=].</li>
+      </ul>
+    </section>
+
+    <section id="api-members">
+      <h3>Members</h3>
+
+      <dl data-dfn-for="C3LScore">
+        <dt><dfn data-dfn-type="constructor" data-lt="C3LScore(score)|constructor(score)">new C3LScore(<var>score</var>)</dfn></dt>
+        <dd>
+          <ol class="algorithm">
+            <li>If <var>score</var> is not a Number, <a data-cite="WEBIDL#dfn-throw">throw</a> a {{TypeError}}.</li>
+            <li>If <var>score</var> is not an integer from 1 to 350, <a data-cite="WEBIDL#dfn-throw">throw</a> a
+              {{RangeError}}. In particular, NaN, the infinities, 0, 351 and any number with a
+              fractional part are not [=scores=]. The value is not rounded or converted.</li>
+            <li>Set [=this=]'s {{C3LScore/value}} to <var>score</var>.</li>
+          </ol>
+          <p>A string such as "<code>267</code>" is not a Number and is not converted.</p>
+        </dd>
+      </dl>
+
+      <dl data-dfn-for="C3LScore">
+        <dt><dfn data-dfn-type="attribute">value</dfn></dt>
+        <dd>The [=C3L score=] that the object holds.</dd>
+        <dt><dfn data-dfn-type="attribute">band</dfn></dt>
+        <dd>The result of [=find the band=] for {{C3LScore/value}}, as one of the five strings
+          of {{BandName}}.</dd>
+        <dt><dfn data-dfn-type="attribute">halfStars</dfn></dt>
+        <dd>The [=half-star value=] of {{C3LScore/value}}.</dd>
+        <dt><dfn data-dfn-type="attribute">quarterStars</dfn></dt>
+        <dd>The [=quarter-star value=] of {{C3LScore/value}}.</dd>
+        <dt><dfn data-dfn-type="attribute">tenPoint</dfn></dt>
+        <dd>The [=one-decimal 10-point value=] of {{C3LScore/value}}.</dd>
+        <dt><dfn data-dfn-type="attribute">hundredPoint</dfn></dt>
+        <dd>The [=integer 100-point value=] of {{C3LScore/value}}.</dd>
+      </dl>
+
+      <p>
+        The three attributes that hold decimals are the {{double}} nearest to the exact result of
+        the named algorithm. The exact result and the displayed digits are still the ones the
+        algorithm gives: for example, the {{double}} nearest to 7.6 is shown as 7.6.
+      </p>
+
+      <dl data-dfn-for="C3LScore">
+        <dt><dfn data-dfn-type="method" data-lt="parse(input)">parse(<var>input</var>)</dfn>, static</dt>
+        <dd>
+          <ol class="algorithm">
+            <li>Let <var>result</var> be the result of [=parse a C3L score|parsing a C3L score=]
+              from <var>input</var>.</li>
+            <li>If <var>result</var> is failure, <a data-cite="WEBIDL#dfn-throw">throw</a> a {{SyntaxError}} [=exception=].</li>
+            <li>Return a new {{C3LScore}} whose {{C3LScore/value}} is <var>result</var>.</li>
+          </ol>
+        </dd>
+        <dt><dfn data-dfn-type="method" data-lt="aggregate(scores)">aggregate(<var>scores</var>)</dfn>, static</dt>
+        <dd>
+          <ol class="algorithm">
+            <li>Let <var>result</var> be the result of [=aggregate|aggregating=] the
+              {{C3LScore/value}} of each item of <var>scores</var>.</li>
+            <li>If <var>result</var> is failure, <a data-cite="WEBIDL#dfn-throw">throw</a> a {{RangeError}}.</li>
+            <li>Return a new {{C3LScore}} whose {{C3LScore/value}} is <var>result</var>.</li>
+          </ol>
+          <p>
+            A {{TypeError}} is thrown, by the conversion of the argument, for an item that is not
+            a {{C3LScore}}. Plain numbers are aggregated by constructing a {{C3LScore}} from
+            each.
+          </p>
+        </dd>
+        <dt><dfn data-dfn-type="method" data-lt="toScale(max)">toScale(<var>max</var>)</dfn></dt>
+        <dd>
+          <ol class="algorithm">
+            <li>Let <var>result</var> be the result of [=convert to a reference
+              scale|converting to a reference scale=] the {{C3LScore/value}}, given
+              <var>max</var>.</li>
+            <li>If <var>result</var> is failure, <a data-cite="WEBIDL#dfn-throw">throw</a> a {{RangeError}}.</li>
+            <li>Return <var>result</var>.</li>
+          </ol>
+          <p>
+            The result is not rounded to decimals. <var>max</var> is a {{double}}, so a
+            {{TypeError}} is thrown for NaN and the infinities.
+          </p>
+        </dd>
+        <dt><dfn data-dfn-type="method" data-lt="fromScale(value, max)">fromScale(<var>value</var>, <var>max</var>)</dfn>, static</dt>
+        <dd>
+          <ol class="algorithm">
+            <li>Let <var>result</var> be the result of [=convert from a reference
+              scale|converting from a reference scale=] <var>value</var>, given
+              <var>max</var>.</li>
+            <li>If <var>result</var> is failure, <a data-cite="WEBIDL#dfn-throw">throw</a> a {{RangeError}}.</li>
+            <li>Return a new {{C3LScore}} whose {{C3LScore/value}} is <var>result</var>.</li>
+          </ol>
+          <p>
+            <var>value</var> and <var>max</var> are {{double}} values, so a {{TypeError}} is
+            thrown for NaN and the infinities. Each is read as the shortest decimal that gives back
+            the same {{double}}, which is what ToString gives: 0.25 means exactly 1/4, not the
+            binary value nearest to it.
+          </p>
+        </dd>
+      </dl>
+
+      <p>
+        The <dfn class="export" data-dfn-type="dfn" data-dfn-for="C3LScore">stringification behavior</dfn> of
+        {{C3LScore}} returns the result of [=serialize a C3L score|serializing=]
+        {{C3LScore/value}}.
+      </p>
+
+      <p class="note">
+        A {{double}} cannot hold every exact result of {{C3LScore/toScale()}}. A program that
+        shows a fixed number of decimals, and has to [=round=] an exact half at the last decimal,
+        needs the exact fraction from [[[#to-reference-scale]]] and not the {{double}}.
+      </p>
+
+      <div class="example" id="example-api">
+        <p>
+          <code>new C3LScore(267)</code> has a {{C3LScore/value}} of 267, a
+          {{C3LScore/band}} of "<code><span data-check="band(267)">Good</span></code>" and a
+          {{C3LScore/hundredPoint}} of <span data-check="hundred_point(267)">76</span>. Its
+          {{C3LScore/quarterStars}} is
+          <span data-check="to_fixed(quarter_stars(267), 2)">3.75</span>, and converting it to a
+          string gives "<code><span data-check="serialize(267)">267/350</span></code>".
+        </p>
+        <p>
+          <code>C3LScore.parse("267/350")</code> returns an object equal to that one.
+          <code>C3LScore.parse("0267/350")</code> throws a {{SyntaxError}} [=exception=].
+          <code>new C3LScore(0)</code> and <code>new C3LScore(267.5)</code> throw a
+          {{RangeError}}, and <code>new C3LScore("267")</code> throws a {{TypeError}}.
+        </p>
+        <p>
+          <code>C3LScore.fromScale(7.5, 10).value</code> is
+          <span data-check="from_scale('7.5', 10)">263</span>.
+        </p>
+      </div>
+    </section>
+  </section>
+
+  <section id="examples" class="informative">
+    <h2>Worked examples</h2>
+
+    <section id="example-267">
+      <h3>A score of 267</h3>
+      <p>Take a [=score=] of 267.</p>
+      <ul>
+        <li>It is a valid [=score=]: an integer from 1 to 350.</li>
+        <li>267 ÷ 70 is about 3.81, which goes up to 4, so its [=band=] is number 4,
+          <span data-check="band(267)">Good</span>
+          (<span data-check="band_range('Good')[0]">211</span> to
+          <span data-check="band_range('Good')[1]">280</span>).</li>
+        <li>It serializes as
+          "<code><span data-check="serialize(267)">267/350</span></code>".</li>
+      </ul>
+
+      <p>On the common [=reference scales=], to two decimals:</p>
+      <ul>
+        <li>5-star: 267 ÷ 70 = <span data-check="to_fixed(to_scale(267, 5), 2)">3.81</span></li>
+        <li>10-point: 267 ÷ 35 = <span data-check="to_fixed(to_scale(267, 10), 2)">7.63</span></li>
+        <li>100-point: 267 ÷ 3.5 = <span data-check="to_fixed(to_scale(267, 100), 2)">76.29</span></li>
+        <li>Percentage: <span data-check="to_fixed(to_scale(267, 100), 2)">76.29</span>%</li>
+        <li>4.0 scale: 267 ÷ 87.5 = <span data-check="to_fixed(to_scale(267, 4), 2)">3.05</span></li>
+        <li>3-star: 3 × 267 ÷ 350 = <span data-check="to_fixed(to_scale(267, 3), 2)">2.29</span></li>
+      </ul>
+
+      <p>The rounded variants:</p>
+      <ul>
+        <li>Raw 5-star value: 267 ÷ 70 ≈
+          <span data-check="to_fixed(to_scale(267, 5), 4)">3.8143</span></li>
+        <li>Half-stars: 2 × the raw value ≈
+          <span data-check="to_fixed(to_scale(267, 5) * 2, 4)">7.6286</span>, which rounds to
+          <span data-check="round_half_up(to_scale(267, 5) * 2)">8</span>, and 8 ÷ 2 =
+          <span data-check="to_fixed(half_stars(267), 1)">4.0</span></li>
+        <li>Quarter-stars: 4 × the raw value ≈
+          <span data-check="to_fixed(to_scale(267, 5) * 4, 4)">15.2571</span>, which rounds to
+          <span data-check="round_half_up(to_scale(267, 5) * 4)">15</span>, and 15 ÷ 4 =
+          <span data-check="to_fixed(quarter_stars(267), 2)">3.75</span></li>
+        <li>10-point with one decimal: 267 ÷ 35 ≈
+          <span data-check="to_fixed(to_scale(267, 10), 4)">7.6286</span>, shown as
+          <span data-check="to_fixed(ten_point(267), 1)">7.6</span></li>
+        <li>100-point integer: 267 ÷ 3.5 ≈
+          <span data-check="to_fixed(to_scale(267, 100), 4)">76.2857</span>, shown as
+          <span data-check="hundred_point(267)">76</span></li>
+      </ul>
+    </section>
+
+    <section id="example-round-trip">
+      <h3>Coming back from another scale</h3>
+      <p>
+        Rounded displays lose information, so a round trip does not always return the starting
+        [=score=].
+      </p>
+      <ul>
+        <li>7.5 out of 10 converts to 350 × 0.75 = 262.5, which is
+          <span data-check="from_scale('7.5', 10)">263</span>.</li>
+        <li>267 shows as <span data-check="to_fixed(quarter_stars(267), 2)">3.75</span>
+          quarter-stars. Converting 3.75 stars back gives 350 × 0.75 = 262.5, which is
+          <span data-check="from_scale(quarter_stars(267), 5)">263</span>, not 267. Both are
+          <span data-check="band(from_scale(quarter_stars(267), 5))">Good</span>.</li>
+        <li>267 shows as <span data-check="to_fixed(half_stars(267), 1)">4.0</span> half-stars.
+          Converting 4 stars back gives
+          <span data-check="from_scale(half_stars(267), 5)">280</span>.</li>
+        <li>267 shows as <span data-check="hundred_point(267)">76</span> out of 100. Converting 76
+          back gives <span data-check="from_scale(hundred_point(267), 100)">266</span>.</li>
+      </ul>
+    </section>
+
+    <section id="example-bottom">
+      <h3>The bottom of the scale</h3>
+      <ul>
+        <li>A [=score=] of 5 is 5 ÷ 70 ≈
+          <span data-check="to_fixed(to_scale(5, 5), 4)">0.0714</span> stars. Rounded to
+          quarter-stars that is 0.00, and the clamp raises it to
+          <span data-check="to_fixed(quarter_stars(5), 2)">0.25</span>. The same happens for every
+          [=score=] from 1 to 8.</li>
+        <li>Converting 0.25 stars back gives 350 × 0.05 = 17.5, which is
+          <span data-check="from_scale('0.25', 5)">18</span>.</li>
+        <li>Converting 0 on any [=reference scale=] gives
+          <span data-check="from_scale(0, 100)">1</span>, never 0.</li>
+      </ul>
+    </section>
+
+    <section id="example-aggregates">
+      <h3>Aggregates on a half</h3>
+      <ul>
+        <li>267 and 280: mean 273.5, aggregate
+          <span data-check="aggregate([267, 280])">274</span>.</li>
+        <li>1 and 2: mean 1.5, aggregate <span data-check="aggregate([1, 2])">2</span>.</li>
+        <li>262 and 263: mean 262.5, aggregate
+          <span data-check="aggregate([262, 263])">263</span>.</li>
+        <li>1 and 350: mean 175.5, aggregate
+          <span data-check="aggregate([1, 350])">176</span>.</li>
+      </ul>
+    </section>
+  </section>
+
+  <section id="conformance">
+    <h2>Conformance</h2>
+    <p>
+      Sections marked non-normative, notes and examples contain no requirements. This document
+      defines requirements for four kinds of thing.
+    </p>
+    <dl>
+      <dt><dfn class="export">Conforming C3L score</dfn></dt>
+      <dd>A value that meets the requirements of [[[#valid-scores]]].</dd>
+      <dt><dfn>Conforming C3L string</dfn></dt>
+      <dd>A string for which the [=parse a C3L score=] algorithm does not return failure.</dd>
+      <dt><dfn class="export">Conforming C3L producer</dfn></dt>
+      <dd>A program that writes [=scores=] as text. Everything it writes as a [=score=] MUST be a
+        [=conforming C3L string=], produced as described in [[[#serializing]]]. If it offers input
+        controls, they MUST meet the requirements of [[[#input-methods]]].</dd>
+      <dt><dfn class="export">Conforming C3L processor</dfn></dt>
+      <dd>A program that reads, combines or converts [=scores=]. It MUST parse as described in
+        [[[#parsing]]], aggregate as described in [[[#aggregation]]], and convert as described in
+        [[[#conversion]]] and [[[#rounded-variants]]], for each of those operations that it
+        supports. It MUST [=round=] as defined in [[[#terminology]]] wherever those sections say
+        "rounded".</dd>
+    </dl>
+    <p>
+      A program MAY implement the algorithms in this document in any way, as long as the results
+      are the same as the results of the algorithms as written.
+    </p>
+    <p>
+      A reference implementation in Python, with tests for every example in this document, is in
+      the <a href="https://github.com/WPTK/C3L">WPTK/C3L repository</a>.
+    </p>
+  </section>
+</body>
+</html>

@@ -61,6 +61,17 @@ jobs:
       - run: npm install --global ecmarkup
       - name: Ecmarkup version and Typst paper
         run: scripts/build_ecmarkup_typst.sh _site
+      - run: sudo gem install kramdown-rfc
+      - run: python -m pip install xml2rfc docutils
+      - run: npm install --global respec
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "1"
+      - name: Internet-Draft, ReSpec and PEP versions
+        run: scripts/build_docs_ietf_respec_pep.sh _site
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+          RESPEC_FLAGS: --disable-sandbox
+          PYTHON: python
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site

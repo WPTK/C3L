@@ -32,6 +32,30 @@
     "about": "The spec in TC39 style, with typed abstract operations"
   },
   {
+    "name": "Internet-Draft",
+    "format": "kramdown-rfc",
+    "site": "ietf/draft-wptk-c3l-00.html",
+    "repo": "ietf/draft-wptk-c3l-00.md",
+    "tree": false,
+    "about": "The spec as an IETF Internet-Draft"
+  },
+  {
+    "name": "Specification",
+    "format": "ReSpec",
+    "site": "respec/",
+    "repo": "respec/index.html",
+    "tree": false,
+    "about": "The spec in the other W3C spec tool"
+  },
+  {
+    "name": "Enhancement proposal",
+    "format": "PEP",
+    "site": "pep/",
+    "repo": "pep/pep-c3l.rst",
+    "tree": false,
+    "about": "The spec in the structure of a Python Enhancement Proposal"
+  },
+  {
     "name": "Paper",
     "format": "Typst",
     "site": "paper/c3l.pdf",
