@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110">
+<title>267/3503 in International Code of Signals numeral pennants</title>
+<rect width="1200" height="110" fill="#fff"/>
+<g id="pennant-0" transform="translate(0,0)">
+<line x1="10" y1="10" x2="10" y2="90" stroke="#000" stroke-width="3"/>
+<polygon points="10,25 135,45 10,65" fill="#d9d9d9" stroke="#000" stroke-width="2"/>
+<text x="42" y="51" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000">2</text>
+<text x="75" y="95" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#333" text-anchor="middle">NUMERAL TWO</text>
+</g>
+<g id="pennant-1" transform="translate(150,0)">
+<line x1="10" y1="10" x2="10" y2="90" stroke="#000" stroke-width="3"/>
+<polygon points="10,25 135,45 10,65" fill="#d9d9d9" stroke="#000" stroke-width="2"/>
+<text x="42" y="51" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000">6</text>
+<text x="75" y="95" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#333" text-anchor="middle">NUMERAL SIX</text>
+</g>
+<g id="pennant-2" transform="translate(300,0)">
+<line x1="10" y1="10" x2="10" y2="90" stroke="#000" stroke-width="3"/>
+<polygon points="10,25 135,45 10,65" fill="#d9d9d9" stroke="#000" stroke-width="2"/>
+<text x="42" y="51" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000">7</text>
+<text x="75" y="95" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#333" text-anchor="middle">NUMERAL SEVEN</text>
+</g>
+<g id="pennant-3" transform="translate(450,0)">
+<line x1="10" y1="10" x2="10" y2="90" stroke="#000" stroke-width="3"/>
+<polygon points="10,25 120,37 120,53 10,65" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="42" y="51" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000">C</text>
+<text x="75" y="95" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#333" text-anchor="middle">CODE AND ANSWERING</text>
+</g>
+<g id="pennant-4" transform="translate(600,0)">
+<line x1="10" y1="10" x2="10" y2="90" stroke="#000" stroke-width="3"/>
+<polygon points="10,25 135,45 10,65" fill="#d9d9d9" stroke="#000" stroke-width="2"/>
+<text x="42" y="51" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000">3</text>
+<text x="75" y="95" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#333" text-anchor="middle">NUMERAL THREE</text>
+</g>
+<g id="pennant-5" transform="translate(750,0)">
+<line x1="10" y1="10" x2="10" y2="90" stroke="#000" stroke-width="3"/>
+<polygon points="10,25 135,45 10,65" fill="#d9d9d9" stroke="#000" stroke-width="2"/>
+<text x="42" y="51" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000">5</text>
+<text x="75" y="95" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#333" text-anchor="middle">NUMERAL FIVE</text>
+</g>
+<g id="pennant-6" transform="translate(900,0)">
+<line x1="10" y1="10" x2="10" y2="90" stroke="#000" stroke-width="3"/>
+<polygon points="10,25 135,45 10,65" fill="#d9d9d9" stroke="#000" stroke-width="2"/>
+<text x="42" y="51" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000">0</text>
+<text x="75" y="95" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#333" text-anchor="middle">NUMERAL ZERO</text>
+</g>
+<g id="pennant-7" transform="translate(1050,0)">
+<line x1="10" y1="10" x2="10" y2="90" stroke="#000" stroke-width="3"/>
+<polygon points="10,25 135,45 10,65" fill="#d9d9d9" stroke="#000" stroke-width="2"/>
+<text x="42" y="51" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000">3</text>
+<text x="75" y="95" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#333" text-anchor="middle">NUMERAL THREE</text>
+</g>
+</svg>
