@@ -1,47 +1,47 @@
 {
-  "source": "sample",
-  "rows": 40,
-  "count_rated": 37,
-  "mean": 205,
-  "median": 210,
-  "min": 1,
+  "source": "ratings",
+  "rows": 637,
+  "count_rated": 637,
+  "mean": 278,
+  "median": 294,
+  "min": 10,
   "max": 350,
-  "standard_deviation": 78,
+  "standard_deviation": 72,
   "bands": [
     {
       "band": "Poor",
       "low": 1,
       "high": 70,
-      "count": 2,
-      "share_percent": "5.4"
+      "count": 15,
+      "share_percent": "2.4"
     },
     {
       "band": "Fair",
       "low": 71,
       "high": 140,
-      "count": 4,
-      "share_percent": "10.8"
+      "count": 24,
+      "share_percent": "3.8"
     },
     {
       "band": "Average",
       "low": 141,
       "high": 210,
-      "count": 13,
-      "share_percent": "35.1"
+      "count": 67,
+      "share_percent": "10.5"
     },
     {
       "band": "Good",
       "low": 211,
       "high": 280,
-      "count": 12,
-      "share_percent": "32.4"
+      "count": 137,
+      "share_percent": "21.5"
     },
     {
       "band": "Excellent",
       "low": 281,
       "high": 350,
-      "count": 6,
-      "share_percent": "16.2"
+      "count": 394,
+      "share_percent": "61.9"
     }
   ],
   "histogram_bin_width": 10,
@@ -49,22 +49,22 @@
     {
       "low": 1,
       "high": 10,
-      "count": 2
+      "count": 1
     },
     {
       "low": 11,
       "high": 20,
-      "count": 0
+      "count": 1
     },
     {
       "low": 21,
       "high": 30,
-      "count": 0
+      "count": 4
     },
     {
       "low": 31,
       "high": 40,
-      "count": 0
+      "count": 1
     },
     {
       "low": 41,
@@ -74,17 +74,17 @@
     {
       "low": 51,
       "high": 60,
-      "count": 0
+      "count": 1
     },
     {
       "low": 61,
       "high": 70,
-      "count": 0
+      "count": 7
     },
     {
       "low": 71,
       "high": 80,
-      "count": 0
+      "count": 10
     },
     {
       "low": 81,
@@ -94,17 +94,17 @@
     {
       "low": 91,
       "high": 100,
-      "count": 1
+      "count": 0
     },
     {
       "low": 101,
       "high": 110,
-      "count": 1
+      "count": 0
     },
     {
       "low": 111,
       "high": 120,
-      "count": 0
+      "count": 3
     },
     {
       "low": 121,
@@ -114,117 +114,117 @@
     {
       "low": 131,
       "high": 140,
-      "count": 2
+      "count": 11
     },
     {
       "low": 141,
       "high": 150,
-      "count": 1
+      "count": 14
     },
     {
       "low": 151,
       "high": 160,
-      "count": 2
+      "count": 3
     },
     {
       "low": 161,
       "high": 170,
-      "count": 2
+      "count": 1
     },
     {
       "low": 171,
       "high": 180,
-      "count": 1
+      "count": 5
     },
     {
       "low": 181,
       "high": 190,
-      "count": 3
+      "count": 5
     },
     {
       "low": 191,
       "high": 200,
-      "count": 1
+      "count": 7
     },
     {
       "low": 201,
       "high": 210,
-      "count": 3
+      "count": 32
     },
     {
       "low": 211,
       "high": 220,
-      "count": 2
+      "count": 36
     },
     {
       "low": 221,
       "high": 230,
-      "count": 3
+      "count": 8
     },
     {
       "low": 231,
       "high": 240,
-      "count": 1
+      "count": 4
     },
     {
       "low": 241,
       "high": 250,
-      "count": 3
+      "count": 8
     },
     {
       "low": 251,
       "high": 260,
-      "count": 2
+      "count": 11
     },
     {
       "low": 261,
       "high": 270,
-      "count": 0
+      "count": 5
     },
     {
       "low": 271,
       "high": 280,
-      "count": 1
+      "count": 65
     },
     {
       "low": 281,
       "high": 290,
-      "count": 2
+      "count": 67
     },
     {
       "low": 291,
       "high": 300,
-      "count": 0
+      "count": 53
     },
     {
       "low": 301,
       "high": 310,
-      "count": 2
+      "count": 26
     },
     {
       "low": 311,
       "high": 320,
-      "count": 0
+      "count": 28
     },
     {
       "low": 321,
       "high": 330,
-      "count": 0
+      "count": 29
     },
     {
       "low": 331,
       "high": 340,
-      "count": 0
+      "count": 48
     },
     {
       "low": 341,
       "high": 350,
-      "count": 2
+      "count": 143
     }
   ],
   "star_agreement": {
-    "compared": 37,
-    "matched": 28,
-    "rate_percent": "75.7"
+    "compared": 637,
+    "matched": 423,
+    "rate_percent": "66.4"
   }
 }
