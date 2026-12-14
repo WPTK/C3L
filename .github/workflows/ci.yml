@@ -54,6 +54,9 @@ jobs:
       - run: mkdir -p _site/spec && cp -r site/. _site/
       # Any Bikeshed warning fails the build.
       - run: bikeshed --die-on=warning spec spec/c3l.bs _site/spec/index.html
+      # Each other version builds into its own folder of the site.
+      - name: Metanorma (ISO-style) version
+        run: scripts/build_metanorma.sh _site
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site

@@ -1,0 +1,11 @@
+---
+metanorma_name: generic
+organization_name_short: WPTK
+organization_name_long: WPTK
+document_namespace: https://wptk.org/c3l
+xml_root_tag: generic-standard
+formats:
+  - html
+doctypes:
+  - standard
+default_doctype: standard
