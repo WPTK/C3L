@@ -13,7 +13,6 @@ c3l begin
 /t 40 dict def
 t begin
 
-/dir /VECTORS where { pop VECTORS } { (impl/_vectors) } ifelse def
 /counts [ 0 0 ] def
 /opname () def
 /buf 4200 string def
@@ -61,7 +60,7 @@ t begin
 /parse-line { /L exch def L 1 field parse-hex L 2 field L 3 field check } def
 /serialize-line { /L exch def L 1 field serialize L 2 field L 1 field check } def
 /aggregate-line { /L exch def L 1 field aggregate L 2 field (list) check } def
-/from-scale-line {
+/from_scale-line {
   /L exch def
   L 1 field L 2 field from-scale L 3 field L 1 field check
 } def
@@ -74,22 +73,22 @@ t begin
   w hundred-point L 5 field L 1 field check
 } def
 
-% ( name proc -- )
-/replay {
-  /proc exch def /name exch def
-  /opname name def
-  dir (/) cat name cat (.tsv) cat (r) file /f exch def
-  { f buf readline not { pop exit } if proc } loop
-  f closefile
+% Standard input holds the vector files one after another, each introduced by a
+% line @@name (@@validate, @@band, ...). Standard input is always readable, which
+% keeps this program independent of Ghostscript's file permission rules.
+/dispatch {  % line -- : run the line procedure of the current operation
+  opname (-line) cat cvn load exec
 } def
 
-(validate)   /validate-line   load replay
-(band)       /band-line       load replay
-(parse)      /parse-line      load replay
-(serialize)  /serialize-line  load replay
-(aggregate)  /aggregate-line  load replay
-(from_scale) /from-scale-line load replay
-(rounded)    /rounded-line    load replay
+/in (%stdin) (r) file def
+{
+  in buf readline not { pop exit } if
+  /L exch def
+  L length 2 ge { L 0 2 getinterval (@@) eq } { false } ifelse
+  { /opname L 2 L length 2 sub getinterval dup length string copy def }
+  { L dispatch }
+  ifelse
+} loop
 
 (c3l postscript: replayed ) print counts 0 get 20 string cvs print
 ( vectors, ) print counts 1 get 20 string cvs print ( failed\n) print

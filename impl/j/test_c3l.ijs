@@ -80,4 +80,13 @@ echo 'c3l j: replayed ', (": total), ' vectors, ', (": failed), ' failed'
 exit * failed
 )
 
-main ''
+guarded =: 3 : 0
+try.
+  main ''
+catch.
+  echo 'c3l j: error: ', 13!:12 ''
+  exit 3
+end.
+)
+
+guarded ''

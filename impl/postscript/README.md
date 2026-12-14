@@ -11,12 +11,16 @@ Three files, all for Ghostscript:
 From the repository root:
 
 ```sh
-gs -dNOSAFER -q -dNODISPLAY -dBATCH -sVECTORS=impl/_vectors impl/postscript/c3l.ps impl/postscript/test_c3l.ps
+for op in validate band parse serialize aggregate from_scale rounded; do
+  echo "@@$op"; cat impl/_vectors/$op.tsv
+done | gs -q -dNODISPLAY -dBATCH impl/postscript/c3l.ps impl/postscript/test_c3l.ps
 ```
 
-The last line reads `c3l postscript: replayed 3339 vectors, 0 failed`. On a mismatch the program then raises
-an undefined-name error on purpose, so Ghostscript exits with status 1. `-dNOSAFER` lets the program read
-the vector files. `scripts/test_impl_vintage.sh postscript` runs this and the chart.
+The program reads the vector files from standard input, each introduced by a line `@@name`. Standard input is
+always readable, so the program does not depend on Ghostscript's file permission rules (`-dSAFER`, the
+default). The last line reads `c3l postscript: replayed 3339 vectors, 0 failed`. On a mismatch the program then
+raises an undefined-name error on purpose, so Ghostscript exits with status 1.
+`scripts/test_impl_vintage.sh postscript` runs this and the chart.
 
 ## Make the chart
 

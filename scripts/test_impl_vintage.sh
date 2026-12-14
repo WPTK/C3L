@@ -91,8 +91,10 @@ run_sed() {
 run_postscript() {
     g=${GS:-gs}
     command -v "$g" > /dev/null 2>&1 || { missing postscript "$g"; return; }
-    "$g" -dNOSAFER -q -dNODISPLAY -dBATCH --permit-file-read="$vectors/" -sVECTORS="$vectors" \
-        impl/postscript/c3l.ps impl/postscript/test_c3l.ps > "$tmp/ps.out" 2>&1
+    for op in validate band parse serialize aggregate from_scale rounded; do
+        echo "@@$op"
+        cat "$vectors/$op.tsv"
+    done | "$g" -q -dNODISPLAY -dBATCH impl/postscript/c3l.ps impl/postscript/test_c3l.ps > "$tmp/ps.out" 2>&1
     s=$?
     # The chart: a PDF is produced and its text holds the serialization and the band.
     "$g" -q -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -sOutputFile="$tmp/chart.pdf" -dC3LSCORE=267 \
