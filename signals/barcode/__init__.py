@@ -30,7 +30,7 @@ SYMBOLOGIES = {
 def make_png(score: int, name: str, path: Path) -> None:
     number = SYMBOLOGIES[name][0]
     subprocess.run(
-        ["zint", "-b", str(number), "--scale=4", "-w", "10", "-o", str(path), "-d", text(score)],
+        ["zint", "-b", str(number), "--scale=4", "-w", "10", "--vwhitesp=10", "-o", str(path), "-d", text(score)],
         check=True, capture_output=True,
     )
 
