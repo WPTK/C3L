@@ -1,0 +1,57 @@
+/* Overrides for the Bikeshed stylesheet, loaded with base.css.
+   html:root outranks Bikeshed's own :root blocks, which come later in the page. */
+html:root {
+  --bg: var(--bg-0);
+  --text: var(--text-0);
+  --heading-text: var(--text-0);
+  --a-normal-text: var(--accent);
+  --a-normal-underline: var(--line);
+  --a-visited-text: var(--accent);
+  --a-visited-underline: var(--line);
+  --a-active-text: var(--accent);
+  --a-active-underline: var(--accent);
+  --hr-text: var(--line);
+  --algo-border: var(--line);
+  --note-bg: var(--bg-1);
+  --note-border: var(--line);
+  --noteheading-text: var(--text-1);
+  --example-bg: var(--bg-1);
+  --example-border: var(--accent);
+  --exampleheading-text: var(--text-1);
+  --def-bg: var(--bg-1);
+  --def-border: var(--line);
+  --defrow-border: var(--line);
+  --datacell-border: var(--line);
+  --tocnav-normal-text: var(--text-1);
+  --tocnav-normal-bg: var(--bg-0);
+  --tocnav-hover-text: var(--text-0);
+  --tocnav-hover-bg: var(--bg-1);
+  --tocnav-active-text: var(--accent);
+  --tocnav-active-bg: var(--bg-0);
+  --tocsidebar-text: var(--text-0);
+  --tocsidebar-bg: var(--bg-1);
+  --tocsidebar-shadow: transparent;
+  --toclink-text: var(--text-0);
+  --toclink-underline: var(--line);
+  --toclink-visited-text: var(--text-0);
+  --toclink-visited-underline: var(--line);
+  --indexinfo-text: var(--text-1);
+}
+body {
+  font-family: var(--font);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+h1#title {
+  font-size: 2.4em;
+  letter-spacing: -0.03em;
+}
+#profile-and-date {
+  color: var(--text-1);
+  font-size: 1em;
+  font-weight: 400;
+}

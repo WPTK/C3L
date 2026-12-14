@@ -50,9 +50,10 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install bikeshed
       - run: bikeshed update
-      - run: mkdir _site
+      # The landing page and its assets go at the root, the spec under /spec/.
+      - run: mkdir -p _site/spec && cp -r site/. _site/
       # Any Bikeshed warning fails the build.
-      - run: bikeshed --die-on=warning spec spec/c3l.bs _site/index.html
+      - run: bikeshed --die-on=warning spec spec/c3l.bs _site/spec/index.html
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site

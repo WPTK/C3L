@@ -9,7 +9,8 @@ It is also called the 350-star rating system.
 
 | Document | What it is | Where |
 | -------- | ---------- | ----- |
-| C3L specification | The normative spec: scores, bands, serialization, aggregation, conversion | [Published](https://wptk.github.io/C3L/) · [source](spec/c3l.bs) |
+| Index | Links to every version of C3L | [wptk.github.io/C3L](https://wptk.github.io/C3L/) · [source](site/index.html) |
+| C3L specification (Bikeshed) | The normative spec: scores, bands, serialization, aggregation, conversion | [Published](https://wptk.github.io/C3L/spec/) · [source](spec/c3l.bs) |
 | The 350-Star Rating System | The original proposal, and the source of truth for the scale | [wptk.org/350.html](https://wptk.org/350.html) |
 | Reference implementation | Python, no dependencies | [src/c3l/\_\_init\_\_.py](src/c3l/__init__.py) |
 | Test suite | Every example from the proposal and every number in the spec | [tests/](tests/) |
@@ -92,10 +93,13 @@ Spec:
 ```sh
 pip install bikeshed
 bikeshed update
-bikeshed --die-on=warning spec spec/c3l.bs
+mkdir -p _site/spec && cp -r site/. _site/
+bikeshed --die-on=warning spec spec/c3l.bs _site/spec/index.html
 ```
 
-That writes `spec/c3l.html`. On Windows, set `PYTHONUTF8=1` first.
+That writes the whole site to `_site/`: the index page from `site/` at the root and the spec under
+`spec/`. Serve `_site/` over HTTP to see it with its fonts and styles. On Windows, set
+`PYTHONUTF8=1` first.
 
 Every computed number in `spec/c3l.bs` is wrapped in `<span data-check="...">`, and
 `tests/test_spec_numbers.py` evaluates each one against the implementation. If you change a number
