@@ -32,6 +32,10 @@ the index page at <https://wptk.github.io/C3L/>.
 | Ratings validator | Python | Checks a `ratings.csv` export | [source](scripts/validate_ratings.py) |
 | Model | Alloy | Bands and the quarter-star round trip, checked by the Alloy analyzer | [source](alloy/c3l.als) |
 | Proofs | Lean 4 | Machine-checked proofs of the scale's properties | [source](lean/C3L.lean) |
+| Implementation | JavaScript | ES module with TypeScript declarations, for browsers and Node | [source](impl/js) |
+| Implementation | Rust | Crate with no dependencies | [source](impl/rust) |
+| Implementation | Go | Module using only the standard library | [source](impl/go) |
+| Implementation | C | C11, integer arithmetic only | [source](impl/c) |
 <!-- versions:end -->
 
 Every number in every document is checked against the reference implementation by the test suite
