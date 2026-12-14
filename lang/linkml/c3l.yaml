@@ -1,0 +1,131 @@
+# C3L, a 350-point rating scale, in LinkML. Maintained by WPTK, MIT license.
+# Spec: https://wptk.github.io/C3L/spec/
+#
+# Declarative. It enforces the range of a score, the pattern of the serialized
+# form, the band names, the shape of a record, and, with rules, that a band
+# agrees with the score. It cannot say that the serialized form equals the score.
+id: https://wptk.github.io/C3L/linkml/c3l
+name: c3l
+title: C3L rating
+description: A rated work with a C3L score, an integer from 1 to 350.
+license: https://opensource.org/license/mit
+prefixes:
+  linkml: https://w3id.org/linkml/
+  c3l: https://wptk.github.io/C3L/linkml/
+default_prefix: c3l
+default_range: string
+imports:
+  - linkml:types
+
+types:
+  Score:
+    typeof: integer
+    description: An integer from 1 to 350.
+    minimum_value: 1
+    maximum_value: 350
+  SerializedScore:
+    typeof: string
+    description: The score written as N/350, N from 1 to 350, no whitespace.
+    pattern: "^([1-9]|[1-9][0-9]|[12][0-9][0-9]|3[0-4][0-9]|350)/350$"
+  IsoDate:
+    typeof: string
+    description: A date written YYYY-MM-DD.
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+
+enums:
+  Band:
+    description: >-
+      Poor is 1 to 70, Fair 71 to 140, Average 141 to 210, Good 211 to 280,
+      Excellent 281 to 350.
+    permissible_values:
+      Poor:
+      Fair:
+      Average:
+      Good:
+      Excellent:
+
+classes:
+  Rating:
+    description: A rated work.
+    tree_root: true
+    attributes:
+      title:
+        description: The title of the work.
+        required: true
+        range: string
+        pattern: "^.+$"
+      score:
+        description: The C3L score.
+        required: true
+        range: Score
+      serialized:
+        description: The score written as N/350.
+        range: SerializedScore
+      band:
+        description: The band of the score.
+        range: Band
+      authors:
+        description: The authors of the work.
+        range: string
+        multivalued: true
+        minimum_cardinality: 1
+        pattern: "^.+$"
+      dates:
+        description: The dates the work was rated.
+        range: IsoDate
+        multivalued: true
+        minimum_cardinality: 1
+      review:
+        description: Free text.
+        range: string
+    rules:
+      - description: Poor is 1 to 70.
+        preconditions:
+          slot_conditions:
+            band:
+              equals_string: Poor
+        postconditions:
+          slot_conditions:
+            score:
+              minimum_value: 1
+              maximum_value: 70
+      - description: Fair is 71 to 140.
+        preconditions:
+          slot_conditions:
+            band:
+              equals_string: Fair
+        postconditions:
+          slot_conditions:
+            score:
+              minimum_value: 71
+              maximum_value: 140
+      - description: Average is 141 to 210.
+        preconditions:
+          slot_conditions:
+            band:
+              equals_string: Average
+        postconditions:
+          slot_conditions:
+            score:
+              minimum_value: 141
+              maximum_value: 210
+      - description: Good is 211 to 280.
+        preconditions:
+          slot_conditions:
+            band:
+              equals_string: Good
+        postconditions:
+          slot_conditions:
+            score:
+              minimum_value: 211
+              maximum_value: 280
+      - description: Excellent is 281 to 350.
+        preconditions:
+          slot_conditions:
+            band:
+              equals_string: Excellent
+        postconditions:
+          slot_conditions:
+            score:
+              minimum_value: 281
+              maximum_value: 350
