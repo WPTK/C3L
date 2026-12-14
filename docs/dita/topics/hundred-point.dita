@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="hundred-point">
+  <title>Find the integer 100-point value</title>
+  <shortdesc>100-point display as a whole number.</shortdesc>
+  <taskbody>
+    <context>To find the integer 100-point value of a score <varname>W</varname>:</context>
+    <steps>
+      <step><cmd>Let <varname>points</varname> be <varname>W</varname> ÷ 3.5.</cmd></step>
+      <step><cmd>Return <varname>points</varname>, rounded.</cmd></step>
+    </steps>
+  </taskbody>
+</task>

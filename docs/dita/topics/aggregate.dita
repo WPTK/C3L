@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="aggregate">
+  <title>Aggregate scores</title>
+  <shortdesc>Several scores for the same thing are combined into one by taking their mean.</shortdesc>
+  <taskbody>
+    <context>To aggregate a list of scores <varname>scores</varname>:</context>
+    <steps>
+      <step><cmd>If <varname>scores</varname> is empty, return failure.</cmd></step>
+      <step><cmd>Let <varname>sum</varname> be the sum of the items in
+      <varname>scores</varname>.</cmd></step>
+      <step><cmd>Let <varname>count</varname> be the number of items in
+      <varname>scores</varname>.</cmd></step>
+      <step><cmd>Return <varname>sum</varname> ÷ <varname>count</varname>, rounded.</cmd></step>
+    </steps>
+    <result>
+      <p>The result of this task is a C3L score. A program MUST NOT present an aggregate as a C3L
+      score with a fractional part: there is no <codeph>273.5/350</codeph>.</p>
+      <p>The mean MUST be rounded once, after the division. A program SHOULD aggregate the original
+      scores, because an aggregate of aggregates can differ from the aggregate of the scores behind
+      them.</p>
+    </result>
+    <example id="example-aggregation">
+      <title>Aggregates</title>
+      <p>The mean of 267 and 280 is 273.5, which lands exactly on a half and goes up: the aggregate is
+      <?c3l-check aggregate([267, 280])?><ph>274</ph>.</p>
+      <p>The mean of 70 and 71 is 70.5, so the aggregate is
+      <?c3l-check aggregate([70, 71])?><ph>71</ph>. One <?c3l-check band(70)?><ph>Poor</ph> score and
+      one <?c3l-check band(71)?><ph>Fair</ph> score aggregate to
+      <?c3l-check band(aggregate([70, 71]))?><ph>Fair</ph>.</p>
+      <p>The mean of 267, 300 and 141 is exactly
+      <?c3l-check aggregate([267, 300, 141])?><ph>236</ph>.</p>
+    </example>
+  </taskbody>
+</task>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="examples">
+  <title>Worked examples</title>
+  <shortdesc>Four worked examples. This topic is non-normative.</shortdesc>
+  <conbody>
+    <section id="example-267">
+      <title>A score of 267</title>
+      <p>Take a score of 267.</p>
+      <ul>
+        <li>It is a valid score: an integer from 1 to 350.</li>
+        <li>267 ÷ 70 is about 3.81, which goes up to 4, so its band is number 4,
+        <?c3l-check band(267)?><ph>Good</ph> (<?c3l-check band_range('Good')[0]?><ph>211</ph> to
+        <?c3l-check band_range('Good')[1]?><ph>280</ph>).</li>
+        <li>It serializes as <?c3l-check serialize(267)?><codeph>267/350</codeph>.</li>
+      </ul>
+      <p>On the common reference scales, to two decimals:</p>
+      <ul>
+        <li>5-star: 267 ÷ 70 = <?c3l-check to_fixed(to_scale(267, 5), 2)?><ph>3.81</ph></li>
+        <li>10-point: 267 ÷ 35 = <?c3l-check to_fixed(to_scale(267, 10), 2)?><ph>7.63</ph></li>
+        <li>100-point: 267 ÷ 3.5 = <?c3l-check to_fixed(to_scale(267, 100), 2)?><ph>76.29</ph></li>
+        <li>4.0 scale: 267 ÷ 87.5 = <?c3l-check to_fixed(to_scale(267, 4), 2)?><ph>3.05</ph></li>
+        <li>3-star: 3 × 267 ÷ 350 = <?c3l-check to_fixed(to_scale(267, 3), 2)?><ph>2.29</ph></li>
+      </ul>
+      <p>The rounded variants:</p>
+      <ul>
+        <li>Raw 5-star value: 267 ÷ 70 ≈ <?c3l-check to_fixed(to_scale(267, 5), 4)?><ph>3.8143</ph></li>
+        <li>Half-stars: 2 × the raw value ≈
+        <?c3l-check to_fixed(to_scale(267, 5) * 2, 4)?><ph>7.6286</ph>, which rounds to
+        <?c3l-check round_half_up(to_scale(267, 5) * 2)?><ph>8</ph>, and 8 ÷ 2 =
+        <?c3l-check to_fixed(half_stars(267), 1)?><ph>4.0</ph></li>
+        <li>Quarter-stars: 4 × the raw value ≈
+        <?c3l-check to_fixed(to_scale(267, 5) * 4, 4)?><ph>15.2571</ph>, which rounds to
+        <?c3l-check round_half_up(to_scale(267, 5) * 4)?><ph>15</ph>, and 15 ÷ 4 =
+        <?c3l-check to_fixed(quarter_stars(267), 2)?><ph>3.75</ph></li>
+        <li>10-point with one decimal: 267 ÷ 35 ≈
+        <?c3l-check to_fixed(to_scale(267, 10), 4)?><ph>7.6286</ph>, shown as
+        <?c3l-check to_fixed(ten_point(267), 1)?><ph>7.6</ph></li>
+        <li>100-point integer: 267 ÷ 3.5 ≈
+        <?c3l-check to_fixed(to_scale(267, 100), 4)?><ph>76.2857</ph>, shown as
+        <?c3l-check hundred_point(267)?><ph>76</ph></li>
+      </ul>
+    </section>
+    <section id="example-round-trip">
+      <title>Coming back from another scale</title>
+      <p>Rounded displays lose information, so a round trip does not always return the starting
+      score.</p>
+      <ul>
+        <li>7.5 out of 10 converts to 350 × 0.75 = 262.5, which is
+        <?c3l-check from_scale('7.5', 10)?><ph>263</ph>.</li>
+        <li>267 shows as <?c3l-check to_fixed(quarter_stars(267), 2)?><ph>3.75</ph> quarter-stars.
+        Converting 3.75 stars back gives 350 × 0.75 = 262.5, which is
+        <?c3l-check from_scale(quarter_stars(267), 5)?><ph>263</ph>, not 267. Both are
+        <?c3l-check band(from_scale(quarter_stars(267), 5))?><ph>Good</ph>.</li>
+        <li>71 is <?c3l-check band(71)?><ph>Fair</ph> and shows as
+        <?c3l-check to_fixed(quarter_stars(71), 2)?><ph>1.00</ph> quarter-stars. Converting 1 star
+        back gives <?c3l-check from_scale(quarter_stars(71), 5)?><ph>70</ph>, which is
+        <?c3l-check band(from_scale(quarter_stars(71), 5))?><ph>Poor</ph>. A quarter-star round trip
+        lowers the band for
+        <?c3l-check len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])?><ph>32</ph>
+        of the 350 scores; see <xref href="quarter-stars.dita"/>.</li>
+        <li>267 shows as <?c3l-check to_fixed(half_stars(267), 1)?><ph>4.0</ph> half-stars.
+        Converting 4 stars back gives <?c3l-check from_scale(half_stars(267), 5)?><ph>280</ph>.</li>
+        <li>267 shows as <?c3l-check hundred_point(267)?><ph>76</ph> out of 100. Converting 76 back
+        gives <?c3l-check from_scale(hundred_point(267), 100)?><ph>266</ph>.</li>
+      </ul>
+    </section>
+    <section id="example-bottom">
+      <title>The bottom of the scale</title>
+      <ul>
+        <li>A score of 5 is 5 ÷ 70 ≈ <?c3l-check to_fixed(to_scale(5, 5), 4)?><ph>0.0714</ph> stars.
+        Rounded to quarter-stars that is 0.00, and the clamp raises it to
+        <?c3l-check to_fixed(quarter_stars(5), 2)?><ph>0.25</ph>. The same happens for every score
+        from 1 to 8.</li>
+        <li>Converting 0.25 stars back gives 350 × 0.05 = 17.5, which is
+        <?c3l-check from_scale('0.25', 5)?><ph>18</ph>.</li>
+        <li>Converting 0 on any reference scale gives <?c3l-check from_scale(0, 100)?><ph>1</ph>,
+        never 0.</li>
+      </ul>
+    </section>
+    <section id="example-aggregates">
+      <title>Aggregates on a half</title>
+      <ul>
+        <li>267 and 280: mean 273.5, aggregate <?c3l-check aggregate([267, 280])?><ph>274</ph>.</li>
+        <li>1 and 2: mean 1.5, aggregate <?c3l-check aggregate([1, 2])?><ph>2</ph>.</li>
+        <li>262 and 263: mean 262.5, aggregate <?c3l-check aggregate([262, 263])?><ph>263</ph>.</li>
+        <li>1 and 350: mean 175.5, aggregate <?c3l-check aggregate([1, 350])?><ph>176</ph>.</li>
+      </ul>
+    </section>
+  </conbody>
+</concept>
