@@ -193,7 +193,7 @@ def cards() -> dict[str, str]:
             names.append(v["format"])
     wall = " ".join(f'<span style="white-space:nowrap">{n} ·</span>' for n in names[:-1]) + f' <span style="white-space:nowrap">{names[-1]}</span>'
     out["versions"] = page(
-        "dark",
+        "light",
         f'<div><div style="display:flex;align-items:baseline;gap:22px;margin-bottom:16px">'
         f'<span class="huge tnum" style="font-size:104px">{len(versions)}</span>'
         f'<span style="font-size:36px">versions of one rating scale</span></div>'

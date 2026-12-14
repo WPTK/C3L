@@ -43,7 +43,7 @@ def index_html(versions: list[dict]) -> str:
   <meta property="og:description" content="The 350-star rating system.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wptk.github.io/C3L/">
-  <meta property="og:image" content="https://wptk.github.io/C3L/social/c3l-social-01-wordmark-light.png">
+  <meta property="og:image" content="https://wptk.github.io/C3L/social/c3l-social-09-versions.png">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
   <meta name="twitter:card" content="summary_large_image">
