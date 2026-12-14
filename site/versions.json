@@ -150,5 +150,37 @@
     "repo": "lean/C3L.lean",
     "tree": false,
     "about": "Machine-checked proofs of the scale's properties"
+  },
+  {
+    "name": "Implementation",
+    "format": "JavaScript",
+    "site": null,
+    "repo": "impl/js",
+    "tree": true,
+    "about": "ES module with TypeScript declarations, for browsers and Node"
+  },
+  {
+    "name": "Implementation",
+    "format": "Rust",
+    "site": null,
+    "repo": "impl/rust",
+    "tree": true,
+    "about": "Crate with no dependencies"
+  },
+  {
+    "name": "Implementation",
+    "format": "Go",
+    "site": null,
+    "repo": "impl/go",
+    "tree": true,
+    "about": "Module using only the standard library"
+  },
+  {
+    "name": "Implementation",
+    "format": "C",
+    "site": null,
+    "repo": "impl/c",
+    "tree": true,
+    "about": "C11, integer arithmetic only"
   }
 ]

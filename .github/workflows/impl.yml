@@ -1,0 +1,57 @@
+name: Implementations
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  js:
+    name: JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: node --version
+      - run: node --test
+        working-directory: impl/js
+
+  rust:
+    name: Rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: cargo --version
+      - run: cargo fmt --check
+        working-directory: impl/rust
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: impl/rust
+      - run: cargo test -- --nocapture
+        working-directory: impl/rust
+
+  go:
+    name: Go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: go version
+      - run: test -z "$(gofmt -l .)"
+        working-directory: impl/go
+      - run: go vet ./...
+        working-directory: impl/go
+      - run: go test -v ./...
+        working-directory: impl/go
+
+  c:
+    name: C (${{ matrix.cc }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: ${{ matrix.cc }} --version
+      - run: make test CC=${{ matrix.cc }}
+        working-directory: impl/c
