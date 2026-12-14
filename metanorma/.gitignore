@@ -6,3 +6,5 @@
 *.presentation.xml
 *.err.html
 *_images/
+# The cover page template is source, not output.
+!coverpage.html

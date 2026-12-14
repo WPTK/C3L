@@ -47,4 +47,9 @@ if [ ! -f "$out/metanorma/index.html" ]; then
   echo "no HTML output was produced" >&2
   exit 1
 fi
+# The generic flavour ships placeholder branding. None of it may reach the site.
+if grep -Eqi 'Acme|ribose\.com|All rights reserved' "$out/metanorma/index.html"; then
+  echo "placeholder branding found in the output; check metanorma.yml and :customize:" >&2
+  exit 1
+fi
 echo "built $out/metanorma/index.html"
