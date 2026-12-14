@@ -114,6 +114,11 @@ the index page at <https://wptk.github.io/C3L/>.
 | Concept scheme | SKOS | The five bands as a SKOS scheme | [source](rdf/bands.skos.ttl) |
 | Shapes | SHACL | Shapes that validate a rating graph | [source](rdf/shapes.ttl) |
 | Queries | SPARQL | Band, aggregate and mismatch queries | [source](rdf/queries) |
+| Specification | TLA+ | The facts as invariants, checked by TLC | [source](formal/tla/C3L.tla) |
+| Proofs | Rocq | Machine-checked proofs in Rocq (Coq) | [source](formal/rocq/C3L.v) |
+| Proofs | Isabelle/HOL | A checked Isabelle theory | [source](formal/isabelle/C3L.thy) |
+| Verified program | Dafny | Functions with contracts and lemmas, verified by Dafny | [source](formal/dafny/C3L.dfy) |
+| Scripts | SMT-LIB | Each fact as an unsatisfiable query for Z3 | [source](formal/smt) |
 <!-- versions:end -->
 
 Every number in every document is checked against the reference implementation by the test suite

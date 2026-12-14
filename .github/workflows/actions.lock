@@ -18,6 +18,8 @@ workflows:
     '.github/workflows/docs-more.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
+    '.github/workflows/formal-more.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/impl.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/publishing-formats.yml':

@@ -806,5 +806,45 @@
     "repo": "rdf/queries",
     "tree": true,
     "about": "Band, aggregate and mismatch queries"
+  },
+  {
+    "name": "Specification",
+    "format": "TLA+",
+    "site": null,
+    "repo": "formal/tla/C3L.tla",
+    "tree": false,
+    "about": "The facts as invariants, checked by TLC"
+  },
+  {
+    "name": "Proofs",
+    "format": "Rocq",
+    "site": null,
+    "repo": "formal/rocq/C3L.v",
+    "tree": false,
+    "about": "Machine-checked proofs in Rocq (Coq)"
+  },
+  {
+    "name": "Proofs",
+    "format": "Isabelle/HOL",
+    "site": null,
+    "repo": "formal/isabelle/C3L.thy",
+    "tree": false,
+    "about": "A checked Isabelle theory"
+  },
+  {
+    "name": "Verified program",
+    "format": "Dafny",
+    "site": null,
+    "repo": "formal/dafny/C3L.dfy",
+    "tree": false,
+    "about": "Functions with contracts and lemmas, verified by Dafny"
+  },
+  {
+    "name": "Scripts",
+    "format": "SMT-LIB",
+    "site": null,
+    "repo": "formal/smt",
+    "tree": true,
+    "about": "Each fact as an unsatisfiable query for Z3"
   }
 ]
