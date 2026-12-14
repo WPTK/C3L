@@ -78,7 +78,6 @@ item_qr() {
 
 item_music() {
   local out="$OUT/media/music"; mkdir -p "$out"
-  check_generated music
   "$PY" media/music/generate.py --example --check
   lilypond --version | head -n 1
   "$PY" media/music/check.py --out "$out"

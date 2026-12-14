@@ -53,6 +53,11 @@ def main(language: str, stdlib_bf: bool) -> int:
         if build.returncode != 0:
             raise SystemExit(f"ick failed:\n{build.stdout}\n{build.stderr}")
         executable = str(Path(tmp) / "band")
+        if not Path(executable).exists():
+            raise SystemExit(
+                f"ick produced no executable. stdout:\n{build.stdout}\nstderr:\n{build.stderr}\n"
+                f"files: {sorted(p.name for p in Path(tmp).iterdir())}"
+            )
         runner = lambda n: run_program(  # noqa: E731
             [executable], " ".join(DIGIT_WORDS[int(d)] for d in str(n)) + "\n"
         )
