@@ -1,0 +1,126 @@
+(* C3L over integers, in WhyML. Round half up of a/b is div (2a+b) (2b).
+   div and mod are Euclidean; every operand below is non-negative, so they agree with
+   floor division. Each lemma is a proof obligation for the SMT solvers (why3 prove). *)
+
+module C3L
+
+  use int.Int
+  use int.MinMax
+  use int.EuclideanDivision
+
+  (* ---- definitions ---- *)
+
+  function rdiv (a b: int) : int = div (2 * a + b) (2 * b)
+  predicate valid (w: int) = 1 <= w <= 350
+
+  function band (w: int) : int = div (w + 69) 70
+  predicate in_band (w b: int) = 70 * (b - 1) + 1 <= w <= 70 * b
+
+  function qraw (w: int) : int = rdiv (4 * w) 70
+  function q (w: int) : int = max 1 (min 20 (qraw w))
+  function back (u: int) : int = max 1 (rdiv (350 * u) 20)
+  function rt (w: int) : int = back (q w)
+  function from_scale (s m: int) : int = max 1 (rdiv (350 * s) m)
+
+  predicate in_set (w: int) =
+    (71 <= w <= 78) \/ (141 <= w <= 148) \/ (211 <= w <= 218) \/ (281 <= w <= 288)
+
+  (* a rounded variant round (k*w/b) lands exactly on a half *)
+  predicate on_half (k b w: int) = mod (2 * k * w) (2 * b) = b
+
+  (* serialization as a digit string: len digits, no leading zero; "/350" is constant.
+     parse returns the score, or 0 when the digit string is rejected *)
+  function dlen (w: int) : int = if w < 10 then 1 else if w < 100 then 2 else 3
+  function parse (len d2 d1 d0: int) : int =
+    let lead = if len = 3 then d2 else if len = 2 then d1 else d0 in
+    if len < 1 \/ len > 3 \/ lead = 0 \/ 100 * d2 + 10 * d1 + d0 > 350
+    then 0
+    else 100 * d2 + 10 * d1 + d0
+
+  (* ---- P1: every score is in exactly one band, and band names it ---- *)
+  lemma p1_one_band:
+    forall w. valid w ->
+      1 <= band w <= 5 /\ in_band w (band w) /\
+      (forall b. 1 <= b <= 5 -> in_band w b -> b = band w)
+
+  (* ---- P2: boundaries; 0 and 351 are not scores ---- *)
+  lemma p2_boundaries:
+    band 1 = 1 /\ band 70 = 1 /\ band 71 = 2 /\ band 140 = 2 /\ band 141 = 3 /\
+    band 210 = 3 /\ band 211 = 4 /\ band 280 = 4 /\ band 281 = 5 /\ band 350 = 5 /\
+    not (valid 0) /\ not (valid 351)
+
+  (* ---- P3: parse (serialize w) = w, and parse never returns a non-score ---- *)
+  lemma p3_parse_serialize:
+    forall w. valid w ->
+      parse (dlen w) (div w 100) (mod (div w 10) 10) (mod w 10) = w
+
+  lemma p3b_parse_range:
+    forall len d2 d1 d0. 0 <= d2 <= 9 -> 0 <= d1 <= 9 -> 0 <= d0 <= 9 ->
+      (let v = parse len d2 d1 d0 in v = 0 \/ valid v)
+
+  (* ---- P4: the rounded mean of n scores is a score, for every n >= 1 ---- *)
+  let lemma mean_valid (n s: int)
+    requires { n >= 1 /\ n <= s <= 350 * n }
+    ensures  { valid (rdiv s n) }
+  = let x = 2 * s + n in
+    let y = 2 * n in
+    let k = div x y in
+    assert { x = y * k + mod x y };
+    assert { 0 <= mod x y < y };
+    if k <= 0 then assert { (k + 1) * y <= 1 * y };
+    assert { k >= 1 };
+    if k >= 351 then assert { 351 * y <= k * y };
+    assert { k <= 350 }
+
+  lemma mean_two_valid:
+    forall a b. valid a -> valid b -> valid (rdiv (a + b) 2)
+
+  (* ---- P5: from_scale is a score for every maximum m >= 1 and 0 <= s <= m ---- *)
+  let lemma from_scale_valid (s m: int)
+    requires { m >= 1 /\ 0 <= s <= m }
+    ensures  { valid (from_scale s m) }
+  = let x = 700 * s + m in
+    let y = 2 * m in
+    let k = div x y in
+    assert { x = y * k + mod x y };
+    assert { 0 <= mod x y < y };
+    if k <= -1 then assert { (k + 1) * y <= 0 * y };
+    assert { k >= 0 };
+    if k >= 351 then assert { 351 * y <= k * y };
+    assert { k <= 350 }
+
+  (* ---- P6: no rounded variant lands exactly on a half ---- *)
+  lemma p6_no_half:
+    forall w. valid w ->
+      not (on_half 2 70 w) /\ not (on_half 4 70 w) /\
+      not (on_half 10 35 w) /\ not (on_half 2 7 w)
+
+  (* ---- P7: the quarter-star clamp changes the result exactly for scores 1..8 ---- *)
+  lemma p7_clamp:
+    forall w. valid w ->
+      (q w <> qraw w <-> w <= 8) /\ 1 <= q w <= 20 /\ qraw w <= 20
+
+  (* ---- P8: round trip is a score; band changes exactly on the change set, always
+         to the band below ---- *)
+  lemma p8_round_trip:
+    forall w. valid w ->
+      valid (rt w) /\
+      (band (rt w) <> band w <-> in_set w) /\
+      (band (rt w) <> band w -> band (rt w) = band w - 1)
+
+  (* number of change-set scores below i, in closed form *)
+  function seg (lo i: int) : int =
+    if i <= lo then 0 else if i <= lo + 8 then i - lo else 8
+  function cnt (i: int) : int = seg 71 i + seg 141 i + seg 211 i + seg 281 i
+
+  (* P8: a program that counts the scores whose round trip changes band returns 32 *)
+  let ghost count_changed () : int
+    ensures { result = 32 }
+  = let ref count = 0 in
+    for w = 1 to 350 do
+      invariant { count = cnt w }
+      if band (rt w) <> band w then count <- count + 1
+    done;
+    count
+
+end
