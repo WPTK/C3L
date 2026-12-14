@@ -182,5 +182,69 @@
     "repo": "impl/c",
     "tree": true,
     "about": "C11, integer arithmetic only"
+  },
+  {
+    "name": "Module",
+    "format": "ASN.1",
+    "site": null,
+    "repo": "schemas/asn1/c3l.asn",
+    "tree": false,
+    "about": "Constrained INTEGER (1..350), with DER and UPER encodings"
+  },
+  {
+    "name": "Messages",
+    "format": "Protocol Buffers",
+    "site": null,
+    "repo": "schemas/protobuf/c3l/v1/c3l.proto",
+    "tree": false,
+    "about": "proto3 messages; ranges are documented, not enforced"
+  },
+  {
+    "name": "Schema",
+    "format": "XML Schema",
+    "site": null,
+    "repo": "schemas/xsd/c3l.xsd",
+    "tree": false,
+    "about": "Restricted simple types for the score and serialization"
+  },
+  {
+    "name": "Schema",
+    "format": "RELAX NG and Schematron",
+    "site": null,
+    "repo": "schemas/relaxng",
+    "tree": true,
+    "about": "Grammar plus rules that the band agrees with the score"
+  },
+  {
+    "name": "Module",
+    "format": "YANG",
+    "site": null,
+    "repo": "schemas/yang/c3l-rating.yang",
+    "tree": false,
+    "about": "YANG 1.1 with range, pattern and must statements"
+  },
+  {
+    "name": "Schema",
+    "format": "Avro",
+    "site": null,
+    "repo": "schemas/avro",
+    "tree": true,
+    "about": "Avro schema and IDL; ranges are documented, not enforced"
+  },
+  {
+    "name": "API description",
+    "format": "OpenAPI",
+    "site": null,
+    "repo": "schemas/openapi/c3l-ratings.yaml",
+    "tree": false,
+    "about": "A small read-only ratings API"
+  },
+  {
+    "name": "Schema",
+    "format": "GraphQL",
+    "site": null,
+    "repo": "schemas/graphql/c3l.graphql",
+    "tree": false,
+    "about": "SDL with a C3LScore scalar and a Band enum"
   }
 ]
