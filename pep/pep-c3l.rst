@@ -4,10 +4,7 @@ Author: WPTK
 Status: Draft
 Type: Informational
 Content-Type: text/x-rst
-Created: |today|
 Post-History: None
-
-.. |today| date:: %d-%b-%Y
 
 Abstract
 ========

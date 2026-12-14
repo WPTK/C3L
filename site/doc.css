@@ -1,0 +1,33 @@
+/* Shared typography for the generated versions (Ecmarkup, ReSpec, PEP, Internet-Draft).
+   scripts/apply_site_style.py links this file into each of them after it is built. */
+@font-face {
+  font-family: "Arimo";
+  src: url("fonts/Arimo-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arimo";
+  src: url("fonts/Arimo-Italic-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+body {
+  font-family: "Arimo", Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+  line-height: 1.55;
+}
+
+/* Everything that sets its own text face inherits the body face. Code keeps its monospace. */
+:where(h1, h2, h3, h4, h5, h6, p, li, td, th, dt, dd, caption, figcaption, blockquote, nav, a,
+  emu-clause, emu-intro, emu-annex, emu-note, emu-table, emu-example, emu-alg, emu-xref,
+  #menu, #menu *):not(code, pre, kbd, samp, tt, pre *, code *) {
+  font-family: inherit !important;
+}
+
+/* Ecmarkup paints its title orange. */
+h1.title {
+  color: inherit !important;
+}
