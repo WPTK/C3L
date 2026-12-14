@@ -17,6 +17,9 @@ workflows:
     '.github/workflows/schemas.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
+    '.github/workflows/signals.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-python@v7.1.0'
     '.github/workflows/verify-more.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
