@@ -30,7 +30,7 @@ def parse_result(text):
 
 
 NAMESPACE = {name: getattr(c3l, name) for name in c3l.__all__}
-NAMESPACE.update(parse_result=parse_result, max=max, min=min, range=range)
+NAMESPACE.update(parse_result=parse_result, max=max, min=min, range=range, len=len)
 
 
 def band_row(name, index):
@@ -39,6 +39,9 @@ def band_row(name, index):
 
 def scale_row(label):
     return rf"^\| {re.escape(label)} \|.*\| (\S+?)%?$"
+
+
+LOWERED = "[w for w in range(%d, %d) if band(from_scale(quarter_stars(w), 5)) != band(w)]"
 
 
 CHECKS = [
@@ -131,6 +134,25 @@ CHECKS = [
     (r"shown as ([\d.]+)\n\* 100-point integer", "to_fixed(ten_point(267), 1)"),
     (r"100-point integer: 267 / 3\.5 = ([\d.]+),", "to_fixed(to_scale(267, 100), 4)"),
     (r"shown as (\d+)\n\n\[\[example-round-trip", "hundred_point(267)"),
+    # Quarter-star round trip: the scores that come back one band lower.
+    (r"Of the 350 C3L scores, (\d+) come back one band lower", f"len({LOWERED % (1, 351)})"),
+    (r"lower: (\d+) to 78, 141 to 148, 211 to 218 and 281 to 288", f"min({LOWERED % (71, 141)})"),
+    (r"lower: 71 to (\d+), 141 to 148, 211 to 218 and 281 to 288", f"max({LOWERED % (71, 141)})"),
+    (r"lower: 71 to 78, (\d+) to 148, 211 to 218 and 281 to 288", f"min({LOWERED % (141, 211)})"),
+    (r"lower: 71 to 78, 141 to (\d+), 211 to 218 and 281 to 288", f"max({LOWERED % (141, 211)})"),
+    (r"lower: 71 to 78, 141 to 148, (\d+) to 218 and 281 to 288", f"min({LOWERED % (211, 281)})"),
+    (r"lower: 71 to 78, 141 to 148, 211 to (\d+) and 281 to 288", f"max({LOWERED % (211, 281)})"),
+    (r"lower: 71 to 78, 141 to 148, 211 to 218 and (\d+) to 288", f"min({LOWERED % (281, 351)})"),
+    (r"lower: 71 to 78, 141 to 148, 211 to 218 and 281 to (\d+)", f"max({LOWERED % (281, 351)})"),
+    (r"first eight scores of the (\w+), Average, Good and Excellent bands", "band(71)"),
+    (r"first eight scores of the Fair, (\w+), Good and Excellent bands", "band(141)"),
+    (r"first eight scores of the Fair, Average, (\w+) and Excellent bands", "band(211)"),
+    (r"first eight scores of the Fair, Average, Good and (\w+) bands", "band(281)"),
+    (r"\* 71 is (\w+) and shows as", "band(71)"),
+    (r"71 is \w+ and shows as ([\d.]+) quarter-stars", "to_fixed(quarter_stars(71), 2)"),
+    (r"Converting 1 star back gives (\d+), which is", "from_scale(quarter_stars(71), 5)"),
+    (r"gives \d+, which is (\w+)\. A quarter-star round trip", "band(from_scale(quarter_stars(71), 5))"),
+    (r"lowers the band for (\d+) of the 350 C3L scores", f"len({LOWERED % (1, 351)})"),
     # Annex A: round trips and the bottom of the scale.
     (r"7\.5 out of 10 converts to 350 x 0\.75 = 262\.5, which is (\d+)\.", "from_scale('7.5', 10)"),
     (r"267 shows as ([\d.]+) quarter-stars", "to_fixed(quarter_stars(267), 2)"),

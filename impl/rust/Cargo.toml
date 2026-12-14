@@ -1,0 +1,15 @@
+[package]
+name = "c3l"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "C3L, the 350-point rating scale: exact, dependency-free port of the reference implementation."
+license = "MIT"
+authors = ["WPTK"]
+repository = "https://github.com/WPTK/C3L"
+readme = "README.md"
+keywords = ["rating", "score", "c3l"]
+categories = ["algorithms"]
+include = ["src/**", "README.md", "Cargo.toml"]
+
+[dependencies]

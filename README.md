@@ -32,6 +32,26 @@ the index page at <https://wptk.github.io/C3L/>.
 | Ratings validator | Python | Checks a `ratings.csv` export | [source](scripts/validate_ratings.py) |
 | Model | Alloy | Bands and the quarter-star round trip, checked by the Alloy analyzer | [source](alloy/c3l.als) |
 | Proofs | Lean 4 | Machine-checked proofs of the scale's properties | [source](lean/C3L.lean) |
+| Implementation | JavaScript | ES module with TypeScript declarations, for browsers and Node | [source](impl/js) |
+| Implementation | Rust | Crate with no dependencies | [source](impl/rust) |
+| Implementation | Go | Module using only the standard library | [source](impl/go) |
+| Implementation | C | C11, integer arithmetic only | [source](impl/c) |
+| Module | ASN.1 | Constrained INTEGER (1..350), with DER and UPER encodings | [source](schemas/asn1/c3l.asn) |
+| Messages | Protocol Buffers | proto3 messages; ranges are documented, not enforced | [source](schemas/protobuf/c3l/v1/c3l.proto) |
+| Schema | XML Schema | Restricted simple types for the score and serialization | [source](schemas/xsd/c3l.xsd) |
+| Schema | RELAX NG and Schematron | Grammar plus rules that the band agrees with the score | [source](schemas/relaxng) |
+| Module | YANG | YANG 1.1 with range, pattern and must statements | [source](schemas/yang/c3l-rating.yang) |
+| Schema | Avro | Avro schema and IDL; ranges are documented, not enforced | [source](schemas/avro) |
+| API description | OpenAPI | A small read-only ratings API | [source](schemas/openapi/c3l-ratings.yaml) |
+| Schema | GraphQL | SDL with a C3LScore scalar and a Band enum | [source](schemas/graphql/c3l.graphql) |
+| Proofs | Why3 | General SMT proofs, including the mean of any number of scores | [source](verify/why3/c3l.mlw) |
+| Proofs | SPARK Ada | Contracts proved by GNATprove | [source](verify/spark) |
+| Proofs | Agda | Every fact decided by computation over all scores | [source](verify/agda/C3L.agda) |
+| Model check | CBMC | Bit-precise bounded model checking of the C functions | [source](verify/cbmc) |
+| Model check | Kani | Bit-precise model checking of the Rust functions and parser | [source](verify/kani) |
+| Logic program | clingo | Answer set programming: each fact as an unsatisfiable violation | [source](verify/clingo) |
+| Constraint model | MiniZinc | Searches for a counterexample to each fact and finds none | [source](verify/minizinc) |
+| Property tests | Hypothesis | Property-based and exhaustive tests of the facts | [source](verify/hypothesis) |
 <!-- versions:end -->
 
 Every number in every document is checked against the reference implementation by the test suite

@@ -1,0 +1,7 @@
+query {
+  rating(id: "r1") {
+    title
+    score
+    serialized
+  }
+}
