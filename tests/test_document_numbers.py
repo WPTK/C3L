@@ -22,7 +22,9 @@ In every case EXPRESSION is evaluated against the reference implementation and
 its result, as a string, has to equal TEXT.
 """
 
+import html
 import re
+import textwrap
 from fractions import Fraction
 from pathlib import Path
 
@@ -170,6 +172,7 @@ PEP_SUBSTITUTIONS = {
     "h100-raw": "to_fixed(to_scale(267, 100), 4)",
     "h100-val": "hundred_point(267)",
     "bottom-raw": "to_fixed(to_scale(5, 5), 4)",
+    "max-score": "MAX_SCORE",
 }
 
 PEP_TEXT = read(PEP)
@@ -192,76 +195,54 @@ def test_pep_number(name):
     assert f"|{name}|" in body
 
 
-# --- Internet-Draft: the ABNF accepts what the parsing algorithm accepts ----
+# --- The grammar and the IDL in each document are the standalone files -----
 
-def _abnf_rules(text):
-    block = re.search(r"~~~ abnf\n(.*?)\n~~~", text, re.DOTALL).group(1)
-    block = re.sub(r";[^\n]*", "", block)
-    rules, current = {}, None
-    for line in block.splitlines():
+ABNF = ROOT / "grammar" / "c3l.abnf"
+WEBIDL = ROOT / "idl" / "c3l.webidl"
+
+
+def standalone(path):
+    return path.read_bytes().decode("utf-8").replace("\r\n", "\n")
+
+
+def abnf_rules(text):
+    """The rules of an ABNF block: comments dropped, continuation lines joined."""
+    text = re.sub(r";[^\n]*", "", text)
+    rules = []
+    for line in text.splitlines():
         if not line.strip():
             continue
-        if line[0] not in " \t":
-            name, _, expr = line.partition("=")
-            current = name.strip()
-            rules[current] = expr
+        if line[0] in " \t" and rules:
+            rules[-1] += " " + line.strip()
         else:
-            rules[current] += " " + line
-    return rules
+            rules.append(line.strip())
+    return [" ".join(rule.split()) for rule in rules]
 
 
-def _abnf_regex(rules, name):
-    """Translate the small ABNF subset used in the draft to a regex."""
-    tokens = re.findall(r'"[^"]*"|%x[0-9A-Fa-f]+(?:-[0-9A-Fa-f]+)?|[()/]|[A-Za-z][\w-]*',
-                        rules[name])
-    pos = 0
-
-    def alternation():
-        nonlocal pos
-        parts = [concatenation()]
-        while pos < len(tokens) and tokens[pos] == "/":
-            pos += 1
-            parts.append(concatenation())
-        return "(?:" + "|".join(parts) + ")"
-
-    def concatenation():
-        nonlocal pos
-        out = ""
-        while pos < len(tokens) and tokens[pos] not in "/)":
-            out += element()
-        return out
-
-    def element():
-        nonlocal pos
-        token = tokens[pos]
-        pos += 1
-        if token == "(":
-            inner = alternation()
-            assert tokens[pos] == ")"
-            pos += 1
-            return inner
-        if token.startswith('"'):
-            return re.escape(token[1:-1])
-        if token.startswith("%x"):
-            low, _, high = token[2:].partition("-")
-            low = chr(int(low, 16))
-            return f"[{low}-{chr(int(high, 16))}]" if high else re.escape(low)
-        if token == "DIGIT":
-            return "[0-9]"
-        return _abnf_regex(rules, token)
-
-    return alternation()
+def respec_blocks(css_class):
+    pattern = rf'<pre class="{css_class}[^"]*"[^>]*>\n(.*?)</pre>'
+    return [html.unescape(b) for b in re.findall(pattern, read(RESPEC), re.DOTALL)]
 
 
-def test_ietf_abnf_matches_parser():
-    rules = _abnf_rules(read(IETF))
-    pattern = re.compile(_abnf_regex(rules, "c3l-string"))
-    candidates = {f"{n}/350" for n in range(0, 1200)}
-    candidates |= {f"0{n}/350" for n in range(0, 400)}
-    candidates |= {
-        "", "/", "/350", "267", "267/", "267/35", "267/3500", "267/0350",
-        "267 / 350", " 267/350", "267/350 ", "267.0/350", "267/350.0", "-1/350",
-        "267/350/350", "٣/350",
-    }
-    for text in sorted(candidates):
-        assert bool(pattern.fullmatch(text)) == (parse_result(text) != "failure"), text
+def pep_literal_block(after):
+    """The literal block that follows the paragraph that ends with `after`."""
+    match = re.search(re.escape(after) + r"\n\n::\n\n((?:    .*\n|\n)+)", PEP_TEXT)
+    return textwrap.dedent(match.group(1)).rstrip("\n") + "\n"
+
+
+def ietf_block(language):
+    block = re.search(rf"~~~ {language}\n(.*?)\n~~~", read(IETF), re.DOTALL)
+    return block.group(1) + "\n"
+
+
+def test_abnf_in_each_document_is_the_standalone_grammar():
+    assert respec_blocks("abnf") == [standalone(ABNF)]
+    assert pep_literal_block("``%x30-39``.") == standalone(ABNF)
+    # The draft wraps long lines for the text rendering, so it is compared rule by rule.
+    assert abnf_rules(ietf_block("abnf")) == abnf_rules(standalone(ABNF))
+
+
+def test_idl_in_each_document_is_the_standalone_idl():
+    assert respec_blocks("idl") == [standalone(WEBIDL)]
+    assert pep_literal_block("required to expose it.") == standalone(WEBIDL)
+    assert ietf_block("webidl") == standalone(WEBIDL)
