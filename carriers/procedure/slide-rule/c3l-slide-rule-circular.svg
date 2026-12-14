@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200mm" height="200mm" viewBox="0 0 1000 1000" font-family="Helvetica, Arial, sans-serif">
+<title>C3L circular slide rule</title>
+<rect width="1000" height="1000" fill="#ffffff"/>
+<circle id="outer" cx="500" cy="500" r="460" fill="none" stroke="#000000" stroke-width="1.5"/>
+<circle id="inner" cx="500" cy="500" r="300" fill="none" stroke="#000000" stroke-width="1.5"/>
+<circle id="pin" cx="500" cy="500" r="4" fill="#000000"/>
+<g id="c3l-scale" stroke="#000000" stroke-width="1">
+<line class="tick" data-scale="c3l" data-value="1" x1="508.257" y1="40.074" x2="508.006" y2="54.072"/>
+<line class="tick" data-scale="c3l" data-value="2" x1="516.512" y1="40.296" x2="516.010" y2="54.287"/>
+<line class="tick" data-scale="c3l" data-value="3" x1="524.762" y1="40.667" x2="524.008" y2="54.647"/>
+<line class="tick" data-scale="c3l" data-value="4" x1="533.003" y1="41.185" x2="531.999" y2="55.149"/>
+<line class="tick" data-scale="c3l" data-value="5" x1="541.234" y1="41.852" x2="539.083" y2="65.755"/>
+<line class="tick" data-scale="c3l" data-value="6" x1="549.452" y1="42.666" x2="547.947" y2="56.585"/>
+<line class="tick" data-scale="c3l" data-value="7" x1="557.653" y1="43.627" x2="555.899" y2="57.517"/>
+<line class="tick" data-scale="c3l" data-value="8" x1="565.836" y1="44.736" x2="563.833" y2="58.592"/>
+<line class="tick" data-scale="c3l" data-value="9" x1="573.998" y1="45.991" x2="571.746" y2="59.809"/>
+<line class="tick" data-scale="c3l" data-value="10" x1="582.136" y1="47.392" x2="575.708" y2="82.814"/>
+<line class="tick" data-scale="c3l" data-value="11" x1="590.248" y1="48.940" x2="587.501" y2="62.668"/>
+<line class="tick" data-scale="c3l" data-value="12" x1="598.330" y1="50.632" x2="595.337" y2="64.309"/>
+<line class="tick" data-scale="c3l" data-value="13" x1="606.381" y1="52.470" x2="603.143" y2="66.090"/>
+<line class="tick" data-scale="c3l" data-value="14" x1="614.397" y1="54.452" x2="610.916" y2="68.012"/>
+<line class="tick" data-scale="c3l" data-value="15" x1="622.377" y1="56.577" x2="615.992" y2="79.712"/>
+<line class="tick" data-scale="c3l" data-value="16" x1="630.317" y1="58.845" x2="626.351" y2="72.272"/>
+<line class="tick" data-scale="c3l" data-value="17" x1="638.215" y1="61.256" x2="634.009" y2="74.609"/>
+<line class="tick" data-scale="c3l" data-value="18" x1="646.069" y1="63.808" x2="641.623" y2="77.083"/>
+<line class="tick" data-scale="c3l" data-value="19" x1="653.875" y1="66.500" x2="649.192" y2="79.693"/>
+<line class="tick" data-scale="c3l" data-value="20" x1="661.632" y1="69.332" x2="648.983" y2="103.036"/>
+<line class="tick" data-scale="c3l" data-value="21" x1="669.337" y1="72.303" x2="664.184" y2="85.320"/>
+<line class="tick" data-scale="c3l" data-value="22" x1="676.988" y1="75.412" x2="671.601" y2="88.334"/>
+<line class="tick" data-scale="c3l" data-value="23" x1="684.581" y1="78.657" x2="678.963" y2="91.481"/>
+<line class="tick" data-scale="c3l" data-value="24" x1="692.115" y1="82.038" x2="686.268" y2="94.759"/>
+<line class="tick" data-scale="c3l" data-value="25" x1="699.587" y1="85.554" x2="689.173" y2="107.178"/>
+<line class="tick" data-scale="c3l" data-value="26" x1="706.994" y1="89.204" x2="700.694" y2="101.706"/>
+<line class="tick" data-scale="c3l" data-value="27" x1="714.335" y1="92.986" x2="707.812" y2="105.373"/>
+<line class="tick" data-scale="c3l" data-value="28" x1="721.607" y1="96.899" x2="714.862" y2="109.167"/>
+<line class="tick" data-scale="c3l" data-value="29" x1="728.807" y1="100.942" x2="721.843" y2="113.087"/>
+<line class="tick" data-scale="c3l" data-value="30" x1="735.934" y1="105.114" x2="717.469" y2="136.018"/>
+<line class="tick" data-scale="c3l" data-value="31" x1="742.984" y1="109.412" x2="735.589" y2="121.300"/>
+<line class="tick" data-scale="c3l" data-value="32" x1="749.957" y1="113.837" x2="742.349" y2="125.590"/>
+<line class="tick" data-scale="c3l" data-value="33" x1="756.848" y1="118.386" x2="749.031" y2="130.001"/>
+<line class="tick" data-scale="c3l" data-value="34" x1="763.657" y1="123.059" x2="755.633" y2="134.531"/>
+<line class="tick" data-scale="c3l" data-value="35" x1="770.381" y1="127.852" x2="756.274" y2="147.269"/>
+<line class="tick" data-scale="c3l" data-value="36" x1="777.018" y1="132.766" x2="768.587" y2="143.942"/>
+<line class="tick" data-scale="c3l" data-value="37" x1="783.566" y1="137.798" x2="774.935" y2="148.821"/>
+<line class="tick" data-scale="c3l" data-value="38" x1="790.022" y1="142.946" x2="781.195" y2="153.813"/>
+<line class="tick" data-scale="c3l" data-value="39" x1="796.385" y1="148.210" x2="787.364" y2="158.917"/>
+<line class="tick" data-scale="c3l" data-value="40" x1="802.652" y1="153.587" x2="778.966" y2="180.698"/>
+<line class="tick" data-scale="c3l" data-value="41" x1="808.822" y1="159.076" x2="799.423" y2="169.452"/>
+<line class="tick" data-scale="c3l" data-value="42" x1="814.892" y1="164.674" x2="805.308" y2="174.880"/>
+<line class="tick" data-scale="c3l" data-value="43" x1="820.860" y1="170.381" x2="811.095" y2="180.413"/>
+<line class="tick" data-scale="c3l" data-value="44" x1="826.726" y1="176.194" x2="816.782" y2="186.049"/>
+<line class="tick" data-scale="c3l" data-value="45" x1="832.486" y1="182.111" x2="815.139" y2="198.697"/>
+<line class="tick" data-scale="c3l" data-value="46" x1="838.138" y1="188.131" x2="827.847" y2="197.623"/>
+<line class="tick" data-scale="c3l" data-value="47" x1="843.682" y1="194.251" x2="833.222" y2="203.556"/>
+<line class="tick" data-scale="c3l" data-value="48" x1="849.115" y1="200.470" x2="838.490" y2="209.586"/>
+<line class="tick" data-scale="c3l" data-value="49" x1="854.436" y1="206.785" x2="843.649" y2="215.709"/>
+<line class="tick" data-scale="c3l" data-value="50" x1="859.642" y1="213.195" x2="831.497" y2="235.640"/>
+<line class="tick" data-scale="c3l" data-value="51" x1="864.733" y1="219.697" x2="853.632" y2="228.228"/>
+<line class="tick" data-scale="c3l" data-value="52" x1="869.706" y1="226.289" x2="858.454" y2="234.620"/>
+<line class="tick" data-scale="c3l" data-value="53" x1="874.560" y1="232.970" x2="863.160" y2="241.097"/>
+<line class="tick" data-scale="c3l" data-value="54" x1="879.293" y1="239.737" x2="867.749" y2="247.658"/>
+<line class="tick" data-scale="c3l" data-value="55" x1="883.904" y1="246.587" x2="863.874" y2="259.809"/>
+<line class="tick" data-scale="c3l" data-value="56" x1="888.391" y1="253.520" x2="876.570" y2="261.021"/>
+<line class="tick" data-scale="c3l" data-value="57" x1="892.753" y1="260.531" x2="880.799" y2="267.820"/>
+<line class="tick" data-scale="c3l" data-value="58" x1="896.988" y1="267.620" x2="884.906" y2="274.693"/>
+<line class="tick" data-scale="c3l" data-value="59" x1="901.096" y1="274.784" x2="888.888" y2="281.638"/>
+<line class="tick" data-scale="c3l" data-value="60" x1="905.074" y1="282.020" x2="873.373" y2="299.080"/>
+<line class="tick" data-scale="c3l" data-value="61" x1="908.922" y1="289.327" x2="896.476" y2="295.739"/>
+<line class="tick" data-scale="c3l" data-value="62" x1="912.638" y1="296.702" x2="900.079" y2="302.889"/>
+<line class="tick" data-scale="c3l" data-value="63" x1="916.220" y1="304.142" x2="903.553" y2="310.102"/>
+<line class="tick" data-scale="c3l" data-value="64" x1="919.669" y1="311.645" x2="906.897" y2="317.377"/>
+<line class="tick" data-scale="c3l" data-value="65" x1="922.983" y1="319.208" x2="900.914" y2="328.641"/>
+<line class="tick" data-scale="c3l" data-value="66" x1="926.160" y1="326.831" x2="913.190" y2="332.101"/>
+<line class="tick" data-scale="c3l" data-value="67" x1="929.200" y1="334.508" x2="916.137" y2="339.545"/>
+<line class="tick" data-scale="c3l" data-value="68" x1="932.101" y1="342.240" x2="918.951" y2="347.041"/>
+<line class="tick" data-scale="c3l" data-value="69" x1="934.864" y1="350.022" x2="921.629" y2="354.586"/>
+<line class="tick" data-scale="c3l" data-value="70" x1="937.486" y1="357.852" x2="888.031" y2="373.921"/>
+<line class="tick" data-scale="c3l" data-value="71" x1="939.967" y1="365.728" x2="926.577" y2="369.815"/>
+<line class="tick" data-scale="c3l" data-value="72" x1="942.307" y1="373.648" x2="928.845" y2="377.493"/>
+<line class="tick" data-scale="c3l" data-value="73" x1="944.503" y1="381.608" x2="930.975" y2="385.211"/>
+<line class="tick" data-scale="c3l" data-value="74" x1="946.557" y1="389.606" x2="932.966" y2="392.966"/>
+<line class="tick" data-scale="c3l" data-value="75" x1="948.467" y1="397.640" x2="925.069" y2="402.981"/>
+<line class="tick" data-scale="c3l" data-value="76" x1="950.232" y1="405.707" x2="936.529" y2="408.577"/>
+<line class="tick" data-scale="c3l" data-value="77" x1="951.852" y1="413.805" x2="938.100" y2="416.428"/>
+<line class="tick" data-scale="c3l" data-value="78" x1="953.327" y1="421.930" x2="939.530" y2="424.306"/>
+<line class="tick" data-scale="c3l" data-value="79" x1="954.655" y1="430.080" x2="940.818" y2="432.208"/>
+<line class="tick" data-scale="c3l" data-value="80" x1="955.837" y1="438.253" x2="920.163" y2="443.085"/>
+<line class="tick" data-scale="c3l" data-value="81" x1="956.872" y1="446.445" x2="942.967" y2="448.075"/>
+<line class="tick" data-scale="c3l" data-value="82" x1="957.760" y1="454.655" x2="943.828" y2="456.035"/>
+<line class="tick" data-scale="c3l" data-value="83" x1="958.500" y1="462.880" x2="944.545" y2="464.010"/>
+<line class="tick" data-scale="c3l" data-value="84" x1="959.092" y1="471.116" x2="945.120" y2="471.995"/>
+<line class="tick" data-scale="c3l" data-value="85" x1="959.537" y1="479.362" x2="935.561" y2="480.439"/>
+<line class="tick" data-scale="c3l" data-value="86" x1="959.833" y1="487.615" x2="945.838" y2="487.992"/>
+<line class="tick" data-scale="c3l" data-value="87" x1="959.981" y1="495.871" x2="945.982" y2="495.997"/>
+<line class="tick" data-scale="c3l" data-value="88" x1="959.981" y1="504.129" x2="945.982" y2="504.003"/>
+<line class="tick" data-scale="c3l" data-value="89" x1="959.833" y1="512.385" x2="945.838" y2="512.008"/>
+<line class="tick" data-scale="c3l" data-value="90" x1="959.537" y1="520.638" x2="923.573" y2="519.023"/>
+<line class="tick" data-scale="c3l" data-value="91" x1="959.092" y1="528.884" x2="945.120" y2="528.005"/>
+<line class="tick" data-scale="c3l" data-value="92" x1="958.500" y1="537.120" x2="944.545" y2="535.990"/>
+<line class="tick" data-scale="c3l" data-value="93" x1="957.760" y1="545.345" x2="943.828" y2="543.965"/>
+<line class="tick" data-scale="c3l" data-value="94" x1="956.872" y1="553.555" x2="942.967" y2="551.925"/>
+<line class="tick" data-scale="c3l" data-value="95" x1="955.837" y1="561.747" x2="932.054" y2="558.526"/>
+<line class="tick" data-scale="c3l" data-value="96" x1="954.655" y1="569.920" x2="940.818" y2="567.792"/>
+<line class="tick" data-scale="c3l" data-value="97" x1="953.327" y1="578.070" x2="939.530" y2="575.694"/>
+<line class="tick" data-scale="c3l" data-value="98" x1="951.852" y1="586.195" x2="938.100" y2="583.572"/>
+<line class="tick" data-scale="c3l" data-value="99" x1="950.232" y1="594.293" x2="936.529" y2="591.423"/>
+<line class="tick" data-scale="c3l" data-value="100" x1="948.467" y1="602.360" x2="913.369" y2="594.349"/>
+<line class="tick" data-scale="c3l" data-value="101" x1="946.557" y1="610.394" x2="932.966" y2="607.034"/>
+<line class="tick" data-scale="c3l" data-value="102" x1="944.503" y1="618.392" x2="930.975" y2="614.789"/>
+<line class="tick" data-scale="c3l" data-value="103" x1="942.307" y1="626.352" x2="928.845" y2="622.507"/>
+<line class="tick" data-scale="c3l" data-value="104" x1="939.967" y1="634.272" x2="926.577" y2="630.185"/>
+<line class="tick" data-scale="c3l" data-value="105" x1="937.486" y1="642.148" x2="914.661" y2="634.731"/>
+<line class="tick" data-scale="c3l" data-value="106" x1="934.864" y1="649.978" x2="921.629" y2="645.414"/>
+<line class="tick" data-scale="c3l" data-value="107" x1="932.101" y1="657.760" x2="918.951" y2="652.959"/>
+<line class="tick" data-scale="c3l" data-value="108" x1="929.200" y1="665.492" x2="916.137" y2="660.455"/>
+<line class="tick" data-scale="c3l" data-value="109" x1="926.160" y1="673.169" x2="913.190" y2="667.899"/>
+<line class="tick" data-scale="c3l" data-value="110" x1="922.983" y1="680.792" x2="889.880" y2="666.643"/>
+<line class="tick" data-scale="c3l" data-value="111" x1="919.669" y1="688.355" x2="906.897" y2="682.623"/>
+<line class="tick" data-scale="c3l" data-value="112" x1="916.220" y1="695.858" x2="903.553" y2="689.898"/>
+<line class="tick" data-scale="c3l" data-value="113" x1="912.638" y1="703.298" x2="900.079" y2="697.111"/>
+<line class="tick" data-scale="c3l" data-value="114" x1="908.922" y1="710.673" x2="896.476" y2="704.261"/>
+<line class="tick" data-scale="c3l" data-value="115" x1="905.074" y1="717.980" x2="883.940" y2="706.607"/>
+<line class="tick" data-scale="c3l" data-value="116" x1="901.096" y1="725.216" x2="888.888" y2="718.362"/>
+<line class="tick" data-scale="c3l" data-value="117" x1="896.988" y1="732.380" x2="884.906" y2="725.307"/>
+<line class="tick" data-scale="c3l" data-value="118" x1="892.753" y1="739.469" x2="880.799" y2="732.180"/>
+<line class="tick" data-scale="c3l" data-value="119" x1="888.391" y1="746.480" x2="876.570" y2="738.979"/>
+<line class="tick" data-scale="c3l" data-value="120" x1="883.904" y1="753.413" x2="853.859" y2="733.580"/>
+<line class="tick" data-scale="c3l" data-value="121" x1="879.293" y1="760.263" x2="867.749" y2="752.342"/>
+<line class="tick" data-scale="c3l" data-value="122" x1="874.560" y1="767.030" x2="863.160" y2="758.903"/>
+<line class="tick" data-scale="c3l" data-value="123" x1="869.706" y1="773.711" x2="858.454" y2="765.380"/>
+<line class="tick" data-scale="c3l" data-value="124" x1="864.733" y1="780.303" x2="853.632" y2="771.772"/>
+<line class="tick" data-scale="c3l" data-value="125" x1="859.642" y1="786.805" x2="840.879" y2="771.842"/>
+<line class="tick" data-scale="c3l" data-value="126" x1="854.436" y1="793.215" x2="843.649" y2="784.291"/>
+<line class="tick" data-scale="c3l" data-value="127" x1="849.115" y1="799.530" x2="838.490" y2="790.414"/>
+<line class="tick" data-scale="c3l" data-value="128" x1="843.682" y1="805.749" x2="833.222" y2="796.444"/>
+<line class="tick" data-scale="c3l" data-value="129" x1="838.138" y1="811.869" x2="827.847" y2="802.377"/>
+<line class="tick" data-scale="c3l" data-value="130" x1="832.486" y1="817.889" x2="806.465" y2="793.011"/>
+<line class="tick" data-scale="c3l" data-value="131" x1="826.726" y1="823.806" x2="816.782" y2="813.951"/>
+<line class="tick" data-scale="c3l" data-value="132" x1="820.860" y1="829.619" x2="811.095" y2="819.587"/>
+<line class="tick" data-scale="c3l" data-value="133" x1="814.892" y1="835.326" x2="805.308" y2="825.120"/>
+<line class="tick" data-scale="c3l" data-value="134" x1="808.822" y1="840.924" x2="799.423" y2="830.548"/>
+<line class="tick" data-scale="c3l" data-value="135" x1="802.652" y1="846.413" x2="786.861" y2="828.339"/>
+<line class="tick" data-scale="c3l" data-value="136" x1="796.385" y1="851.790" x2="787.364" y2="841.083"/>
+<line class="tick" data-scale="c3l" data-value="137" x1="790.022" y1="857.054" x2="781.195" y2="846.187"/>
+<line class="tick" data-scale="c3l" data-value="138" x1="783.566" y1="862.202" x2="774.935" y2="851.179"/>
+<line class="tick" data-scale="c3l" data-value="139" x1="777.018" y1="867.234" x2="768.587" y2="856.058"/>
+<line class="tick" data-scale="c3l" data-value="140" x1="770.381" y1="872.148" x2="739.816" y2="830.079"/>
+<line class="tick" data-scale="c3l" data-value="141" x1="763.657" y1="876.941" x2="755.633" y2="865.469"/>
+<line class="tick" data-scale="c3l" data-value="142" x1="756.848" y1="881.614" x2="749.031" y2="869.999"/>
+<line class="tick" data-scale="c3l" data-value="143" x1="749.957" y1="886.163" x2="742.349" y2="874.410"/>
+<line class="tick" data-scale="c3l" data-value="144" x1="742.984" y1="890.588" x2="735.589" y2="878.700"/>
+<line class="tick" data-scale="c3l" data-value="145" x1="735.934" y1="894.886" x2="723.624" y2="874.284"/>
+<line class="tick" data-scale="c3l" data-value="146" x1="728.807" y1="899.058" x2="721.843" y2="886.913"/>
+<line class="tick" data-scale="c3l" data-value="147" x1="721.607" y1="903.101" x2="714.862" y2="890.833"/>
+<line class="tick" data-scale="c3l" data-value="148" x1="714.335" y1="907.014" x2="707.812" y2="894.627"/>
+<line class="tick" data-scale="c3l" data-value="149" x1="706.994" y1="910.796" x2="700.694" y2="898.294"/>
+<line class="tick" data-scale="c3l" data-value="150" x1="699.587" y1="914.446" x2="683.967" y2="882.011"/>
+<line class="tick" data-scale="c3l" data-value="151" x1="692.115" y1="917.962" x2="686.268" y2="905.241"/>
+<line class="tick" data-scale="c3l" data-value="152" x1="684.581" y1="921.343" x2="678.963" y2="908.519"/>
+<line class="tick" data-scale="c3l" data-value="153" x1="676.988" y1="924.588" x2="671.601" y2="911.666"/>
+<line class="tick" data-scale="c3l" data-value="154" x1="669.337" y1="927.697" x2="664.184" y2="914.680"/>
+<line class="tick" data-scale="c3l" data-value="155" x1="661.632" y1="930.668" x2="653.199" y2="908.198"/>
+<line class="tick" data-scale="c3l" data-value="156" x1="653.875" y1="933.500" x2="649.192" y2="920.307"/>
+<line class="tick" data-scale="c3l" data-value="157" x1="646.069" y1="936.192" x2="641.623" y2="922.917"/>
+<line class="tick" data-scale="c3l" data-value="158" x1="638.215" y1="938.744" x2="634.009" y2="925.391"/>
+<line class="tick" data-scale="c3l" data-value="159" x1="630.317" y1="941.155" x2="626.351" y2="927.728"/>
+<line class="tick" data-scale="c3l" data-value="160" x1="622.377" y1="943.423" x2="612.800" y2="908.720"/>
+<line class="tick" data-scale="c3l" data-value="161" x1="614.397" y1="945.548" x2="610.916" y2="931.988"/>
+<line class="tick" data-scale="c3l" data-value="162" x1="606.381" y1="947.530" x2="603.143" y2="933.910"/>
+<line class="tick" data-scale="c3l" data-value="163" x1="598.330" y1="949.368" x2="595.337" y2="935.691"/>
+<line class="tick" data-scale="c3l" data-value="164" x1="590.248" y1="951.060" x2="587.501" y2="937.332"/>
+<line class="tick" data-scale="c3l" data-value="165" x1="582.136" y1="952.608" x2="577.851" y2="928.993"/>
+<line class="tick" data-scale="c3l" data-value="166" x1="573.998" y1="954.009" x2="571.746" y2="940.191"/>
+<line class="tick" data-scale="c3l" data-value="167" x1="565.836" y1="955.264" x2="563.833" y2="941.408"/>
+<line class="tick" data-scale="c3l" data-value="168" x1="557.653" y1="956.373" x2="555.899" y2="942.483"/>
+<line class="tick" data-scale="c3l" data-value="169" x1="549.452" y1="957.334" x2="547.947" y2="943.415"/>
+<line class="tick" data-scale="c3l" data-value="170" x1="541.234" y1="958.148" x2="538.007" y2="922.293"/>
+<line class="tick" data-scale="c3l" data-value="171" x1="533.003" y1="958.815" x2="531.999" y2="944.851"/>
+<line class="tick" data-scale="c3l" data-value="172" x1="524.762" y1="959.333" x2="524.008" y2="945.353"/>
+<line class="tick" data-scale="c3l" data-value="173" x1="516.512" y1="959.704" x2="516.010" y2="945.713"/>
+<line class="tick" data-scale="c3l" data-value="174" x1="508.257" y1="959.926" x2="508.006" y2="945.928"/>
+<line class="tick" data-scale="c3l" data-value="175" x1="500.000" y1="960.000" x2="500.000" y2="936.000"/>
+<line class="tick" data-scale="c3l" data-value="176" x1="491.743" y1="959.926" x2="491.994" y2="945.928"/>
+<line class="tick" data-scale="c3l" data-value="177" x1="483.488" y1="959.704" x2="483.990" y2="945.713"/>
+<line class="tick" data-scale="c3l" data-value="178" x1="475.238" y1="959.333" x2="475.992" y2="945.353"/>
+<line class="tick" data-scale="c3l" data-value="179" x1="466.997" y1="958.815" x2="468.001" y2="944.851"/>
+<line class="tick" data-scale="c3l" data-value="180" x1="458.766" y1="958.148" x2="461.993" y2="922.293"/>
+<line class="tick" data-scale="c3l" data-value="181" x1="450.548" y1="957.334" x2="452.053" y2="943.415"/>
+<line class="tick" data-scale="c3l" data-value="182" x1="442.347" y1="956.373" x2="444.101" y2="942.483"/>
+<line class="tick" data-scale="c3l" data-value="183" x1="434.164" y1="955.264" x2="436.167" y2="941.408"/>
+<line class="tick" data-scale="c3l" data-value="184" x1="426.002" y1="954.009" x2="428.254" y2="940.191"/>
+<line class="tick" data-scale="c3l" data-value="185" x1="417.864" y1="952.608" x2="422.149" y2="928.993"/>
+<line class="tick" data-scale="c3l" data-value="186" x1="409.752" y1="951.060" x2="412.499" y2="937.332"/>
+<line class="tick" data-scale="c3l" data-value="187" x1="401.670" y1="949.368" x2="404.663" y2="935.691"/>
+<line class="tick" data-scale="c3l" data-value="188" x1="393.619" y1="947.530" x2="396.857" y2="933.910"/>
+<line class="tick" data-scale="c3l" data-value="189" x1="385.603" y1="945.548" x2="389.084" y2="931.988"/>
+<line class="tick" data-scale="c3l" data-value="190" x1="377.623" y1="943.423" x2="387.200" y2="908.720"/>
+<line class="tick" data-scale="c3l" data-value="191" x1="369.683" y1="941.155" x2="373.649" y2="927.728"/>
+<line class="tick" data-scale="c3l" data-value="192" x1="361.785" y1="938.744" x2="365.991" y2="925.391"/>
+<line class="tick" data-scale="c3l" data-value="193" x1="353.931" y1="936.192" x2="358.377" y2="922.917"/>
+<line class="tick" data-scale="c3l" data-value="194" x1="346.125" y1="933.500" x2="350.808" y2="920.307"/>
+<line class="tick" data-scale="c3l" data-value="195" x1="338.368" y1="930.668" x2="346.801" y2="908.198"/>
+<line class="tick" data-scale="c3l" data-value="196" x1="330.663" y1="927.697" x2="335.816" y2="914.680"/>
+<line class="tick" data-scale="c3l" data-value="197" x1="323.012" y1="924.588" x2="328.399" y2="911.666"/>
+<line class="tick" data-scale="c3l" data-value="198" x1="315.419" y1="921.343" x2="321.037" y2="908.519"/>
+<line class="tick" data-scale="c3l" data-value="199" x1="307.885" y1="917.962" x2="313.732" y2="905.241"/>
+<line class="tick" data-scale="c3l" data-value="200" x1="300.413" y1="914.446" x2="316.033" y2="882.011"/>
+<line class="tick" data-scale="c3l" data-value="201" x1="293.006" y1="910.796" x2="299.306" y2="898.294"/>
+<line class="tick" data-scale="c3l" data-value="202" x1="285.665" y1="907.014" x2="292.188" y2="894.627"/>
+<line class="tick" data-scale="c3l" data-value="203" x1="278.393" y1="903.101" x2="285.138" y2="890.833"/>
+<line class="tick" data-scale="c3l" data-value="204" x1="271.193" y1="899.058" x2="278.157" y2="886.913"/>
+<line class="tick" data-scale="c3l" data-value="205" x1="264.066" y1="894.886" x2="276.376" y2="874.284"/>
+<line class="tick" data-scale="c3l" data-value="206" x1="257.016" y1="890.588" x2="264.411" y2="878.700"/>
+<line class="tick" data-scale="c3l" data-value="207" x1="250.043" y1="886.163" x2="257.651" y2="874.410"/>
+<line class="tick" data-scale="c3l" data-value="208" x1="243.152" y1="881.614" x2="250.969" y2="869.999"/>
+<line class="tick" data-scale="c3l" data-value="209" x1="236.343" y1="876.941" x2="244.367" y2="865.469"/>
+<line class="tick" data-scale="c3l" data-value="210" x1="229.619" y1="872.148" x2="260.184" y2="830.079"/>
+<line class="tick" data-scale="c3l" data-value="211" x1="222.982" y1="867.234" x2="231.413" y2="856.058"/>
+<line class="tick" data-scale="c3l" data-value="212" x1="216.434" y1="862.202" x2="225.065" y2="851.179"/>
+<line class="tick" data-scale="c3l" data-value="213" x1="209.978" y1="857.054" x2="218.805" y2="846.187"/>
+<line class="tick" data-scale="c3l" data-value="214" x1="203.615" y1="851.790" x2="212.636" y2="841.083"/>
+<line class="tick" data-scale="c3l" data-value="215" x1="197.348" y1="846.413" x2="213.139" y2="828.339"/>
+<line class="tick" data-scale="c3l" data-value="216" x1="191.178" y1="840.924" x2="200.577" y2="830.548"/>
+<line class="tick" data-scale="c3l" data-value="217" x1="185.108" y1="835.326" x2="194.692" y2="825.120"/>
+<line class="tick" data-scale="c3l" data-value="218" x1="179.140" y1="829.619" x2="188.905" y2="819.587"/>
+<line class="tick" data-scale="c3l" data-value="219" x1="173.274" y1="823.806" x2="183.218" y2="813.951"/>
+<line class="tick" data-scale="c3l" data-value="220" x1="167.514" y1="817.889" x2="193.535" y2="793.011"/>
+<line class="tick" data-scale="c3l" data-value="221" x1="161.862" y1="811.869" x2="172.153" y2="802.377"/>
+<line class="tick" data-scale="c3l" data-value="222" x1="156.318" y1="805.749" x2="166.778" y2="796.444"/>
+<line class="tick" data-scale="c3l" data-value="223" x1="150.885" y1="799.530" x2="161.510" y2="790.414"/>
+<line class="tick" data-scale="c3l" data-value="224" x1="145.564" y1="793.215" x2="156.351" y2="784.291"/>
+<line class="tick" data-scale="c3l" data-value="225" x1="140.358" y1="786.805" x2="159.121" y2="771.842"/>
+<line class="tick" data-scale="c3l" data-value="226" x1="135.267" y1="780.303" x2="146.368" y2="771.772"/>
+<line class="tick" data-scale="c3l" data-value="227" x1="130.294" y1="773.711" x2="141.546" y2="765.380"/>
+<line class="tick" data-scale="c3l" data-value="228" x1="125.440" y1="767.030" x2="136.840" y2="758.903"/>
+<line class="tick" data-scale="c3l" data-value="229" x1="120.707" y1="760.263" x2="132.251" y2="752.342"/>
+<line class="tick" data-scale="c3l" data-value="230" x1="116.096" y1="753.413" x2="146.141" y2="733.580"/>
+<line class="tick" data-scale="c3l" data-value="231" x1="111.609" y1="746.480" x2="123.430" y2="738.979"/>
+<line class="tick" data-scale="c3l" data-value="232" x1="107.247" y1="739.469" x2="119.201" y2="732.180"/>
+<line class="tick" data-scale="c3l" data-value="233" x1="103.012" y1="732.380" x2="115.094" y2="725.307"/>
+<line class="tick" data-scale="c3l" data-value="234" x1="98.904" y1="725.216" x2="111.112" y2="718.362"/>
+<line class="tick" data-scale="c3l" data-value="235" x1="94.926" y1="717.980" x2="116.060" y2="706.607"/>
+<line class="tick" data-scale="c3l" data-value="236" x1="91.078" y1="710.673" x2="103.524" y2="704.261"/>
+<line class="tick" data-scale="c3l" data-value="237" x1="87.362" y1="703.298" x2="99.921" y2="697.111"/>
+<line class="tick" data-scale="c3l" data-value="238" x1="83.780" y1="695.858" x2="96.447" y2="689.898"/>
+<line class="tick" data-scale="c3l" data-value="239" x1="80.331" y1="688.355" x2="93.103" y2="682.623"/>
+<line class="tick" data-scale="c3l" data-value="240" x1="77.017" y1="680.792" x2="110.120" y2="666.643"/>
+<line class="tick" data-scale="c3l" data-value="241" x1="73.840" y1="673.169" x2="86.810" y2="667.899"/>
+<line class="tick" data-scale="c3l" data-value="242" x1="70.800" y1="665.492" x2="83.863" y2="660.455"/>
+<line class="tick" data-scale="c3l" data-value="243" x1="67.899" y1="657.760" x2="81.049" y2="652.959"/>
+<line class="tick" data-scale="c3l" data-value="244" x1="65.136" y1="649.978" x2="78.371" y2="645.414"/>
+<line class="tick" data-scale="c3l" data-value="245" x1="62.514" y1="642.148" x2="85.339" y2="634.731"/>
+<line class="tick" data-scale="c3l" data-value="246" x1="60.033" y1="634.272" x2="73.423" y2="630.185"/>
+<line class="tick" data-scale="c3l" data-value="247" x1="57.693" y1="626.352" x2="71.155" y2="622.507"/>
+<line class="tick" data-scale="c3l" data-value="248" x1="55.497" y1="618.392" x2="69.025" y2="614.789"/>
+<line class="tick" data-scale="c3l" data-value="249" x1="53.443" y1="610.394" x2="67.034" y2="607.034"/>
+<line class="tick" data-scale="c3l" data-value="250" x1="51.533" y1="602.360" x2="86.631" y2="594.349"/>
+<line class="tick" data-scale="c3l" data-value="251" x1="49.768" y1="594.293" x2="63.471" y2="591.423"/>
+<line class="tick" data-scale="c3l" data-value="252" x1="48.148" y1="586.195" x2="61.900" y2="583.572"/>
+<line class="tick" data-scale="c3l" data-value="253" x1="46.673" y1="578.070" x2="60.470" y2="575.694"/>
+<line class="tick" data-scale="c3l" data-value="254" x1="45.345" y1="569.920" x2="59.182" y2="567.792"/>
+<line class="tick" data-scale="c3l" data-value="255" x1="44.163" y1="561.747" x2="67.946" y2="558.526"/>
+<line class="tick" data-scale="c3l" data-value="256" x1="43.128" y1="553.555" x2="57.033" y2="551.925"/>
+<line class="tick" data-scale="c3l" data-value="257" x1="42.240" y1="545.345" x2="56.172" y2="543.965"/>
+<line class="tick" data-scale="c3l" data-value="258" x1="41.500" y1="537.120" x2="55.455" y2="535.990"/>
+<line class="tick" data-scale="c3l" data-value="259" x1="40.908" y1="528.884" x2="54.880" y2="528.005"/>
+<line class="tick" data-scale="c3l" data-value="260" x1="40.463" y1="520.638" x2="76.427" y2="519.023"/>
+<line class="tick" data-scale="c3l" data-value="261" x1="40.167" y1="512.385" x2="54.162" y2="512.008"/>
+<line class="tick" data-scale="c3l" data-value="262" x1="40.019" y1="504.129" x2="54.018" y2="504.003"/>
+<line class="tick" data-scale="c3l" data-value="263" x1="40.019" y1="495.871" x2="54.018" y2="495.997"/>
+<line class="tick" data-scale="c3l" data-value="264" x1="40.167" y1="487.615" x2="54.162" y2="487.992"/>
+<line class="tick" data-scale="c3l" data-value="265" x1="40.463" y1="479.362" x2="64.439" y2="480.439"/>
+<line class="tick" data-scale="c3l" data-value="266" x1="40.908" y1="471.116" x2="54.880" y2="471.995"/>
+<line class="tick" data-scale="c3l" data-value="267" x1="41.500" y1="462.880" x2="55.455" y2="464.010"/>
+<line class="tick" data-scale="c3l" data-value="268" x1="42.240" y1="454.655" x2="56.172" y2="456.035"/>
+<line class="tick" data-scale="c3l" data-value="269" x1="43.128" y1="446.445" x2="57.033" y2="448.075"/>
+<line class="tick" data-scale="c3l" data-value="270" x1="44.163" y1="438.253" x2="79.837" y2="443.085"/>
+<line class="tick" data-scale="c3l" data-value="271" x1="45.345" y1="430.080" x2="59.182" y2="432.208"/>
+<line class="tick" data-scale="c3l" data-value="272" x1="46.673" y1="421.930" x2="60.470" y2="424.306"/>
+<line class="tick" data-scale="c3l" data-value="273" x1="48.148" y1="413.805" x2="61.900" y2="416.428"/>
+<line class="tick" data-scale="c3l" data-value="274" x1="49.768" y1="405.707" x2="63.471" y2="408.577"/>
+<line class="tick" data-scale="c3l" data-value="275" x1="51.533" y1="397.640" x2="74.931" y2="402.981"/>
+<line class="tick" data-scale="c3l" data-value="276" x1="53.443" y1="389.606" x2="67.034" y2="392.966"/>
+<line class="tick" data-scale="c3l" data-value="277" x1="55.497" y1="381.608" x2="69.025" y2="385.211"/>
+<line class="tick" data-scale="c3l" data-value="278" x1="57.693" y1="373.648" x2="71.155" y2="377.493"/>
+<line class="tick" data-scale="c3l" data-value="279" x1="60.033" y1="365.728" x2="73.423" y2="369.815"/>
+<line class="tick" data-scale="c3l" data-value="280" x1="62.514" y1="357.852" x2="111.969" y2="373.921"/>
+<line class="tick" data-scale="c3l" data-value="281" x1="65.136" y1="350.022" x2="78.371" y2="354.586"/>
+<line class="tick" data-scale="c3l" data-value="282" x1="67.899" y1="342.240" x2="81.049" y2="347.041"/>
+<line class="tick" data-scale="c3l" data-value="283" x1="70.800" y1="334.508" x2="83.863" y2="339.545"/>
+<line class="tick" data-scale="c3l" data-value="284" x1="73.840" y1="326.831" x2="86.810" y2="332.101"/>
+<line class="tick" data-scale="c3l" data-value="285" x1="77.017" y1="319.208" x2="99.086" y2="328.641"/>
+<line class="tick" data-scale="c3l" data-value="286" x1="80.331" y1="311.645" x2="93.103" y2="317.377"/>
+<line class="tick" data-scale="c3l" data-value="287" x1="83.780" y1="304.142" x2="96.447" y2="310.102"/>
+<line class="tick" data-scale="c3l" data-value="288" x1="87.362" y1="296.702" x2="99.921" y2="302.889"/>
+<line class="tick" data-scale="c3l" data-value="289" x1="91.078" y1="289.327" x2="103.524" y2="295.739"/>
+<line class="tick" data-scale="c3l" data-value="290" x1="94.926" y1="282.020" x2="126.627" y2="299.080"/>
+<line class="tick" data-scale="c3l" data-value="291" x1="98.904" y1="274.784" x2="111.112" y2="281.638"/>
+<line class="tick" data-scale="c3l" data-value="292" x1="103.012" y1="267.620" x2="115.094" y2="274.693"/>
+<line class="tick" data-scale="c3l" data-value="293" x1="107.247" y1="260.531" x2="119.201" y2="267.820"/>
+<line class="tick" data-scale="c3l" data-value="294" x1="111.609" y1="253.520" x2="123.430" y2="261.021"/>
+<line class="tick" data-scale="c3l" data-value="295" x1="116.096" y1="246.587" x2="136.126" y2="259.809"/>
+<line class="tick" data-scale="c3l" data-value="296" x1="120.707" y1="239.737" x2="132.251" y2="247.658"/>
+<line class="tick" data-scale="c3l" data-value="297" x1="125.440" y1="232.970" x2="136.840" y2="241.097"/>
+<line class="tick" data-scale="c3l" data-value="298" x1="130.294" y1="226.289" x2="141.546" y2="234.620"/>
+<line class="tick" data-scale="c3l" data-value="299" x1="135.267" y1="219.697" x2="146.368" y2="228.228"/>
+<line class="tick" data-scale="c3l" data-value="300" x1="140.358" y1="213.195" x2="168.503" y2="235.640"/>
+<line class="tick" data-scale="c3l" data-value="301" x1="145.564" y1="206.785" x2="156.351" y2="215.709"/>
+<line class="tick" data-scale="c3l" data-value="302" x1="150.885" y1="200.470" x2="161.510" y2="209.586"/>
+<line class="tick" data-scale="c3l" data-value="303" x1="156.318" y1="194.251" x2="166.778" y2="203.556"/>
+<line class="tick" data-scale="c3l" data-value="304" x1="161.862" y1="188.131" x2="172.153" y2="197.623"/>
+<line class="tick" data-scale="c3l" data-value="305" x1="167.514" y1="182.111" x2="184.861" y2="198.697"/>
+<line class="tick" data-scale="c3l" data-value="306" x1="173.274" y1="176.194" x2="183.218" y2="186.049"/>
+<line class="tick" data-scale="c3l" data-value="307" x1="179.140" y1="170.381" x2="188.905" y2="180.413"/>
+<line class="tick" data-scale="c3l" data-value="308" x1="185.108" y1="164.674" x2="194.692" y2="174.880"/>
+<line class="tick" data-scale="c3l" data-value="309" x1="191.178" y1="159.076" x2="200.577" y2="169.452"/>
+<line class="tick" data-scale="c3l" data-value="310" x1="197.348" y1="153.587" x2="221.034" y2="180.698"/>
+<line class="tick" data-scale="c3l" data-value="311" x1="203.615" y1="148.210" x2="212.636" y2="158.917"/>
+<line class="tick" data-scale="c3l" data-value="312" x1="209.978" y1="142.946" x2="218.805" y2="153.813"/>
+<line class="tick" data-scale="c3l" data-value="313" x1="216.434" y1="137.798" x2="225.065" y2="148.821"/>
+<line class="tick" data-scale="c3l" data-value="314" x1="222.982" y1="132.766" x2="231.413" y2="143.942"/>
+<line class="tick" data-scale="c3l" data-value="315" x1="229.619" y1="127.852" x2="243.726" y2="147.269"/>
+<line class="tick" data-scale="c3l" data-value="316" x1="236.343" y1="123.059" x2="244.367" y2="134.531"/>
+<line class="tick" data-scale="c3l" data-value="317" x1="243.152" y1="118.386" x2="250.969" y2="130.001"/>
+<line class="tick" data-scale="c3l" data-value="318" x1="250.043" y1="113.837" x2="257.651" y2="125.590"/>
+<line class="tick" data-scale="c3l" data-value="319" x1="257.016" y1="109.412" x2="264.411" y2="121.300"/>
+<line class="tick" data-scale="c3l" data-value="320" x1="264.066" y1="105.114" x2="282.531" y2="136.018"/>
+<line class="tick" data-scale="c3l" data-value="321" x1="271.193" y1="100.942" x2="278.157" y2="113.087"/>
+<line class="tick" data-scale="c3l" data-value="322" x1="278.393" y1="96.899" x2="285.138" y2="109.167"/>
+<line class="tick" data-scale="c3l" data-value="323" x1="285.665" y1="92.986" x2="292.188" y2="105.373"/>
+<line class="tick" data-scale="c3l" data-value="324" x1="293.006" y1="89.204" x2="299.306" y2="101.706"/>
+<line class="tick" data-scale="c3l" data-value="325" x1="300.413" y1="85.554" x2="310.827" y2="107.178"/>
+<line class="tick" data-scale="c3l" data-value="326" x1="307.885" y1="82.038" x2="313.732" y2="94.759"/>
+<line class="tick" data-scale="c3l" data-value="327" x1="315.419" y1="78.657" x2="321.037" y2="91.481"/>
+<line class="tick" data-scale="c3l" data-value="328" x1="323.012" y1="75.412" x2="328.399" y2="88.334"/>
+<line class="tick" data-scale="c3l" data-value="329" x1="330.663" y1="72.303" x2="335.816" y2="85.320"/>
+<line class="tick" data-scale="c3l" data-value="330" x1="338.368" y1="69.332" x2="351.017" y2="103.036"/>
+<line class="tick" data-scale="c3l" data-value="331" x1="346.125" y1="66.500" x2="350.808" y2="79.693"/>
+<line class="tick" data-scale="c3l" data-value="332" x1="353.931" y1="63.808" x2="358.377" y2="77.083"/>
+<line class="tick" data-scale="c3l" data-value="333" x1="361.785" y1="61.256" x2="365.991" y2="74.609"/>
+<line class="tick" data-scale="c3l" data-value="334" x1="369.683" y1="58.845" x2="373.649" y2="72.272"/>
+<line class="tick" data-scale="c3l" data-value="335" x1="377.623" y1="56.577" x2="384.008" y2="79.712"/>
+<line class="tick" data-scale="c3l" data-value="336" x1="385.603" y1="54.452" x2="389.084" y2="68.012"/>
+<line class="tick" data-scale="c3l" data-value="337" x1="393.619" y1="52.470" x2="396.857" y2="66.090"/>
+<line class="tick" data-scale="c3l" data-value="338" x1="401.670" y1="50.632" x2="404.663" y2="64.309"/>
+<line class="tick" data-scale="c3l" data-value="339" x1="409.752" y1="48.940" x2="412.499" y2="62.668"/>
+<line class="tick" data-scale="c3l" data-value="340" x1="417.864" y1="47.392" x2="424.292" y2="82.814"/>
+<line class="tick" data-scale="c3l" data-value="341" x1="426.002" y1="45.991" x2="428.254" y2="59.809"/>
+<line class="tick" data-scale="c3l" data-value="342" x1="434.164" y1="44.736" x2="436.167" y2="58.592"/>
+<line class="tick" data-scale="c3l" data-value="343" x1="442.347" y1="43.627" x2="444.101" y2="57.517"/>
+<line class="tick" data-scale="c3l" data-value="344" x1="450.548" y1="42.666" x2="452.053" y2="56.585"/>
+<line class="tick" data-scale="c3l" data-value="345" x1="458.766" y1="41.852" x2="460.917" y2="65.755"/>
+<line class="tick" data-scale="c3l" data-value="346" x1="466.997" y1="41.185" x2="468.001" y2="55.149"/>
+<line class="tick" data-scale="c3l" data-value="347" x1="475.238" y1="40.667" x2="475.992" y2="54.647"/>
+<line class="tick" data-scale="c3l" data-value="348" x1="483.488" y1="40.296" x2="483.990" y2="54.287"/>
+<line class="tick" data-scale="c3l" data-value="349" x1="491.743" y1="40.074" x2="491.994" y2="54.072"/>
+<line class="tick" data-scale="c3l" data-value="350" x1="500.000" y1="40.000" x2="500.000" y2="92.000"/>
+</g>
+<g id="c3l-labels" fill="#000000" font-size="16" text-anchor="middle" dominant-baseline="middle">
+<text x="569.637" y="116.267">10</text>
+<text x="637.036" y="134.868">20</text>
+<text x="700.031" y="165.205">30</text>
+<text x="756.596" y="206.302">40</text>
+<text x="804.914" y="256.839">50</text>
+<text x="843.432" y="315.191">60</text>
+<text x="870.912" y="379.483">70</text>
+<text x="886.470" y="447.649">80</text>
+<text x="889.607" y="517.497">90</text>
+<text x="880.222" y="586.783">100</text>
+<text x="858.616" y="653.280">110</text>
+<text x="825.484" y="714.850">120</text>
+<text x="781.890" y="769.514">130</text>
+<text x="729.236" y="815.517">140</text>
+<text x="669.215" y="851.378">150</text>
+<text x="603.754" y="875.946">160</text>
+<text x="534.959" y="888.430">170</text>
+<text x="465.041" y="888.430">180</text>
+<text x="396.246" y="875.946">190</text>
+<text x="330.785" y="851.378">200</text>
+<text x="270.764" y="815.517">210</text>
+<text x="218.110" y="769.514">220</text>
+<text x="174.516" y="714.850">230</text>
+<text x="141.384" y="653.280">240</text>
+<text x="119.778" y="586.783">250</text>
+<text x="110.393" y="517.497">260</text>
+<text x="113.530" y="447.649">270</text>
+<text x="129.088" y="379.483">280</text>
+<text x="156.568" y="315.191">290</text>
+<text x="195.086" y="256.839">300</text>
+<text x="243.404" y="206.302">310</text>
+<text x="299.969" y="165.205">320</text>
+<text x="362.964" y="134.868">330</text>
+<text x="430.363" y="116.267">340</text>
+<text x="500.000" y="110.000">350</text>
+</g>
+<g id="star-scale" stroke="#000000" stroke-width="1">
+<line class="tick" data-scale="stars" data-quarters="0" x1="500.000" y1="200.000" x2="500.000" y2="252.000"/>
+<line class="tick" data-scale="stars" data-quarters="1" x1="592.705" y1="214.683" x2="586.525" y2="233.704"/>
+<line class="tick" data-scale="stars" data-quarters="2" x1="676.336" y1="257.295" x2="656.351" y2="284.801"/>
+<line class="tick" data-scale="stars" data-quarters="3" x1="742.705" y1="323.664" x2="726.525" y2="335.420"/>
+<line class="tick" data-scale="stars" data-quarters="4" x1="785.317" y1="407.295" x2="735.862" y2="423.364"/>
+<line class="tick" data-scale="stars" data-quarters="5" x1="800.000" y1="500.000" x2="780.000" y2="500.000"/>
+<line class="tick" data-scale="stars" data-quarters="6" x1="785.317" y1="592.705" x2="752.981" y2="582.199"/>
+<line class="tick" data-scale="stars" data-quarters="7" x1="742.705" y1="676.336" x2="726.525" y2="664.580"/>
+<line class="tick" data-scale="stars" data-quarters="8" x1="676.336" y1="742.705" x2="645.771" y2="700.636"/>
+<line class="tick" data-scale="stars" data-quarters="9" x1="592.705" y1="785.317" x2="586.525" y2="766.296"/>
+<line class="tick" data-scale="stars" data-quarters="10" x1="500.000" y1="800.000" x2="500.000" y2="766.000"/>
+<line class="tick" data-scale="stars" data-quarters="11" x1="407.295" y1="785.317" x2="413.475" y2="766.296"/>
+<line class="tick" data-scale="stars" data-quarters="12" x1="323.664" y1="742.705" x2="354.229" y2="700.636"/>
+<line class="tick" data-scale="stars" data-quarters="13" x1="257.295" y1="676.336" x2="273.475" y2="664.580"/>
+<line class="tick" data-scale="stars" data-quarters="14" x1="214.683" y1="592.705" x2="247.019" y2="582.199"/>
+<line class="tick" data-scale="stars" data-quarters="15" x1="200.000" y1="500.000" x2="220.000" y2="500.000"/>
+<line class="tick" data-scale="stars" data-quarters="16" x1="214.683" y1="407.295" x2="264.138" y2="423.364"/>
+<line class="tick" data-scale="stars" data-quarters="17" x1="257.295" y1="323.664" x2="273.475" y2="335.420"/>
+<line class="tick" data-scale="stars" data-quarters="18" x1="323.664" y1="257.295" x2="343.649" y2="284.801"/>
+<line class="tick" data-scale="stars" data-quarters="19" x1="407.295" y1="214.683" x2="413.475" y2="233.704"/>
+</g>
+<g id="star-labels" fill="#000000" font-size="22" text-anchor="middle" dominant-baseline="middle">
+<text x="500.000" y="280.000">0</text>
+<text x="709.232" y="432.016">1</text>
+<text x="629.313" y="677.984">2</text>
+<text x="370.687" y="677.984">3</text>
+<text x="290.768" y="432.016">4</text>
+</g>
+</svg>
