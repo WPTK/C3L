@@ -36,6 +36,14 @@ the index page at <https://wptk.github.io/C3L/>.
 | Implementation | Rust | Crate with no dependencies | [source](impl/rust) |
 | Implementation | Go | Module using only the standard library | [source](impl/go) |
 | Implementation | C | C11, integer arithmetic only | [source](impl/c) |
+| Module | ASN.1 | Constrained INTEGER (1..350), with DER and UPER encodings | [source](schemas/asn1/c3l.asn) |
+| Messages | Protocol Buffers | proto3 messages; ranges are documented, not enforced | [source](schemas/protobuf/c3l/v1/c3l.proto) |
+| Schema | XML Schema | Restricted simple types for the score and serialization | [source](schemas/xsd/c3l.xsd) |
+| Schema | RELAX NG and Schematron | Grammar plus rules that the band agrees with the score | [source](schemas/relaxng) |
+| Module | YANG | YANG 1.1 with range, pattern and must statements | [source](schemas/yang/c3l-rating.yang) |
+| Schema | Avro | Avro schema and IDL; ranges are documented, not enforced | [source](schemas/avro) |
+| API description | OpenAPI | A small read-only ratings API | [source](schemas/openapi/c3l-ratings.yaml) |
+| Schema | GraphQL | SDL with a C3LScore scalar and a Band enum | [source](schemas/graphql/c3l.graphql) |
 <!-- versions:end -->
 
 Every number in every document is checked against the reference implementation by the test suite

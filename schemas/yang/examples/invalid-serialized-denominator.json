@@ -1,0 +1,12 @@
+{
+  "c3l-rating:ratings": {
+    "rating": [
+      {
+        "id": "r1",
+        "title": "Example Book Eight",
+        "score": 7,
+        "serialized": "7/351"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+query {
+  ratings(minScore: 0) {
+    title
+  }
+}
