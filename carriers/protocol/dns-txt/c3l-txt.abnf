@@ -1,0 +1,20 @@
+; C3L DNS TXT value, RFC 5234 ABNF with RFC 7405 case-sensitive strings.
+; DIGIT and ALPHA are core rules of RFC 5234 appendix B.1.
+
+c3l-txt      = %s"v=C3L1; score=" c3l-string [ %s"; band=" band-name ]
+
+band-name    = %s"Poor" / %s"Fair" / %s"Average" / %s"Good" / %s"Excellent"
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39

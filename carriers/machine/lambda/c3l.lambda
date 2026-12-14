@@ -1,0 +1,34 @@
+# C3L in the untyped lambda calculus.
+# Syntax: name = term. \x y. body is an abstraction, juxtaposition is application, a number is a Church numeral
+# (\f x. f (f ... x)), and a name stands for its earlier definition. Indented lines continue a definition.
+
+true   = \t e. t
+false  = \t e. e
+not    = \p. p false true
+pair   = \a b c. c a b
+fst    = \p. p (\a b. a)
+succ   = \n f x. f (n f x)
+iszero = \n. n (\u. false) true
+
+# Scott lists, used as a countdown of 69 cells.
+cons   = \h t c n. c h t
+nil    = \c n. n
+head   = \l. l (\h t. h) 0
+tail   = \l. l (\h t. t) nil
+
+# step takes (band so far, cells left in this band) and counts one more score:
+# with no cells left it starts the next band with 69 cells left, otherwise it uses a cell.
+step   = \s. s (\b l. l (\h t. pair b t) (pair (succ b) (69 (cons 0) nil)))
+
+# count n = ceil(n / 70) for every Church numeral n, including 0 (which gives 0).
+count  = \n. fst (n step (pair 0 nil))
+
+# The band numbers 1 to 5 sit at positions 1 to 5 of this list, position 0 holds 0.
+table  = cons 0 (cons 1 (cons 2 (cons 3 (cons 4 (cons 5 nil)))))
+
+# band n is the band number of the score n, or 0 if n is not a valid score (0 or over 350).
+# Past the end of the table, tail gives nil and head of nil is 0.
+band     = \n. head ((count n) tail table)
+
+# validate n is true for 1 to 350 and false otherwise.
+validate = \n. not (iszero (band n))
