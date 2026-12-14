@@ -1,0 +1,8 @@
+== copyright-statement
+=== {blank}
+© {{ publisher }}
+
+== license-statement
+=== {blank}
+This document is licensed under the MIT License:
+https://github.com/WPTK/C3L/blob/main/LICENSE

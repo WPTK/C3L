@@ -9,3 +9,4 @@ formats:
 doctypes:
   - standard
 default_doctype: standard
+boilerplate: boilerplate.adoc
