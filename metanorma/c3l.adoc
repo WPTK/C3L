@@ -1,0 +1,470 @@
+= C3L: The 350-Star Rating System
+:docnumber: C3L
+:doctype: standard
+:edition: 1
+:language: en
+:title-main-en: C3L: The 350-Star Rating System
+:mn-document-class: generic
+:mn-output-extensions: xml,html,pdf
+:local-cache-only:
+:data-uri-image:
+
+[.preface]
+== Foreword
+
+This document defines C3L, a rating scale with 350 points. It defines the valid scores and the five bands they fall in, a text serialization ("267/350") and its parser, how several scores are aggregated, and how a score is converted to and from 5-star, 10-point, 100-point and other scales.
+
+This document is published by WPTK. A reference implementation in Python, with tests for every worked example in this document, is in the WPTK/C3L repository (https://github.com/WPTK/C3L).
+
+In the normative clauses of this document, "shall" indicates a requirement, "shall not" indicates a prohibition, "should" indicates a recommendation and "may" indicates a permission. Clauses and annexes marked informative, notes and examples contain no requirements.
+
+[.preface]
+== Introduction
+
+The usual rating scales have 3, 5, 10 or 100 points. Each one pushes a rater into a few fixed categories. C3L has 350 points. It was first described in "The 350-Star Rating System" (https://wptk.org/350.html), and this document is the precise version of that page: what counts as a score, how to write one down, and how to turn one into the scales that everyone else uses.
+
+The original proposal gives four reasons for 350 points:
+
+* Psychological effect. An unusual number breaks the habits that come with familiar scales, so the rater has to think about the rating.
+* Enhanced granularity. With 350 discrete points a rater can express small differences. Or just be difficult.
+* Comparative depth. Closely rated items can be told apart, which reduces clustering.
+* Entertainment value. Somebody has to explain the difference between a 78-star rating and a 103-star rating.
+
+350 in Roman numerals is CCCL: three Cs and an L. "C3L" is short for that. The scale is also called the 350-star rating system.
+
+The original proposal closes by describing itself as having "absolutely no backing for it" and "no academic standing outside of unrelated degrees", from "someone who likes books but hates stars". This document keeps that standing. It is exact about the arithmetic and makes no claim that 350 points measure anything better than 5 do.
+
+== Scope
+
+This document specifies:
+
+* the set of valid C3L scores and the five bands they fall in;
+* the requirements for controls that let a rater enter a C3L score;
+* the text serialization of a C3L score and the algorithm that parses it;
+* how several C3L scores are aggregated into one;
+* how a C3L score is converted to and from other rating scales, including four rounded displays of the 5-star, 10-point and 100-point scales;
+* the conformance classes of programs that write, read, combine or convert C3L scores.
+
+This document does not specify how a rater decides on a score.
+
+[bibliography]
+== Normative references
+
+There are no normative references in this document.
+
+== Terms and definitions
+
+For the purposes of this document, the following terms and definitions apply.
+
+=== C3L score
+
+alt:[score]
+
+integer from 1 to 350, both inclusive
+
+NOTE: <<valid-scores>> states the requirements.
+
+=== band
+
+one of the five named ranges of C3L scores defined in <<bands>>
+
+=== rater
+
+person or program that assigns a C3L score to something
+
+=== reference scale
+
+rating scale that runs from 0 to a maximum greater than 0
+
+NOTE: The maximum is called stem:[M], and a value on the scale is called stem:[S]. The 5-star scale is a reference scale with a maximum of 5.
+
+NOTE: A value on a reference scale is not a C3L score: it can be 0 and it can have decimals.
+
+[[terms-round]]
+=== round
+
+alt:[rounded]
+
+alt:[rounding]
+
+take the largest integer that is less than or equal to stem:[x + 1/2], where stem:[x] is the number to be rounded
+
+NOTE: Exact halves go up.
+
+[example]
+====
+262.5 rounds to 263, and 2.5 rounds to 3.
+====
+
+NOTE: Many programming languages round exact halves to the nearest even integer by default, which turns 262.5 into 262. That is not rounding as defined here.
+
+NOTE: Every use of "round" in this document has the meaning given in this clause.
+
+=== ASCII digit
+
+character in the range U+0030 (0) to U+0039 (9), both inclusive
+
+[[scores-and-bands]]
+== Scores and bands
+
+[[valid-scores]]
+=== Valid scores
+
+A C3L score shall be an integer. It shall not be less than 1 and shall not be greater than 350.
+
+0 is not a C3L score. There is no way to give something no stars.
+
+A C3L score shall not have a fractional part. Any calculation defined in this document that produces a C3L score, including aggregation (<<aggregation>>) and conversion from a reference scale (<<from-reference-scale>>), shall round its result to an integer.
+
+[[bands]]
+=== Bands
+
+Each C3L score falls in exactly one of five bands. Each band covers 70 scores. <<table-bands>> gives the band names and their ranges.
+
+[[table-bands]]
+.The five bands
+[cols="1,2,2,2,8",options="header"]
+|===
+| Number | Band | Lowest score | Highest score | Description (informative)
+
+| 1 | Poor | 1 | 70 | Significant flaws, low satisfaction, font hurt brain, possibly made you question life choices.
+| 2 | Fair | 71 | 140 | Below average, full of errors, yet still weirdly charming, like a movie so bad it's good.
+| 3 | Average | 141 | 210 | Meets basic expectations, neutral satisfaction, the oatmeal of ratings: filling but forgettable.
+| 4 | Good | 211 | 280 | Exceeds expectations, genuinely enjoyable, would probably recommend but might not remember it exists.
+| 5 | Excellent | 281 | 350 | Superior quality, outstanding performance, made you feel like you discovered gravity or invented your own complex rating system.
+|===
+
+The band names and their ranges are normative. The descriptions come from the original proposal and are guidance for raters only.
+
+[[finding-the-band]]
+=== Finding the band
+
+To find the band of a C3L score stem:[W]:
+
+. Let stem:[n] be stem:[W / 70], rounded up to the nearest integer.
+. Return the band whose number in <<table-bands>> is stem:[n].
+
+[stem]
+++++
+n = lceil W / 70 rceil
+++++
+
+[example]
+====
+70 / 70 is exactly 1, so 70 is Poor. 71 / 70 is a little more than 1 and goes up to 2, so 71 is Fair. In the same way 140 is Fair and 141 is Average, 210 is Average and 211 is Good, and 280 is Good and 281 is Excellent.
+====
+
+[[entering]]
+== Entering a score
+
+[[input-methods]]
+=== Input methods
+
+A rater can enter a C3L score in three ways:
+
+number input:: The rater types the C3L score as a number.
+slider:: The rater drags a control along a track that runs from 1 to 350.
+incremental selector:: The rater moves the C3L score up or down in fixed steps, for example with plus and minus buttons.
+
+Whichever method is used, the value that an input control hands on shall be a C3L score as defined in <<valid-scores>>. In particular:
+
+* A number input shall not accept 0, a number greater than 350, a negative number, or a number with a fractional part. It shall not quietly change such an entry into a valid C3L score; the rater has to correct it.
+* A slider shall have a lowest position of 1, a highest position of 350, and a step of 1.
+* An incremental selector shall move in whole-number steps, shall not go below 1 and shall not go above 350.
+
+An input control should show the band of the current C3L score, and may show the five bands as labeled segments of the track.
+
+[[serialization]]
+== Serialization and parsing
+
+A C3L score is written as text in the form "267/350": the C3L score, a slash, and 350.
+
+[[serializing]]
+=== Serializing
+
+To serialize a C3L score stem:[W]:
+
+. Let _digits_ be stem:[W] in base ten, using ASCII digits, with no leading zeros, no sign and no decimal point.
+. Return the concatenation of _digits_, U+002F (/), and "350".
+
+A program that writes C3L scores as text shall produce exactly this output. It shall not add spaces, pad the number with zeros, or use any denominator other than 350.
+
+[[parsing]]
+=== Parsing
+
+To parse a C3L score from a character string _input_:
+
+. If _input_ does not contain exactly one U+002F (/) character, return failure.
+. Let _numerator_ be the part of _input_ before the U+002F (/), and let _denominator_ be the part after it.
+. If _denominator_ is not exactly "350", return failure.
+. If _numerator_ is the empty string, or contains a character that is not an ASCII digit, return failure.
+. If the first character of _numerator_ is U+0030 (0), return failure.
+. If _numerator_ is more than three characters long, return failure.
+. Let _value_ be _numerator_ interpreted as a base-ten integer.
+. If _value_ is greater than 350, return failure.
+. Return _value_.
+
+A parser shall return failure for every character string that this algorithm fails on. It shall not trim whitespace, accept other digits, or repair the input in any other way.
+
+NOTE: The check for a leading U+0030 (0) rejects both "0/350" and numbers with leading zeros such as "0267/350". Because the denominator has to match "350" exactly, "267/5", "267/0350" and "267/350.0" all fail.
+
+[[example-parsing]]
+[example]
+====
+[[table-parsing]]
+.Parsing examples
+[cols="2,1,3",options="header"]
+|===
+| Input | Result | Why
+
+| "267/350" | 267 |
+| "1/350" | 1 |
+| "350/350" | 350 |
+| "0/350" | failure | 0 is not a score
+| "0267/350" | failure | Leading zero
+| "351/350" | failure | Greater than 350
+| "267/100" | failure | Denominator is not 350
+| "267" | failure | No slash
+| "267 / 350" | failure | Spaces
+| "267.0/350" | failure | Decimal point
+|===
+====
+
+[[aggregation]]
+== Aggregation
+
+Several C3L scores for the same thing are combined into one by taking their mean.
+
+To aggregate a list of C3L scores _scores_:
+
+. If _scores_ is empty, return failure.
+. Let _sum_ be the sum of the items in _scores_.
+. Let _count_ be the number of items in _scores_.
+. Return stem:[sum / count], rounded.
+
+[stem]
+++++
+W = lfloor sum / count + 1/2 rfloor
+++++
+
+The result of this algorithm is a C3L score. A program shall not present an aggregate as a C3L score with a fractional part: there is no "273.5/350".
+
+The mean shall be rounded once, after the division. A program should aggregate the original C3L scores, because an aggregate of aggregates can differ from the aggregate of the C3L scores behind them.
+
+[example]
+====
+The mean of 267 and 280 is 273.5, which lands exactly on a half and goes up: the aggregate is 274.
+
+The mean of 70 and 71 is 70.5, so the aggregate is 71. One Poor score and one Fair score aggregate to Fair.
+
+The mean of 267, 300 and 141 is exactly 236.
+====
+
+[[conversion]]
+== Conversion
+
+[[to-reference-scale]]
+=== To a reference scale
+
+To convert a C3L score stem:[W] to a reference scale with maximum stem:[M]:
+
+. If stem:[M] is not greater than 0, return failure.
+. Return stem:[W xx M / 350].
+
+[stem]
+++++
+S = (W xx M) / 350
+++++
+
+where
+
+stem:[W]:: is the C3L score;
+stem:[M]:: is the maximum of the reference scale;
+stem:[S]:: is the value on the reference scale.
+
+The result is a value on the reference scale, not a C3L score, so it can have decimals. The algorithm itself does not round. A program that shows the result with a fixed number of decimals shall round at the last decimal shown, with exact halves going up.
+
+NOTE: stem:[W / 350] is the C3L score normalized to the range 0 to 1. The original proposal calls it stem:[p].
+
+[[from-reference-scale]]
+=== From a reference scale
+
+To convert a value stem:[S] on a reference scale with maximum stem:[M] to a C3L score:
+
+. If stem:[M] is not greater than 0, return failure.
+. If stem:[S] is less than 0 or greater than stem:[M], return failure.
+. Let stem:[W] be stem:[350 xx (S / M)], rounded.
+. If stem:[W] is less than 1, set stem:[W] to 1.
+. Return stem:[W].
+
+[stem]
+++++
+W = max(1, lfloor 350 xx (S / M) + 1/2 rfloor)
+++++
+
+The result is always a C3L score. The floor of 1 in step 4 exists because a reference scale can hold 0 and C3L cannot.
+
+[example]
+====
+7.5 on a 10-point scale is 350 x 0.75 = 262.5, which goes up to 263.
+
+0 stars on a 5-star scale is 350 x 0 = 0, which is raised to 1.
+====
+
+[[common-scales]]
+=== Common reference scales
+
+<<table-scales>> applies the two algorithms above to six common scales. The last column converts a C3L score of 267 and shows two decimals.
+
+[[table-scales]]
+.Common reference scales
+[cols="3,1,3,3,2",options="header"]
+|===
+| Scale | Maximum | From C3L | To C3L, before rounding | 267 is
+
+| 5-star | 5 | W / 70 | 70 x S | 3.81
+| 10-point (IMDb-style) | 10 | W / 35 | 35 x S | 7.63
+| 100-point (Metacritic-style) | 100 | W / 3.5 | 3.5 x S | 76.29
+| Percentage | 100 | W / 3.5, with a percent sign | 3.5 x S | 76.29%
+| 4.0 scale (GPA-style) | 4 | W / 87.5 | 87.5 x S | 3.05
+| 3-star | 3 | 3 x W / 350 | 350 x S / 3 | 2.29
+|===
+
+[[rounded-variants]]
+== Rounded variants
+
+Most sites that show stars show them in fixed steps. This clause defines four common displays. Each takes a C3L score stem:[W] and returns a value on a reference scale.
+
+[[half-stars]]
+=== 5-star with half-stars
+
+To find the half-star value of a C3L score stem:[W]:
+
+. Let _stars_ be stem:[W / 70].
+. Return half of stem:[2 xx stars], rounded.
+
+[stem]
+++++
+h = lfloor 2 xx W / 70 + 1/2 rfloor / 2
+++++
+
+The result is one of 0, 0.5, 1.0 and so on up to 5.0.
+
+NOTE: C3L scores from 1 to 17 have a half-star value of 0. That 0 is a value on the 5-star scale. It is not a C3L score, and converting it back gives 1.
+
+[[quarter-stars]]
+=== 5-star with quarter-stars
+
+This is the StoryGraph-style display: steps of 0.25, a lowest value of 0.25 and a highest value of 5.00.
+
+To find the quarter-star value of a C3L score stem:[W]:
+
+. Let _stars_ be stem:[W / 70].
+. Let _quarters_ be a quarter of stem:[4 xx stars], rounded.
+. If _quarters_ is less than 0.25, set _quarters_ to 0.25.
+. If _quarters_ is greater than 5.00, set _quarters_ to 5.00.
+. Return _quarters_.
+
+NOTE: The clamp in step 3 only changes the result for C3L scores from 1 to 8, which would otherwise come out as 0.00. A C3L score of 9 already reaches 0.25 by rounding. The clamp in step 4 never changes the result, because the highest C3L score, 350, is exactly 5.00.
+
+[[ten-point]]
+=== 10-point with one decimal
+
+To find the one-decimal 10-point value of a C3L score stem:[W]:
+
+. Let _points_ be stem:[W / 35].
+. Return a tenth of stem:[10 xx points], rounded.
+
+[[hundred-point]]
+=== 100-point integer
+
+To find the integer 100-point value of a C3L score stem:[W]:
+
+. Let _points_ be stem:[W / 3.5].
+. Return _points_, rounded.
+
+NOTE: For an integer stem:[W], none of the four variants in this clause ever has to round an exact half. The rule that halves go up only decides results in <<aggregation>> and <<from-reference-scale>>.
+
+[[conformance]]
+== Conformance
+
+This document defines requirements for four kinds of thing.
+
+conforming C3L score:: A value that meets the requirements of <<valid-scores>>.
+conforming C3L string:: A character string for which the parsing algorithm in <<parsing>> does not return failure.
+conforming C3L producer:: A program that writes C3L scores as text. Everything it writes as a C3L score shall be a conforming C3L string, produced as described in <<serializing>>. If it offers input controls, they shall meet the requirements of <<input-methods>>.
+conforming C3L processor:: A program that reads, combines or converts C3L scores. It shall parse as described in <<parsing>>, aggregate as described in <<aggregation>>, and convert as described in <<conversion>> and <<rounded-variants>>, for each of those operations that it supports. It shall round as defined in <<terms-round>> wherever those clauses say "rounded".
+
+A program may implement the algorithms in this document in any way, as long as the results are the same as the results of the algorithms as written.
+
+[appendix,obligation=informative]
+== Worked examples
+
+[[example-267]]
+=== A score of 267
+
+Take a C3L score of 267.
+
+* It is a valid C3L score: an integer from 1 to 350.
+* 267 / 70 is about 3.81, which goes up to 4, so its band is number 4, Good (211 to 280).
+* It serializes as "267/350".
+
+On the common reference scales, to two decimals:
+
+* 5-star: 267 / 70 = 3.81
+* 10-point: 267 / 35 = 7.63
+* 100-point: 267 / 3.5 = 76.29
+* Percentage: 76.29%
+* 4.0 scale: 267 / 87.5 = 3.05
+* 3-star: 3 x 267 / 350 = 2.29
+
+The rounded variants:
+
+* Raw 5-star value: 267 / 70 = 3.8143
+* Half-stars: 2 x the raw value = 7.6286, which rounds to 8, and 8 / 2 = 4.0
+* Quarter-stars: 4 x the raw value = 15.2571, which rounds to 15, and 15 / 4 = 3.75
+* 10-point with one decimal: 267 / 35 = 7.6286, shown as 7.6
+* 100-point integer: 267 / 3.5 = 76.2857, shown as 76
+
+[[example-round-trip]]
+=== Coming back from another scale
+
+Rounded displays lose information, so a round trip does not always return the starting C3L score.
+
+* 7.5 out of 10 converts to 350 x 0.75 = 262.5, which is 263.
+* 267 shows as 3.75 quarter-stars. Converting 3.75 stars back gives 350 x 0.75 = 262.5, which is 263, not 267. Both are Good.
+* 267 shows as 4.0 half-stars. Converting 4 stars back gives 280.
+* 267 shows as 76 out of 100. Converting 76 back gives 266.
+
+[[example-bottom]]
+=== The bottom of the scale
+
+* A C3L score of 5 is 5 / 70 = 0.0714 stars. Rounded to quarter-stars that is 0.00, and the clamp raises it to 0.25. The same happens for every C3L score from 1 to 8.
+* Converting 0.25 stars back gives 350 x 0.05 = 17.5, which is 18.
+* Converting 0 on any reference scale gives 1, never 0.
+
+[[example-aggregates]]
+=== Aggregates on a half
+
+* 267 and 280: mean 273.5, aggregate 274.
+* 1 and 2: mean 1.5, aggregate 2.
+* 262 and 263: mean 262.5, aggregate 263.
+* 1 and 350: mean 175.5, aggregate 176.
+
+[appendix,obligation=informative]
+== The quiz
+
+The original proposal offers five questions to help a rater settle on a C3L score:
+
+. Story development. Did the plot unfold gracefully or trip over itself?
+. Character depth. Were they cardboard cutouts or oddly relatable human beings?
+. Pacing. Was it a sprint, a marathon, or a belly-crawl over glass?
+. Originality. Did this break new ground, or was it a pile of tropes?
+. Overall enjoyment. Would you repeat it voluntarily or under duress?
+
+The questions have no point weights, and no calculation turns the answers into a C3L score. They are there to make the rater think. The C3L score is still whatever the rater says it is.
+
+[bibliography]
+== Bibliography
+
+* [[[proposal,WPTK 350]]], _The 350-Star Rating System_, https://wptk.org/350.html
