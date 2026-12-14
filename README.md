@@ -97,14 +97,15 @@ to print them.
 
 ## Building locally
 
-Tests (Python 3.11 or later):
+Tests (Python 3.11 or later). They need only pytest, and they check every number in every
+document against the reference implementation:
 
 ```sh
 pip install pytest
 python -m pytest
 ```
 
-Spec:
+The Bikeshed spec and the site index:
 
 ```sh
 pip install bikeshed
@@ -113,15 +114,15 @@ mkdir -p _site/spec && cp -r site/. _site/
 bikeshed --die-on=warning spec spec/c3l.bs _site/spec/index.html
 ```
 
-That writes the whole site to `_site/`: the index page from `site/` at the root and the spec under
-`spec/`. Serve `_site/` over HTTP to see it with its fonts and styles. On Windows, set
-`PYTHONUTF8=1` first.
+Each other version has a README in its own folder with its build command, and a script in
+`scripts/` that builds it into `_site/`. The `spec` and `formal` jobs in
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) are the full recipe: they install each
+tool, run every build and publish `_site/` to GitHub Pages on each push to `main`. On Windows, set
+`PYTHONUTF8=1` before running Bikeshed.
 
-Every computed number in `spec/c3l.bs` is wrapped in `<span data-check="...">`, and
-`tests/test_spec_numbers.py` evaluates each one against the implementation. If you change a number
-in the spec, change or add its check.
+To add a version, add it to `site/versions.json` and run `python scripts/build_index.py`, which
+rewrites the index page and the table above.
 
-CI runs the tests, builds the spec and publishes it to GitHub Pages on every push to `main`.
 Workflow actions are pinned in `.github/workflows/actions.lock`; after editing a workflow, run
 `gh actions-lock` (from the [gh-actions-lock](https://github.com/github/gh-actions-lock) extension).
 

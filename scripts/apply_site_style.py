@@ -30,8 +30,10 @@ def link_stylesheet(html: str, depth: int) -> str:
 
 
 def clean_ecmarkup(html: str) -> str:
-    # <h1 class="version">Draft / December 14, 2026</h1>
-    return re.sub(r'<h1 class="version"[^>]*>.*?</h1>\s*', "", html, flags=re.S)
+    # <h1 class=version>Draft / December 14, 2026</h1> (attribute quotes are optional)
+    html = re.sub(r'<h1 class="?version"?[^>]*>.*?</h1>\s*', "", html, flags=re.S)
+    # The print stylesheet puts an Ecma International copyright line in the page margins.
+    return re.sub(r"content:'© Ecma International \d{4}'", "content:''", html)
 
 
 def clean_respec(html: str) -> str:
