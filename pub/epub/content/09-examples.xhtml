@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Worked examples</title>
+  </head>
+  <body>
+    <section epub:type="chapter" id="examples">
+      <h1>Worked examples</h1>
+      <p><em>This section is non-normative.</em></p>
+      <section id="example-267">
+        <h2>A score of 267</h2>
+        <p>Take a score of 267.</p>
+        <ul>
+          <li>It is a valid score: an integer from 1 to 350.</li>
+          <li>267 ÷ 70 is about 3.81, which goes up to 4, so its band is number 4, <span data-check="band(267)">Good</span> (<span data-check="band_range('Good')[0]">211</span> to <span data-check="band_range('Good')[1]">280</span>).</li>
+          <li>It serializes as <code>{{serialize(267)}}</code>.</li>
+        </ul>
+        <p>On the common reference scales, to two decimals:</p>
+        <ul>
+          <li>5-star: 267 ÷ 70 = <span data-check="to_fixed(to_scale(267, 5), 2)">3.81</span></li>
+          <li>10-point: 267 ÷ 35 = <span data-check="to_fixed(to_scale(267, 10), 2)">7.63</span></li>
+          <li>100-point: 267 ÷ 3.5 = <span data-check="to_fixed(to_scale(267, 100), 2)">76.29</span></li>
+          <li>Percentage: <span data-check="to_fixed(to_scale(267, 100), 2)">76.29</span>%</li>
+          <li>4.0 scale: 267 ÷ 87.5 = <span data-check="to_fixed(to_scale(267, 4), 2)">3.05</span></li>
+          <li>3-star: 3 × 267 ÷ 350 = <span data-check="to_fixed(to_scale(267, 3), 2)">2.29</span></li>
+        </ul>
+        <p>The rounded variants:</p>
+        <ul>
+          <li>Raw 5-star value: 267 ÷ 70 ≈ <span data-check="to_fixed(to_scale(267, 5), 4)">3.8143</span></li>
+          <li>Half-stars: 2 × the raw value ≈ <span data-check="to_fixed(to_scale(267, 5) * 2, 4)">7.6286</span>, which rounds to <span data-check="round_half_up(to_scale(267, 5) * 2)">8</span>, and 8 ÷ 2 = <span data-check="to_fixed(half_stars(267), 1)">4.0</span></li>
+          <li>Quarter-stars: 4 × the raw value ≈ <span data-check="to_fixed(to_scale(267, 5) * 4, 4)">15.2571</span>, which rounds to <span data-check="round_half_up(to_scale(267, 5) * 4)">15</span>, and 15 ÷ 4 = <span data-check="to_fixed(quarter_stars(267), 2)">3.75</span></li>
+          <li>10-point with one decimal: 267 ÷ 35 ≈ <span data-check="to_fixed(to_scale(267, 10), 4)">7.6286</span>, shown as <span data-check="to_fixed(ten_point(267), 1)">7.6</span></li>
+          <li>100-point integer: 267 ÷ 3.5 ≈ <span data-check="to_fixed(to_scale(267, 100), 4)">76.2857</span>, shown as <span data-check="hundred_point(267)">76</span></li>
+        </ul>
+      </section>
+      <section id="example-round-trip">
+        <h2>Coming back from another scale</h2>
+        <p>Rounded displays lose information, so a round trip does not always return the starting score.</p>
+        <ul>
+          <li>7.5 out of 10 converts to 350 × 0.75 = 262.5, which is <span data-check="from_scale('7.5', 10)">263</span>.</li>
+          <li>267 shows as <span data-check="to_fixed(quarter_stars(267), 2)">3.75</span> quarter-stars. Converting 3.75 stars back gives 350 × 0.75 = 262.5, which is <span data-check="from_scale(quarter_stars(267), 5)">263</span>, not 267. Both are <span data-check="band(from_scale(quarter_stars(267), 5))">Good</span>.</li>
+          <li>71 is <span data-check="band(71)">Fair</span> and shows as <span data-check="to_fixed(quarter_stars(71), 2)">1.00</span> quarter-stars. Converting 1 star back gives <span data-check="from_scale(quarter_stars(71), 5)">70</span>, which is <span data-check="band(from_scale(quarter_stars(71), 5))">Poor</span>. A quarter-star round trip lowers the band for <span data-check="len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])">32</span> of the 350 scores; see <a href="08-rounded-variants.xhtml#quarter-stars">5-star with quarter-stars</a>.</li>
+          <li>267 shows as <span data-check="to_fixed(half_stars(267), 1)">4.0</span> half-stars. Converting 4 stars back gives <span data-check="from_scale(half_stars(267), 5)">280</span>.</li>
+          <li>267 shows as <span data-check="hundred_point(267)">76</span> out of 100. Converting 76 back gives <span data-check="from_scale(hundred_point(267), 100)">266</span>.</li>
+        </ul>
+      </section>
+      <section id="example-bottom">
+        <h2>The bottom of the scale</h2>
+        <ul>
+          <li>A score of 5 is 5 ÷ 70 ≈ <span data-check="to_fixed(to_scale(5, 5), 4)">0.0714</span> stars. Rounded to quarter-stars that is 0.00, and the clamp raises it to <span data-check="to_fixed(quarter_stars(5), 2)">0.25</span>. The same happens for every score from 1 to 8.</li>
+          <li>Converting 0.25 stars back gives 350 × 0.05 = 17.5, which is <span data-check="from_scale('0.25', 5)">18</span>.</li>
+          <li>Converting 0 on any reference scale gives <span data-check="from_scale(0, 100)">1</span>, never 0.</li>
+        </ul>
+      </section>
+      <section id="example-aggregates">
+        <h2>Aggregates on a half</h2>
+        <ul>
+          <li>267 and 280: mean 273.5, aggregate <span data-check="aggregate([267, 280])">274</span>.</li>
+          <li>1 and 2: mean 1.5, aggregate <span data-check="aggregate([1, 2])">2</span>.</li>
+          <li>262 and 263: mean 262.5, aggregate <span data-check="aggregate([262, 263])">263</span>.</li>
+          <li>1 and 350: mean 175.5, aggregate <span data-check="aggregate([1, 350])">176</span>.</li>
+        </ul>
+      </section>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE c3l SYSTEM "c3l.dtd">
+<c3l>
+<title>C3L: The 350-Star Rating System</title>
+<author>WPTK</author>
+<abstract><p>C3L is a rating scale with 350 points. This document defines the valid scores and the five bands they fall in, a text serialization ("267/350") and its parser, how several scores are aggregated, and how a score is converted to and from 5-star, 10-point, 100-point and other scales.</p></abstract>
+<sec id="intro">
+  <title>Introduction</title>
+  <p><em>This section is non-normative.</em></p>
+  <p>The usual rating scales have 3, 5, 10 or 100 points. Each one pushes a rater into a few fixed categories. C3L has 350 points. It was first described in "The 350-Star Rating System" (wptk.org/350.html), and this document is the precise version of that page: what counts as a score, how to write one down, and how to turn one into the scales that everyone else uses.</p>
+  <sub id="why-350">
+    <title>Why 350 points</title>
+    <p>The original proposal gives four reasons:</p>
+    <ul>
+      <li><em>Psychological effect.</em> An unusual number breaks the habits that come with familiar scales, so the rater has to think about the rating.</li>
+      <li><em>Enhanced granularity.</em> With 350 discrete points a rater can express small differences. Or just be difficult.</li>
+      <li><em>Comparative depth.</em> Closely rated items can be told apart, which reduces clustering.</li>
+      <li><em>Entertainment value.</em> Somebody has to explain the difference between a 78-star rating and a 103-star rating.</li>
+    </ul>
+  </sub>
+  <sub id="name">
+    <title>The name</title>
+    <p>350 in Roman numerals is CCCL: three Cs and an L. "C3L" is short for that. The scale is also called the 350-star rating system.</p>
+  </sub>
+  <sub id="disclaimer">
+    <title>Disclaimer</title>
+    <p>The original proposal closes by describing itself as having "absolutely no backing for it" and "no academic standing outside of unrelated degrees", from "someone who likes books but hates stars". This document keeps that standing. It is exact about the arithmetic and makes no claim that 350 points measure anything better than 5 do.</p>
+  </sub>
+</sec>
+<sec id="terminology">
+  <title>Terminology</title>
+  <p>A <em>C3L score</em> (or just <em>score</em>) is an integer from 1 to 350, both inclusive. The section <xref idref="valid-scores"> states the requirements.</p>
+  <p>A <em>band</em> is one of the five named ranges of scores defined in <xref idref="bands">.</p>
+  <p>A <em>rater</em> is the person or program that assigns a score to something.</p>
+  <p>A <em>reference scale</em> is any other rating scale that runs from 0 to a maximum greater than 0. The maximum is called M, and a value on the scale is called S. The 5-star scale is a reference scale with a maximum of 5. A value on a reference scale is not a C3L score: it can be 0 and it can have decimals.</p>
+  <p>To <em>round</em> a number x is to take the largest integer that is less than or equal to x + 0.5. Exact halves go up: 262.5 rounds to <chk expr="round_half_up('262.5')">263</chk>, and 2.5 rounds to <chk expr="round_half_up('2.5')">3</chk>. Every use of "round" in this document has this meaning.</p>
+  <note>Many programming languages round exact halves to the nearest even integer by default, which turns 262.5 into 262. That is not rounding as defined here.</note>
+  <p>The terms string, code point, ASCII digit and list are used as defined in the WHATWG Infra Standard. The key words MUST, MUST NOT, SHOULD and MAY in the normative sections of this document are to be interpreted as described in RFC 2119 and RFC 8174 when, and only when, they appear in all capitals. Sections marked non-normative, notes and examples contain no requirements.</p>
+</sec>
+<sec id="scores-and-bands">
+  <title>Scores and bands</title>
+  <sub id="valid-scores">
+    <title>Valid scores</title>
+    <p>A C3L score MUST be an integer. It MUST NOT be less than 1 and MUST NOT be greater than 350.</p>
+    <p>0 is not a score. There is no way to give something no stars.</p>
+    <p>A score MUST NOT have a fractional part. Any calculation defined in this document that produces a score, including aggregation (<xref idref="aggregation">) and conversion from a reference scale (<xref idref="from-reference-scale">), rounds its result to an integer.</p>
+  </sub>
+  <sub id="bands">
+    <title>Bands</title>
+    <p>Each score falls in exactly one of five bands. Each band covers 70 scores.</p>
+    <table id="band-table">
+      <caption>The five bands</caption>
+      <hrow><hcell>Number</hcell><hcell>Band</hcell><hcell>Lowest score</hcell><hcell>Highest score</hcell><hcell>Description (non-normative)</hcell></hrow>
+      <row><cell>1</cell><cell>Poor</cell><cell><chk expr="band_range('Poor')[0]">1</chk></cell><cell><chk expr="band_range('Poor')[1]">70</chk></cell><cell>Significant flaws, low satisfaction, font hurt brain, possibly made you question life choices.</cell></row>
+      <row><cell>2</cell><cell>Fair</cell><cell><chk expr="band_range('Fair')[0]">71</chk></cell><cell><chk expr="band_range('Fair')[1]">140</chk></cell><cell>Below average, full of errors, yet still weirdly charming, like a movie so bad it's good.</cell></row>
+      <row><cell>3</cell><cell>Average</cell><cell><chk expr="band_range('Average')[0]">141</chk></cell><cell><chk expr="band_range('Average')[1]">210</chk></cell><cell>Meets basic expectations, neutral satisfaction, the oatmeal of ratings: filling but forgettable.</cell></row>
+      <row><cell>4</cell><cell>Good</cell><cell><chk expr="band_range('Good')[0]">211</chk></cell><cell><chk expr="band_range('Good')[1]">280</chk></cell><cell>Exceeds expectations, genuinely enjoyable, would probably recommend but might not remember it exists.</cell></row>
+      <row><cell>5</cell><cell>Excellent</cell><cell><chk expr="band_range('Excellent')[0]">281</chk></cell><cell><chk expr="band_range('Excellent')[1]">350</chk></cell><cell>Superior quality, outstanding performance, made you feel like you discovered gravity or invented your own complex rating system.</cell></row>
+    </table>
+    <p>The band names and their ranges are normative. The descriptions come from the original proposal and are guidance for raters only.</p>
+  </sub>
+  <sub id="finding-the-band">
+    <title>Finding the band</title>
+    <algo id="algo-band">
+      <lead>To <em>find the band</em> of a score W:</lead>
+      <step>Let n be W &divide; 70, rounded up to the nearest integer.</step>
+      <step>Return the band whose number in the band table is n.</step>
+    </algo>
+    <example id="example-band-boundaries">
+      <p>70 &divide; 70 is exactly 1, so 70 is <chk expr="band(70)">Poor</chk>. 71 &divide; 70 is a little more than 1 and goes up to 2, so 71 is <chk expr="band(71)">Fair</chk>. In the same way 140 is <chk expr="band(140)">Fair</chk> and 141 is <chk expr="band(141)">Average</chk>, 210 is <chk expr="band(210)">Average</chk> and 211 is <chk expr="band(211)">Good</chk>, and 280 is <chk expr="band(280)">Good</chk> and 281 is <chk expr="band(281)">Excellent</chk>.</p>
+    </example>
+  </sub>
+</sec>
+<sec id="entering">
+  <title>Entering a score</title>
+  <sub id="input-methods">
+    <title>Input methods</title>
+    <p>A rater can enter a score in three ways:</p>
+    <dl>
+      <dt>Number input</dt>
+      <dd>The rater types the score as a number.</dd>
+      <dt>Slider</dt>
+      <dd>The rater drags a control along a track that runs from 1 to 350.</dd>
+      <dt>Incremental selector</dt>
+      <dd>The rater moves the score up or down in fixed steps, for example with plus and minus buttons.</dd>
+    </dl>
+    <p>Whichever method is used, the value that an input control hands on MUST be a C3L score as defined in <xref idref="valid-scores">. In particular:</p>
+    <ul>
+      <li>A number input MUST NOT accept 0, a number greater than 350, a negative number, or a number with a fractional part. It MUST NOT quietly change such an entry into a valid score; the rater has to correct it.</li>
+      <li>A slider MUST have a lowest position of 1, a highest position of 350, and a step of 1.</li>
+      <li>An incremental selector MUST move in whole-number steps, MUST NOT go below 1 and MUST NOT go above 350.</li>
+    </ul>
+    <p>An input control SHOULD show the band of the current score, and MAY show the five bands as labeled segments of the track.</p>
+  </sub>
+  <sub id="quiz">
+    <title>The quiz</title>
+    <p><em>This section is non-normative.</em></p>
+    <p>The original proposal offers five questions to help a rater settle on a score:</p>
+    <ol>
+      <li><em>Story development.</em> Did the plot unfold gracefully or trip over itself?</li>
+      <li><em>Character depth.</em> Were they cardboard cutouts or oddly relatable human beings?</li>
+      <li><em>Pacing.</em> Was it a sprint, a marathon, or a belly-crawl over glass?</li>
+      <li><em>Originality.</em> Did this break new ground, or was it a pile of tropes?</li>
+      <li><em>Overall enjoyment.</em> Would you repeat it voluntarily or under duress?</li>
+    </ol>
+    <p>The questions have no point weights, and no calculation turns the answers into a score. They are there to make the rater think. The score is still whatever the rater says it is.</p>
+  </sub>
+</sec>
+<sec id="serialization">
+  <title>Serialization</title>
+  <p>A C3L score is written as text in the form <code>267/350</code>: the score, a slash, and 350.</p>
+  <sub id="serializing">
+    <title>Serializing</title>
+    <algo id="algo-serialize">
+      <lead>To <em>serialize a C3L score</em> W:</lead>
+      <step>Let digits be W in base ten, using ASCII digits, with no leading zeros, no sign and no decimal point.</step>
+      <step>Return the concatenation of digits, U+002F (/), and <code>350</code>.</step>
+    </algo>
+    <p>A program that writes C3L scores as text MUST produce exactly this output. It MUST NOT add spaces, pad the number with zeros, or use any denominator other than 350.</p>
+  </sub>
+  <sub id="parsing">
+    <title>Parsing</title>
+    <algo id="algo-parse">
+      <lead>To <em>parse a C3L score</em> from a string input:</lead>
+      <step>If input does not contain exactly one U+002F (/) code point, return failure.</step>
+      <step>Let numerator be the part of input before the U+002F (/), and let denominator be the part after it.</step>
+      <step>If denominator is not exactly <code>350</code>, return failure.</step>
+      <step>If numerator is the empty string, or contains a code point that is not an ASCII digit, return failure.</step>
+      <step>If the first code point of numerator is U+0030 (0), return failure.</step>
+      <step>If numerator is more than three code points long, return failure.</step>
+      <step>Let value be numerator interpreted as a base-ten integer.</step>
+      <step>If value is greater than 350, return failure.</step>
+      <step>Return value.</step>
+    </algo>
+    <p>A parser MUST return failure for every string that this algorithm fails on. It MUST NOT trim whitespace, accept other digits, or repair the input in any other way.</p>
+    <note>The check for a leading U+0030 (0) rejects both <code>0/350</code> and numbers with leading zeros such as <code>0267/350</code>. Because the denominator has to match <code>350</code> exactly, <code>267/5</code>, <code>267/0350</code> and <code>267/350.0</code> all fail.</note>
+    <example id="example-parsing">
+      <table id="parsing-table">
+        <caption>Parsing examples</caption>
+        <hrow><hcell>Input</hcell><hcell>Result</hcell><hcell>Why</hcell></hrow>
+        <row><cell><code>267/350</code></cell><cell><chk expr="parse('267/350')">267</chk></cell><cell></cell></row>
+        <row><cell><code>1/350</code></cell><cell><chk expr="parse('1/350')">1</chk></cell><cell></cell></row>
+        <row><cell><code>350/350</code></cell><cell><chk expr="parse('350/350')">350</chk></cell><cell></cell></row>
+        <row><cell><code>0/350</code></cell><cell><chk expr="parse_result('0/350')">failure</chk></cell><cell>0 is not a score</cell></row>
+        <row><cell><code>0267/350</code></cell><cell><chk expr="parse_result('0267/350')">failure</chk></cell><cell>Leading zero</cell></row>
+        <row><cell><code>351/350</code></cell><cell><chk expr="parse_result('351/350')">failure</chk></cell><cell>Greater than 350</cell></row>
+        <row><cell><code>267/100</code></cell><cell><chk expr="parse_result('267/100')">failure</chk></cell><cell>Denominator is not 350</cell></row>
+        <row><cell><code>267</code></cell><cell><chk expr="parse_result('267')">failure</chk></cell><cell>No slash</cell></row>
+        <row><cell><code>267 / 350</code></cell><cell><chk expr="parse_result('267 / 350')">failure</chk></cell><cell>Spaces</cell></row>
+        <row><cell><code>267.0/350</code></cell><cell><chk expr="parse_result('267.0/350')">failure</chk></cell><cell>Decimal point</cell></row>
+      </table>
+    </example>
+  </sub>
+  <sub id="grammar">
+    <title>Grammar</title>
+    <p><em>This section is non-normative.</em></p>
+    <p>The grammar below, in the ABNF of RFC 5234, describes the same strings as the parsing algorithm. It matches exactly the <chk expr="MAX_SCORE">350</chk> strings from <code>1/350</code> to <code>350/350</code>, and no other string. It uses only numeric character values, so letter case plays no part. DIGIT is the core rule of RFC 5234 appendix B.1: <code>%x30-39</code>.</p>
+    <codeblock id="abnf-c3l">
+; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; Matches exactly the 350 strings "1/350" through "350/350".
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39
+</codeblock>
+    <p>If the grammar and the algorithm ever disagree, the algorithm is the definition. A standalone copy of the grammar is <code>grammar/c3l.abnf</code> in the repository, and a test checks that it is identical to the block above.</p>
+  </sub>
+</sec>
+<sec id="aggregation">
+  <title>Aggregation</title>
+  <p>Several scores for the same thing are combined into one by taking their mean.</p>
+  <algo id="algo-aggregate">
+    <lead>To <em>aggregate</em> a list of scores:</lead>
+    <step>If the list is empty, return failure.</step>
+    <step>Let sum be the sum of the items in the list.</step>
+    <step>Let count be the number of items in the list.</step>
+    <step>Return sum &divide; count, rounded.</step>
+  </algo>
+  <p>The result of this algorithm is a C3L score. A program MUST NOT present an aggregate as a C3L score with a fractional part: there is no <code>273.5/350</code>.</p>
+  <p>The mean MUST be rounded once, after the division. A program SHOULD aggregate the original scores, because an aggregate of aggregates can differ from the aggregate of the scores behind them.</p>
+  <example id="example-aggregation">
+    <p>The mean of 267 and 280 is 273.5, which lands exactly on a half and goes up: the aggregate is <chk expr="aggregate([267, 280])">274</chk>.</p>
+    <p>The mean of 70 and 71 is 70.5, so the aggregate is <chk expr="aggregate([70, 71])">71</chk>. One <chk expr="band(70)">Poor</chk> score and one <chk expr="band(71)">Fair</chk> score aggregate to <chk expr="band(aggregate([70, 71]))">Fair</chk>.</p>
+    <p>The mean of 267, 300 and 141 is exactly <chk expr="aggregate([267, 300, 141])">236</chk>.</p>
+  </example>
+</sec>
+<sec id="conversion">
+  <title>Conversion</title>
+  <sub id="to-reference-scale">
+    <title>To a reference scale</title>
+    <algo id="algo-to-scale">
+      <lead>To <em>convert to a reference scale</em> a score W, given the scale's maximum M:</lead>
+      <step>If M is not greater than 0, return failure.</step>
+      <step>Return W &times; M &divide; 350.</step>
+    </algo>
+    <p>The result is a value on the reference scale, not a C3L score, so it can have decimals. The algorithm itself does not round. A program that shows the result with a fixed number of decimals MUST round at the last decimal shown, with exact halves going up.</p>
+    <note>W &divide; 350 is the score normalized to the range 0 to 1. The original proposal calls it p.</note>
+  </sub>
+  <sub id="from-reference-scale">
+    <title>From a reference scale</title>
+    <algo id="algo-from-scale">
+      <lead>To <em>convert from a reference scale</em> a value S, given the scale's maximum M:</lead>
+      <step>If M is not greater than 0, return failure.</step>
+      <step>If S is less than 0 or greater than M, return failure.</step>
+      <step>Let W be 350 &times; (S &divide; M), rounded.</step>
+      <step>If W is less than 1, set W to 1.</step>
+      <step>Return W.</step>
+    </algo>
+    <p>The result is always a C3L score. The floor of 1 in step 4 exists because a reference scale can hold 0 and C3L cannot.</p>
+    <example id="example-from">
+      <p>7.5 on a 10-point scale is 350 &times; 0.75 = 262.5, which goes up to <chk expr="from_scale('7.5', 10)">263</chk>.</p>
+      <p>0 stars on a 5-star scale is 350 &times; 0 = 0, which is raised to <chk expr="from_scale(0, 5)">1</chk>.</p>
+    </example>
+  </sub>
+  <sub id="common-scales">
+    <title>Common reference scales</title>
+    <p>The table below applies the two algorithms above to six common scales. The last column converts a score of 267 and shows two decimals.</p>
+    <table id="scale-table">
+      <caption>Common reference scales</caption>
+      <hrow><hcell>Scale</hcell><hcell>M</hcell><hcell>From C3L</hcell><hcell>To C3L, before rounding</hcell><hcell>267 is</hcell></hrow>
+      <row><cell>5-star</cell><cell>5</cell><cell>W &divide; 70</cell><cell>70 &times; S</cell><cell><chk expr="to_fixed(to_scale(267, 5), 2)">3.81</chk></cell></row>
+      <row><cell>10-point (IMDb-style)</cell><cell>10</cell><cell>W &divide; 35</cell><cell>35 &times; S</cell><cell><chk expr="to_fixed(to_scale(267, 10), 2)">7.63</chk></cell></row>
+      <row><cell>100-point (Metacritic-style)</cell><cell>100</cell><cell>W &divide; 3.5</cell><cell>3.5 &times; S</cell><cell><chk expr="to_fixed(to_scale(267, 100), 2)">76.29</chk></cell></row>
+      <row><cell>Percentage</cell><cell>100</cell><cell>W &divide; 3.5, with a percent sign</cell><cell>3.5 &times; S</cell><cell><chk expr="to_fixed(to_scale(267, 100), 2)">76.29</chk>%</cell></row>
+      <row><cell>4.0 scale (GPA-style)</cell><cell>4</cell><cell>W &divide; 87.5</cell><cell>87.5 &times; S</cell><cell><chk expr="to_fixed(to_scale(267, 4), 2)">3.05</chk></cell></row>
+      <row><cell>3-star</cell><cell>3</cell><cell>3 &times; W &divide; 350</cell><cell>350 &times; S &divide; 3</cell><cell><chk expr="to_fixed(to_scale(267, 3), 2)">2.29</chk></cell></row>
+    </table>
+  </sub>
+</sec>
+<sec id="rounded-variants">
+  <title>Rounded variants</title>
+  <p>Most sites that show stars show them in fixed steps. This section defines four common displays. Each takes a score W and returns a value on a reference scale.</p>
+  <sub id="half-stars">
+    <title>5-star with half-stars</title>
+    <algo id="algo-half">
+      <lead>To find the <em>half-star value</em> of a score W:</lead>
+      <step>Let stars be W &divide; 70.</step>
+      <step>Return (stars &times; 2, rounded) &divide; 2.</step>
+    </algo>
+    <p>The result is one of 0, 0.5, 1.0 and so on up to 5.0.</p>
+    <note>Scores from 1 to <chk expr="max(w for w in range(1, 351) if half_stars(w) == 0)">17</chk> have a half-star value of 0. That 0 is a value on the 5-star scale. It is not a C3L score, and converting it back gives <chk expr="from_scale(0, 5)">1</chk>.</note>
+  </sub>
+  <sub id="quarter-stars">
+    <title>5-star with quarter-stars</title>
+    <p>This is the StoryGraph-style display: steps of 0.25, a lowest value of 0.25 and a highest value of 5.00.</p>
+    <algo id="algo-quarter">
+      <lead>To find the <em>quarter-star value</em> of a score W:</lead>
+      <step>Let stars be W &divide; 70.</step>
+      <step>Let quarters be (stars &times; 4, rounded) &divide; 4.</step>
+      <step>If quarters is less than 0.25, set quarters to 0.25.</step>
+      <step>If quarters is greater than 5.00, set quarters to 5.00.</step>
+      <step>Return quarters.</step>
+    </algo>
+    <note>The clamp in step 3 only changes the result for scores from <chk expr="min(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0)">1</chk> to <chk expr="max(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0)">8</chk>, which would otherwise come out as 0.00. A score of 9 already reaches <chk expr="to_fixed(quarter_stars(9), 2)">0.25</chk> by rounding. The clamp in step 4 never changes the result, because the highest score, 350, is exactly <chk expr="to_fixed(quarter_stars(350), 2)">5.00</chk>.</note>
+    <note>Converting a quarter-star value back with the conversion from a reference scale does not always give a score in the starting band. Of the 350 scores, <chk expr="len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])">32</chk> come back one band lower: <chk expr="min(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))">71</chk> to <chk expr="max(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))">78</chk>, <chk expr="min(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))">141</chk> to <chk expr="max(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))">148</chk>, <chk expr="min(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))">211</chk> to <chk expr="max(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))">218</chk> and <chk expr="min(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))">281</chk> to <chk expr="max(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))">288</chk>. These are the first eight scores of the Fair, Average, Good and Excellent bands. No score comes back in a higher band, and none moves by more than one band. A program that needs the band has to keep the score itself, not a rounded display of it.</note>
+  </sub>
+  <sub id="ten-point">
+    <title>10-point with one decimal</title>
+    <algo id="algo-ten">
+      <lead>To find the <em>one-decimal 10-point value</em> of a score W:</lead>
+      <step>Let points be W &divide; 35.</step>
+      <step>Return (points &times; 10, rounded) &divide; 10.</step>
+    </algo>
+  </sub>
+  <sub id="hundred-point">
+    <title>100-point integer</title>
+    <algo id="algo-hundred">
+      <lead>To find the <em>integer 100-point value</em> of a score W:</lead>
+      <step>Let points be W &divide; 3.5.</step>
+      <step>Return points, rounded.</step>
+    </algo>
+    <note>For an integer W, none of the four variants in this section ever has to round an exact half. The rule that halves go up only decides results in <xref idref="aggregation"> and <xref idref="from-reference-scale">.</note>
+  </sub>
+</sec>
+<sec id="examples">
+  <title>Worked examples</title>
+  <p><em>This section is non-normative.</em></p>
+  <sub id="example-267">
+    <title>A score of 267</title>
+    <p>Take a score of 267.</p>
+    <ul>
+      <li>It is a valid score: an integer from 1 to 350.</li>
+      <li>267 &divide; 70 is about 3.81, which goes up to 4, so its band is number 4, <chk expr="band(267)">Good</chk> (<chk expr="band_range('Good')[0]">211</chk> to <chk expr="band_range('Good')[1]">280</chk>).</li>
+      <li>It serializes as <code>{{serialize(267)}}</code>.</li>
+    </ul>
+    <p>On the common reference scales, to two decimals:</p>
+    <ul>
+      <li>5-star: 267 &divide; 70 = <chk expr="to_fixed(to_scale(267, 5), 2)">3.81</chk></li>
+      <li>10-point: 267 &divide; 35 = <chk expr="to_fixed(to_scale(267, 10), 2)">7.63</chk></li>
+      <li>100-point: 267 &divide; 3.5 = <chk expr="to_fixed(to_scale(267, 100), 2)">76.29</chk></li>
+      <li>Percentage: <chk expr="to_fixed(to_scale(267, 100), 2)">76.29</chk>%</li>
+      <li>4.0 scale: 267 &divide; 87.5 = <chk expr="to_fixed(to_scale(267, 4), 2)">3.05</chk></li>
+      <li>3-star: 3 &times; 267 &divide; 350 = <chk expr="to_fixed(to_scale(267, 3), 2)">2.29</chk></li>
+    </ul>
+    <p>The rounded variants:</p>
+    <ul>
+      <li>Raw 5-star value: 267 &divide; 70 &asymp; <chk expr="to_fixed(to_scale(267, 5), 4)">3.8143</chk></li>
+      <li>Half-stars: 2 &times; the raw value &asymp; <chk expr="to_fixed(to_scale(267, 5) * 2, 4)">7.6286</chk>, which rounds to <chk expr="round_half_up(to_scale(267, 5) * 2)">8</chk>, and 8 &divide; 2 = <chk expr="to_fixed(half_stars(267), 1)">4.0</chk></li>
+      <li>Quarter-stars: 4 &times; the raw value &asymp; <chk expr="to_fixed(to_scale(267, 5) * 4, 4)">15.2571</chk>, which rounds to <chk expr="round_half_up(to_scale(267, 5) * 4)">15</chk>, and 15 &divide; 4 = <chk expr="to_fixed(quarter_stars(267), 2)">3.75</chk></li>
+      <li>10-point with one decimal: 267 &divide; 35 &asymp; <chk expr="to_fixed(to_scale(267, 10), 4)">7.6286</chk>, shown as <chk expr="to_fixed(ten_point(267), 1)">7.6</chk></li>
+      <li>100-point integer: 267 &divide; 3.5 &asymp; <chk expr="to_fixed(to_scale(267, 100), 4)">76.2857</chk>, shown as <chk expr="hundred_point(267)">76</chk></li>
+    </ul>
+  </sub>
+  <sub id="example-round-trip">
+    <title>Coming back from another scale</title>
+    <p>Rounded displays lose information, so a round trip does not always return the starting score.</p>
+    <ul>
+      <li>7.5 out of 10 converts to 350 &times; 0.75 = 262.5, which is <chk expr="from_scale('7.5', 10)">263</chk>.</li>
+      <li>267 shows as <chk expr="to_fixed(quarter_stars(267), 2)">3.75</chk> quarter-stars. Converting 3.75 stars back gives 350 &times; 0.75 = 262.5, which is <chk expr="from_scale(quarter_stars(267), 5)">263</chk>, not 267. Both are <chk expr="band(from_scale(quarter_stars(267), 5))">Good</chk>.</li>
+      <li>71 is <chk expr="band(71)">Fair</chk> and shows as <chk expr="to_fixed(quarter_stars(71), 2)">1.00</chk> quarter-stars. Converting 1 star back gives <chk expr="from_scale(quarter_stars(71), 5)">70</chk>, which is <chk expr="band(from_scale(quarter_stars(71), 5))">Poor</chk>. A quarter-star round trip lowers the band for <chk expr="len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])">32</chk> of the 350 scores; see <xref idref="quarter-stars">.</li>
+      <li>267 shows as <chk expr="to_fixed(half_stars(267), 1)">4.0</chk> half-stars. Converting 4 stars back gives <chk expr="from_scale(half_stars(267), 5)">280</chk>.</li>
+      <li>267 shows as <chk expr="hundred_point(267)">76</chk> out of 100. Converting 76 back gives <chk expr="from_scale(hundred_point(267), 100)">266</chk>.</li>
+    </ul>
+  </sub>
+  <sub id="example-bottom">
+    <title>The bottom of the scale</title>
+    <ul>
+      <li>A score of 5 is 5 &divide; 70 &asymp; <chk expr="to_fixed(to_scale(5, 5), 4)">0.0714</chk> stars. Rounded to quarter-stars that is 0.00, and the clamp raises it to <chk expr="to_fixed(quarter_stars(5), 2)">0.25</chk>. The same happens for every score from 1 to 8.</li>
+      <li>Converting 0.25 stars back gives 350 &times; 0.05 = 17.5, which is <chk expr="from_scale('0.25', 5)">18</chk>.</li>
+      <li>Converting 0 on any reference scale gives <chk expr="from_scale(0, 100)">1</chk>, never 0.</li>
+    </ul>
+  </sub>
+  <sub id="example-aggregates">
+    <title>Aggregates on a half</title>
+    <ul>
+      <li>267 and 280: mean 273.5, aggregate <chk expr="aggregate([267, 280])">274</chk>.</li>
+      <li>1 and 2: mean 1.5, aggregate <chk expr="aggregate([1, 2])">2</chk>.</li>
+      <li>262 and 263: mean 262.5, aggregate <chk expr="aggregate([262, 263])">263</chk>.</li>
+      <li>1 and 350: mean 175.5, aggregate <chk expr="aggregate([1, 350])">176</chk>.</li>
+    </ul>
+  </sub>
+</sec>
+<sec id="conformance-classes">
+  <title>Conformance classes</title>
+  <p>This document defines requirements for four kinds of thing.</p>
+  <dl>
+    <dt>Conforming C3L score</dt>
+    <dd>A value that meets the requirements of <xref idref="valid-scores">.</dd>
+    <dt>Conforming C3L string</dt>
+    <dd>A string for which the algorithm to parse a C3L score does not return failure.</dd>
+    <dt>Conforming C3L producer</dt>
+    <dd>A program that writes scores as text. Everything it writes as a score MUST be a conforming C3L string, produced as described in <xref idref="serializing">. If it offers input controls, they MUST meet the requirements of <xref idref="input-methods">.</dd>
+    <dt>Conforming C3L processor</dt>
+    <dd>A program that reads, combines or converts scores. It MUST parse as described in <xref idref="parsing">, aggregate as described in <xref idref="aggregation">, and convert as described in <xref idref="conversion"> and <xref idref="rounded-variants">, for each of those operations that it supports. It MUST round as defined in <xref idref="terminology"> wherever those sections say "rounded".</dd>
+  </dl>
+  <p>A program MAY implement the algorithms in this document in any way, as long as the results are the same as the results of the algorithms as written.</p>
+  <p>A reference implementation in Python, with tests for every example in this document, is in the WPTK/C3L repository on GitHub.</p>
+</sec>
+<license>
+  <p>MIT License</p>
+  <p>Copyright (c) WPTK</p>
+  <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+  <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+  <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+</license>
+</c3l>

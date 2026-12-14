@@ -1,0 +1,82 @@
+<!-- C3L document type definition, in the style of ISO 8879 (SGML).
+
+     A small DTD for the C3L specification: a title, an author, an abstract, numbered-by-nesting
+     sections with subsections, and a license. Use it with the SGML declaration c3l.decl:
+
+         onsgmls -s c3l.decl c3l.sgm
+-->
+
+<!-- Character entities. Text is ASCII, so the few other characters are named. -->
+<!ENTITY lt     CDATA "&#60;">
+<!ENTITY amp    CDATA "&#38;">
+<!ENTITY times  CDATA "x">
+<!ENTITY divide CDATA "/">
+<!ENTITY asymp  CDATA "~">
+
+<!-- Text-level elements. -->
+<!ENTITY % inline "#PCDATA | code | em | chk | xref">
+
+<!-- A short run of literal text, such as 267/350. -->
+<!ELEMENT code  - - (#PCDATA)>
+<!ELEMENT em    - - (#PCDATA)>
+
+<!-- A computed value. EXPR is a Python expression over the reference implementation of C3L, and the
+     content is the value it must give, as text. -->
+<!ELEMENT chk   - - (#PCDATA)>
+<!ATTLIST chk
+          expr  CDATA   #REQUIRED>
+
+<!-- A reference to a section, subsection, table, example or algorithm. -->
+<!ELEMENT xref  - O EMPTY>
+<!ATTLIST xref
+          idref IDREF   #REQUIRED>
+
+<!-- Block-level elements. -->
+<!ENTITY % block "p | note | ul | ol | dl | table | codeblock | example | algo">
+
+<!ELEMENT p     - O (%inline;)*>
+<!ELEMENT note  - O (%inline;)*>
+
+<!ELEMENT (ul|ol) - - (li+)>
+<!ELEMENT li    - O (%inline;)*>
+
+<!ELEMENT dl    - - (dt, dd)+>
+<!ELEMENT dt    - O (%inline;)*>
+<!ELEMENT dd    - O (%inline;)*>
+
+<!ELEMENT table - - (caption, hrow, row+)>
+<!ATTLIST table
+          id    ID      #REQUIRED>
+<!ELEMENT caption - O (#PCDATA)>
+<!ELEMENT hrow  - O (hcell+)>
+<!ELEMENT row   - O (cell+)>
+<!ELEMENT (hcell|cell) - O (%inline;)*>
+
+<!-- Literal text in which markup is not recognised, here the ABNF of the serialization. -->
+<!ELEMENT codeblock - - CDATA>
+<!ATTLIST codeblock
+          id    ID      #REQUIRED>
+
+<!ELEMENT example - - (p | note | ul | ol | table)+>
+<!ATTLIST example
+          id    ID      #REQUIRED>
+
+<!-- An algorithm: a lead-in line and its numbered steps. -->
+<!ELEMENT algo  - - (lead, step+)>
+<!ATTLIST algo
+          id    ID      #REQUIRED>
+<!ELEMENT lead  - O (%inline;)*>
+<!ELEMENT step  - O (%inline;)*>
+
+<!-- The document. -->
+<!ELEMENT c3l      - - (title, author, abstract, sec+, license)>
+<!ELEMENT title    - O (#PCDATA)>
+<!ELEMENT author   - O (#PCDATA)>
+<!ELEMENT abstract - - (p)>
+<!ELEMENT sec      - - (title, (%block;)*, sub*)>
+<!ATTLIST sec
+          id    ID      #REQUIRED>
+<!ELEMENT sub      - - (title, (%block;)*)>
+<!ATTLIST sub
+          id    ID      #REQUIRED>
+<!ELEMENT license  - - (p+)>
