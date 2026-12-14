@@ -41,9 +41,9 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Install MiniZinc 2.11.0
         run: |
-          sudo apt-get update
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update
           sudo apt-get install -y libegl1 libgl1
-          curl -sSfL -o "$RUNNER_TEMP/minizinc.tgz" https://github.com/MiniZinc/MiniZincIDE/releases/download/2.11.0/MiniZincIDE-2.11.0-x86_64-linux-gnu.tgz
+          curl --retry 5 --retry-all-errors --retry-delay 5 -sSfL -o "$RUNNER_TEMP/minizinc.tgz" https://github.com/MiniZinc/MiniZincIDE/releases/download/2.11.0/MiniZincIDE-2.11.0-x86_64-linux-gnu.tgz
           mkdir -p "$RUNNER_TEMP/minizinc"
           tar -xzf "$RUNNER_TEMP/minizinc.tgz" -C "$RUNNER_TEMP/minizinc" --strip-components=1
           echo "$RUNNER_TEMP/minizinc/bin" >> "$GITHUB_PATH"
@@ -56,7 +56,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Install CBMC 6.11.0
         run: |
-          curl -sSfL -o "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.11.0/ubuntu-24.04-cbmc-6.11.0-Linux.deb
+          curl --retry 5 --retry-all-errors --retry-delay 5 -sSfL -o "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.11.0/ubuntu-24.04-cbmc-6.11.0-Linux.deb
           sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
       - run: bash scripts/check_verify_more.sh cbmc
 
@@ -78,7 +78,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Install Why3 and provers
         run: |
-          sudo apt-get update
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update
           sudo apt-get install -y why3=1.8.2-3build1 z3=4.13.3-1build1
           why3 config detect
           why3 config list-provers
@@ -91,7 +91,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Install Agda 2.8.0
         run: |
-          sudo apt-get update
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update
           sudo apt-get install -y agda-bin=2.8.0-2build1
       - run: bash scripts/check_verify_more.sh agda
 
@@ -102,13 +102,13 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Install GNAT and gprbuild
         run: |
-          sudo apt-get update
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update
           sudo apt-get install -y gnat gprbuild
       - name: Executable assertions (GNAT, -gnata)
         run: bash scripts/check_verify_more.sh spark
       - name: Install Alire 2.1.1 and GNATprove
         run: |
-          curl -sSfL -o "$RUNNER_TEMP/alr.zip" https://github.com/alire-project/alire/releases/download/v2.1.1/alr-2.1.1-bin-x86_64-linux.zip
+          curl --retry 5 --retry-all-errors --retry-delay 5 -sSfL -o "$RUNNER_TEMP/alr.zip" https://github.com/alire-project/alire/releases/download/v2.1.1/alr-2.1.1-bin-x86_64-linux.zip
           mkdir -p "$RUNNER_TEMP/alr"
           unzip -q "$RUNNER_TEMP/alr.zip" -d "$RUNNER_TEMP/alr"
           echo "$RUNNER_TEMP/alr/bin" >> "$GITHUB_PATH"

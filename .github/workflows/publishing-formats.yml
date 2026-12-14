@@ -51,7 +51,7 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.13"
-      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update && sudo apt-get install -y libxml2-utils
       - run: scripts/build_publishing_formats.sh out jats
 
   akn:
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.13"
-      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update && sudo apt-get install -y libxml2-utils
       - run: scripts/build_publishing_formats.sh out akn
 
   srfi:
@@ -76,7 +76,7 @@ jobs:
       # chibi-scheme is not in every Ubuntu release, so build the pinned release.
       - name: Build chibi-scheme 0.12
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/chibi.tgz" https://github.com/ashinn/chibi-scheme/archive/refs/tags/0.12.tar.gz
+          curl --retry 5 --retry-all-errors --retry-delay 5 -fsSL -o "$RUNNER_TEMP/chibi.tgz" https://github.com/ashinn/chibi-scheme/archive/refs/tags/0.12.tar.gz
           echo "b70a1147bc70a0f90df3fb6081bc99808237fd17a9accf9ee7a2cc20d95a4df0  $RUNNER_TEMP/chibi.tgz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/chibi.tgz" -C "$RUNNER_TEMP"
           make -C "$RUNNER_TEMP/chibi-scheme-0.12"
@@ -104,7 +104,7 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.13"
-      - run: sudo apt-get update && sudo apt-get install -y emacs-nox
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update && sudo apt-get install -y emacs-nox
       - run: emacs --version | head -1
       - run: scripts/build_publishing_formats.sh out org
 
@@ -125,7 +125,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - run: sudo apt-get update && sudo apt-get install -y groff
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update && sudo apt-get install -y groff
       - run: groff --version | head -1
       - run: scripts/build_publishing_formats.sh out groff-ms
 
@@ -134,5 +134,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - run: sudo apt-get update && sudo apt-get install -y opensp
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update && sudo apt-get install -y opensp
       - run: scripts/build_publishing_formats.sh out sgml

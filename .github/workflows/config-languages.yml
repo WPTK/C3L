@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Install the Smithy CLI from its release archive (it bundles a Java runtime)
         run: |
-          curl -sSfL -o "$RUNNER_TEMP/smithy.zip" https://github.com/smithy-lang/smithy/releases/download/1.75.1/smithy-cli-linux-x86_64.zip
+          curl --retry 5 --retry-all-errors --retry-delay 5 -sSfL -o "$RUNNER_TEMP/smithy.zip" https://github.com/smithy-lang/smithy/releases/download/1.75.1/smithy-cli-linux-x86_64.zip
           unzip -q "$RUNNER_TEMP/smithy.zip" -d "$RUNNER_TEMP/smithy"
           echo "$RUNNER_TEMP/smithy/smithy-cli-linux-x86_64/bin" >> "$GITHUB_PATH"
       - run: smithy --version
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Install Pkl from its release
         run: |
-          curl -sSfL -o "$RUNNER_TEMP/pkl" https://github.com/apple/pkl/releases/download/0.33.1/pkl-linux-amd64
+          curl --retry 5 --retry-all-errors --retry-delay 5 -sSfL -o "$RUNNER_TEMP/pkl" https://github.com/apple/pkl/releases/download/0.33.1/pkl-linux-amd64
           chmod +x "$RUNNER_TEMP/pkl"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - run: pkl --version
@@ -59,7 +59,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Install OPA from its release
         run: |
-          curl -sSfL -o "$RUNNER_TEMP/opa" https://github.com/open-policy-agent/opa/releases/download/v1.23.2/opa_linux_amd64_static
+          curl --retry 5 --retry-all-errors --retry-delay 5 -sSfL -o "$RUNNER_TEMP/opa" https://github.com/open-policy-agent/opa/releases/download/v1.23.2/opa_linux_amd64_static
           chmod +x "$RUNNER_TEMP/opa"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - run: opa version
@@ -97,7 +97,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Install Nickel from its release
         run: |
-          curl -sSfL -o "$RUNNER_TEMP/nickel" https://github.com/tweag/nickel/releases/download/1.18.0/nickel-x86_64-linux
+          curl --retry 5 --retry-all-errors --retry-delay 5 -sSfL -o "$RUNNER_TEMP/nickel" https://github.com/tweag/nickel/releases/download/1.18.0/nickel-x86_64-linux
           chmod +x "$RUNNER_TEMP/nickel"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - run: nickel --version
@@ -111,7 +111,7 @@ jobs:
       - name: Install the KCL CLI from its release
         run: |
           mkdir "$RUNNER_TEMP/kcl"
-          curl -sSfL https://github.com/kcl-lang/cli/releases/download/v0.13.3/kcl-v0.13.3-linux-amd64.tar.gz | tar -xz -C "$RUNNER_TEMP/kcl"
+          curl --retry 5 --retry-all-errors --retry-delay 5 -sSfL https://github.com/kcl-lang/cli/releases/download/v0.13.3/kcl-v0.13.3-linux-amd64.tar.gz | tar -xz -C "$RUNNER_TEMP/kcl"
           echo "$RUNNER_TEMP/kcl" >> "$GITHUB_PATH"
       - run: kcl version
       - run: bash scripts/check_config_languages.sh kcl

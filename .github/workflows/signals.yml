@@ -18,7 +18,7 @@ jobs:
           python-version: "3.13"
       - name: Install the independent decoders
         run: |
-          sudo apt-get update
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update
           sudo apt-get install -y zint zbar-tools dmtx-utils multimon-ng
           python -m pip install pytest mido zxing-cpp pillow
           zint --version || true

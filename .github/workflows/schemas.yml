@@ -22,7 +22,7 @@ jobs:
           python-version: "3.13"
       - name: Install system tools
         run: |
-          sudo apt-get update
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update
           sudo apt-get install -y --no-install-recommends libxml2-utils jing trang protobuf-compiler
       - name: Install buf
         run: |
