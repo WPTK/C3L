@@ -23,12 +23,12 @@ scripts/build_metanorma.sh out
 ```
 
 This runs the official `metanorma/metanorma` image and writes
-`out/metanorma/index.html` (and `index.pdf` if produced). The Docker call is
+`out/metanorma/index.html`. The Docker call is
 the single function `run_metanorma` in that script. Equivalent by hand:
 
 ```sh
 docker run --rm -v "$PWD/metanorma:/metanorma" -w /metanorma \
-  metanorma/metanorma metanorma compile -t generic -x html,pdf c3l.adoc
+  metanorma/metanorma metanorma compile -t generic -x html c3l.adoc
 ```
 
 ## Checks without Metanorma

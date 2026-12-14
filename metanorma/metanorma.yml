@@ -6,7 +6,6 @@ document_namespace: https://wptk.org/c3l
 xml_root_tag: generic-standard
 formats:
   - html
-  - pdf
 doctypes:
   - standard
 default_doctype: standard

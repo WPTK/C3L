@@ -3,7 +3,7 @@
 #
 # Usage: scripts/build_metanorma.sh OUTPUT_DIR
 #
-# Writes OUTPUT_DIR/metanorma/index.html and, if produced, index.pdf beside it.
+# Writes OUTPUT_DIR/metanorma/index.html. The generic flavour has no PDF output.
 # Prints Metanorma's log and exits non-zero if Metanorma reports errors.
 set -euo pipefail
 
@@ -18,7 +18,7 @@ run_metanorma() {
   docker run --rm \
     -v "$src:/metanorma" -w /metanorma \
     metanorma/metanorma \
-    metanorma compile -t generic -x html,pdf c3l.adoc
+    metanorma compile -t generic -x html c3l.adoc
 }
 # --------------------------------------------------------------------------
 
@@ -27,7 +27,6 @@ run_metanorma 2>&1 | tee "$log" || status=$?
 
 mkdir -p "$out/metanorma"
 [ -f "$src/c3l.html" ] && cp "$src/c3l.html" "$out/metanorma/index.html"
-[ -f "$src/c3l.pdf" ] && cp "$src/c3l.pdf" "$out/metanorma/index.pdf"
 # Metanorma writes validation problems to c3l.err.html and c3l.err.
 for report in "$src/c3l.err" "$src/c3l.err.html"; do
   if [ -f "$report" ]; then
