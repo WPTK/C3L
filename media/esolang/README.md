@@ -18,5 +18,8 @@ Check: `python media/esolang/check.py brainfuck|shakespeare|intercal` runs the r
 for every score 1 to 350 and compares the output with `c3l.band`. `--stdlib-bf` uses the small
 interpreter in `bf.py` instead of beef; the tests use it.
 
+`ick` generates C that newer gcc (C23 default) rejects, so the check builds with
+`CC="gcc -std=gnu17"`. Do the same by hand if `ick band.i` fails with "too many arguments".
+
 Behaviour on input that is not a score from 1 to 350 is not defined. The Shakespeare check
 starts one interpreter per score and takes several minutes.

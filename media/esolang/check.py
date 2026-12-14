@@ -12,6 +12,7 @@ Each run gets the score on stdin and must print the band name and a line feed.
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -49,7 +50,10 @@ def main(language: str, stdlib_bf: bool) -> int:
         tmp = tempfile.mkdtemp()
         source = Path(tmp) / "band.i"
         source.write_bytes((HERE / "band.i").read_bytes())
-        build = subprocess.run(["ick", str(source)], capture_output=True, text=True, cwd=tmp)
+        # ick's generated C declares functions with empty parentheses, which C23
+        # (the default of newer gcc) reads as "no arguments". Ask for C17; ick honours CC.
+        env = {**os.environ, "CC": "gcc -std=gnu17"}
+        build = subprocess.run(["ick", str(source)], capture_output=True, text=True, cwd=tmp, env=env)
         if build.returncode != 0:
             raise SystemExit(f"ick failed:\n{build.stdout}\n{build.stderr}")
         executable = str(Path(tmp) / "band")
