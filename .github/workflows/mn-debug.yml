@@ -10,10 +10,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          docker run --rm metanorma/metanorma sh -c '
-            D=/usr/local/bundle/gems/metanorma-generic-3.5.6/lib
-            sed -n "105,125p;170,200p" $D/metanorma/generic.rb
-            echo ======; sed -n "8,40p" $D/metanorma/generic/cleanup.rb
-            echo ======; find /usr/local/bundle/gems/metanorma-generic-3.5.6 -name "*.adoc" -o -name "*boilerplate*" | grep -v spec/ | head
-            echo ======; cat $(find /usr/local/bundle/gems/metanorma-generic-3.5.6/lib -name "boilerplate*" | head -1) | head -50
-          ' 2>&1 | grep -v "Pull\|Download\|Waiting\|Verifying\|Extract\|Already" | tail -150
+          docker run --rm -v "$PWD/metanorma:/metanorma" -w /metanorma metanorma/metanorma sh -c '
+            echo MARK-START
+            F=$(grep -rl "New Henry House" /usr/local/bundle/gems 2>/dev/null | grep -v "/spec/" | head -5)
+            echo "FILES $F"
+            for f in $F; do echo "=== $f"; head -c 2500 $f; echo; done
+            echo "=== compile"
+            metanorma compile -t generic -x html c3l.adoc 2>&1 | tail -4
+            echo "=== greps"
+            grep -o "Acme[^<]\{0,40\}" c3l.html | sort | uniq -c | head
+            grep -o "WPTK[^<]\{0,40\}" c3l.html | sort | uniq -c | head
+            grep -o "rights reserved[^<]\{0,60\}\|ribose[^<]\{0,30\}" c3l.html | sort | uniq -c | head
+            echo MARK-END
+          ' > out.txt 2>&1 || true
+          sed -n "/MARK-START/,/MARK-END/p" out.txt
