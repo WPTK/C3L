@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="quiz">
+  <title>The quiz</title>
+  <shortdesc>Five questions that help a rater settle on a score. This topic is
+  non-normative.</shortdesc>
+  <conbody>
+    <p>The original proposal offers five questions to help a rater settle on a score:</p>
+    <ol>
+      <li><b>Story development.</b> Did the plot unfold gracefully or trip over itself?</li>
+      <li><b>Character depth.</b> Were they cardboard cutouts or oddly relatable human beings?</li>
+      <li><b>Pacing.</b> Was it a sprint, a marathon, or a belly-crawl over glass?</li>
+      <li><b>Originality.</b> Did this break new ground, or was it a pile of tropes?</li>
+      <li><b>Overall enjoyment.</b> Would you repeat it voluntarily or under duress?</li>
+    </ol>
+    <p>The questions have no point weights, and no calculation turns the answers into a score. They
+    are there to make the rater think. The score is still whatever the rater says it is.</p>
+  </conbody>
+</concept>

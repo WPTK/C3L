@@ -1,0 +1,121 @@
+name: Media
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  table:
+    name: Table and regular expression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: bash scripts/build_media.sh "$RUNNER_TEMP/out" table
+
+  fsm:
+    name: Automaton
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends graphviz
+      - run: bash scripts/build_media.sh "$RUNNER_TEMP/out" fsm
+
+  html-css:
+    name: HTML and CSS calculator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install playwright
+      - run: google-chrome --version
+      - run: bash scripts/build_media.sh "$RUNNER_TEMP/out" html-css
+
+  chart:
+    name: Conversion chart
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends librsvg2-bin poppler-utils fonts-liberation2
+      - run: bash scripts/build_media.sh "$RUNNER_TEMP/out" chart
+
+  qr:
+    name: QR codes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends qrencode zbar-tools
+      - run: bash scripts/build_media.sh "$RUNNER_TEMP/out" qr
+
+  music:
+    name: LilyPond score
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends lilypond
+      - run: bash scripts/build_media.sh "$RUNNER_TEMP/out" music
+
+  openscad:
+    name: OpenSCAD slider
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends openscad
+      - run: bash scripts/build_media.sh "$RUNNER_TEMP/out" openscad
+
+  units:
+    name: GNU units
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends units
+      - run: bash scripts/build_media.sh "$RUNNER_TEMP/out" units
+
+  font:
+    name: Star font
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install fonttools
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libharfbuzz-bin
+      - run: bash scripts/build_media.sh "$RUNNER_TEMP/out" font
+
+  esolang:
+    name: Esoteric languages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install shakespearelang
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends beef intercal gcc libc6-dev
+      - run: bash scripts/build_media.sh "$RUNNER_TEMP/out" esolang

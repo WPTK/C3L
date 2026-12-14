@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Serialization</title>
+  </head>
+  <body>
+    <section epub:type="chapter" id="serialization">
+      <h1>Serialization</h1>
+      <p>A C3L score is written as text in the form <code>267/350</code>: the score, a slash, and 350.</p>
+      <section id="serializing">
+        <h2>Serializing</h2>
+        <div class="algorithm" id="algo-serialize">
+          <p>To <em>serialize a C3L score</em> W:</p>
+          <ol>
+            <li>Let digits be W in base ten, using ASCII digits, with no leading zeros, no sign and no decimal point.</li>
+            <li>Return the concatenation of digits, U+002F (/), and <code>350</code>.</li>
+          </ol>
+        </div>
+        <p>A program that writes C3L scores as text MUST produce exactly this output. It MUST NOT add spaces, pad the number with zeros, or use any denominator other than 350.</p>
+      </section>
+      <section id="parsing">
+        <h2>Parsing</h2>
+        <div class="algorithm" id="algo-parse">
+          <p>To <em>parse a C3L score</em> from a string input:</p>
+          <ol>
+            <li>If input does not contain exactly one U+002F (/) code point, return failure.</li>
+            <li>Let numerator be the part of input before the U+002F (/), and let denominator be the part after it.</li>
+            <li>If denominator is not exactly <code>350</code>, return failure.</li>
+            <li>If numerator is the empty string, or contains a code point that is not an ASCII digit, return failure.</li>
+            <li>If the first code point of numerator is U+0030 (0), return failure.</li>
+            <li>If numerator is more than three code points long, return failure.</li>
+            <li>Let value be numerator interpreted as a base-ten integer.</li>
+            <li>If value is greater than 350, return failure.</li>
+            <li>Return value.</li>
+          </ol>
+        </div>
+        <p>A parser MUST return failure for every string that this algorithm fails on. It MUST NOT trim whitespace, accept other digits, or repair the input in any other way.</p>
+        <p class="note"><strong>Note:</strong> The check for a leading U+0030 (0) rejects both <code>0/350</code> and numbers with leading zeros such as <code>0267/350</code>. Because the denominator has to match <code>350</code> exactly, <code>267/5</code>, <code>267/0350</code> and <code>267/350.0</code> all fail.</p>
+        <div class="example" id="example-parsing">
+          <table id="parsing-table">
+            <caption>Parsing examples</caption>
+            <thead>
+              <tr><th>Input</th><th>Result</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>267/350</code></td><td><span data-check="parse('267/350')">267</span></td><td></td></tr>
+              <tr><td><code>1/350</code></td><td><span data-check="parse('1/350')">1</span></td><td></td></tr>
+              <tr><td><code>350/350</code></td><td><span data-check="parse('350/350')">350</span></td><td></td></tr>
+              <tr><td><code>0/350</code></td><td><span data-check="parse_result('0/350')">failure</span></td><td>0 is not a score</td></tr>
+              <tr><td><code>0267/350</code></td><td><span data-check="parse_result('0267/350')">failure</span></td><td>Leading zero</td></tr>
+              <tr><td><code>351/350</code></td><td><span data-check="parse_result('351/350')">failure</span></td><td>Greater than 350</td></tr>
+              <tr><td><code>267/100</code></td><td><span data-check="parse_result('267/100')">failure</span></td><td>Denominator is not 350</td></tr>
+              <tr><td><code>267</code></td><td><span data-check="parse_result('267')">failure</span></td><td>No slash</td></tr>
+              <tr><td><code>267 / 350</code></td><td><span data-check="parse_result('267 / 350')">failure</span></td><td>Spaces</td></tr>
+              <tr><td><code>267.0/350</code></td><td><span data-check="parse_result('267.0/350')">failure</span></td><td>Decimal point</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="grammar">
+        <h2>Grammar</h2>
+        <p><em>This section is non-normative.</em></p>
+        <p>The grammar below, in the ABNF of RFC 5234, describes the same strings as the parsing algorithm. It matches exactly the <span data-check="MAX_SCORE">350</span> strings from <code>1/350</code> to <code>350/350</code>, and no other string. It uses only numeric character values, so letter case plays no part. DIGIT is the core rule of RFC 5234 appendix B.1: <code>%x30-39</code>.</p>
+        <pre class="abnf"><code>; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; Matches exactly the 350 strings "1/350" through "350/350".
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39</code></pre>
+        <p>If the grammar and the algorithm ever disagree, the algorithm is the definition. A standalone copy of the grammar is <code>grammar/c3l.abnf</code> in the repository, and a test checks that it is identical to the block above.</p>
+      </section>
+    </section>
+  </body>
+</html>

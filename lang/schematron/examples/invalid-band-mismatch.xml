@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rating xmlns="https://wptk.github.io/C3L/schematron/">
+  <title>Example Book Nine</title>
+  <score>267</score>
+  <band>Excellent</band>
+</rating>

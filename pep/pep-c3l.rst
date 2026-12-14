@@ -460,6 +460,15 @@ To find the quarter-star value of a score *W*:
    would otherwise come out as 0.00. A score of 9 already reaches |q9| by rounding. The clamp in
    step 4 never changes the result, because the highest score, 350, is exactly |q350|.
 
+.. note::
+
+   Converting a quarter-star value back with `From a reference scale`_ does not always give a
+   score in the starting band. Of the 350 scores, |rt-count| come back one band lower: |rt-lo1| to
+   |rt-hi1|, |rt-lo2| to |rt-hi2|, |rt-lo3| to |rt-hi3| and |rt-lo4| to |rt-hi4|. These are the
+   first eight scores of the |b71|, |b141|, |b211| and |b281| bands. No score comes back in a higher
+   band, and none moves by more than one band. A program that needs the band has to keep the score
+   itself, not a rounded display of it.
+
 10-point with one decimal
 '''''''''''''''''''''''''
 
@@ -657,6 +666,9 @@ Rounded displays lose information, so a round trip does not always return the st
   |from-q267|, not 267. Both are |band-from-q267|.
 * 267 shows as |h-val| half-stars. Converting 4 stars back gives |from-h267|.
 * 267 shows as |h100-val| out of 100. Converting 76 back gives |from-h100|.
+* 71 is |b71| and shows as |q71| quarter-stars. Converting 1 star back gives |from-q71|, which is
+  |band-from-q71|. A quarter-star round trip lowers the band for |rt-count| of the 350 scores; see
+  `5-star with quarter-stars`_.
 
 The bottom of the scale
 '''''''''''''''''''''''
@@ -780,6 +792,18 @@ repository.
 .. |from-h267| replace:: 280
 .. |from-h100| replace:: 266
 .. |band-from-q267| replace:: Good
+.. |rt-count| replace:: 32
+.. |q71| replace:: 1.00
+.. |from-q71| replace:: 70
+.. |band-from-q71| replace:: Poor
+.. |rt-lo1| replace:: 71
+.. |rt-hi1| replace:: 78
+.. |rt-lo2| replace:: 141
+.. |rt-hi2| replace:: 148
+.. |rt-lo3| replace:: 211
+.. |rt-hi3| replace:: 218
+.. |rt-lo4| replace:: 281
+.. |rt-hi4| replace:: 288
 .. |sc5| replace:: 3.81
 .. |sc10| replace:: 7.63
 .. |sc100| replace:: 76.29

@@ -1,0 +1,171 @@
+COMMENT
+  Replays the tab-separated vector files of classic/_vectors against c3l.a68.
+  Usage: a68g vectors.a68 -- <vectors directory>
+  Prints the count of vectors replayed and exits with status 1 on any mismatch.
+  Cases whose input is not an integer (JSON 267.5, "267", null, ...) cannot be written as an
+  INT; they are counted as not representable, not replayed.
+COMMENT
+
+PR read "c3l.a68" PR
+
+CHAR tab = REPR 9;
+STRING dir = argv (argc);
+INT replayed := 0, failed := 0, skipped total := 0;
+
+COMMENT The nth tab-separated field of line. COMMENT
+PROC field = (STRING line, INT n) STRING:
+BEGIN
+  INT first := LWB line, count := 1;
+  STRING result := "";
+  BOOL found := FALSE;
+  FOR i FROM LWB line TO UPB line DO
+    IF line[i] = tab THEN
+      IF count = n THEN result := line[first : i - 1]; found := TRUE FI;
+      count +:= 1;
+      first := i + 1
+    FI
+  OD;
+  IF NOT found AND count = n THEN result := line[first : UPB line] FI;
+  result
+END;
+
+PROC to int = (STRING s) INT:
+BEGIN
+  INT value := 0;
+  BOOL negative := FALSE;
+  FOR i FROM LWB s TO UPB s DO
+    IF s[i] = "-" THEN negative := TRUE ELSE value := value * 10 + digit value (s[i]) FI
+  OD;
+  IF negative THEN - value ELSE value FI
+END;
+
+PROC is integer text = (STRING s) BOOL:
+BEGIN
+  BOOL ok := UPB s >= LWB s;
+  FOR i FROM LWB s TO UPB s DO
+    IF NOT (is ascii digit (s[i]) OR (i = LWB s AND s[i] = "-" AND UPB s > LWB s)) THEN ok := FALSE FI
+  OD;
+  ok
+END;
+
+PROC hex value = (CHAR c) INT: IF is ascii digit (c) THEN digit value (c) ELSE ABS c - ABS "a" + 10 FI;
+
+COMMENT "x" followed by hex digits, as the bytes they stand for. COMMENT
+PROC decode hex = (STRING text) STRING:
+BEGIN
+  STRING result := "";
+  INT i := LWB text + 1;
+  WHILE i < UPB text DO
+    result +:= REPR (hex value (text[i]) * 16 + hex value (text[i + 1]));
+    i +:= 2
+  OD;
+  result
+END;
+
+COMMENT Does the result match the expected column? ERR means the operation was not ok. COMMENT
+PROC matches = (RESULT r, STRING expected) BOOL:
+  IF expected = "ERR" THEN NOT ok OF r ELSE ok OF r AND value OF r = to int (expected) FI;
+
+COMMENT Splits "1,2,3" into numbers. Sets all integers to FALSE if a token is not an integer. COMMENT
+PROC tokens = (STRING s, REF BOOL all integers) [] INT:
+BEGIN
+  FLEX [1 : 0] INT values;
+  INT first := LWB s;
+  all integers := TRUE;
+  IF s /= "-" THEN
+    FOR i FROM LWB s TO UPB s + 1 DO
+      IF i > UPB s ORF s[i] = "," THEN
+        STRING token = s[first : i - 1];
+        IF is integer text (token) THEN
+          [UPB values + 1] INT longer;
+          longer[1 : UPB values] := values;
+          longer[UPB values + 1] := to int (token);
+          values := longer
+        ELSE
+          all integers := FALSE
+        FI;
+        first := i + 1
+      FI
+    OD
+  FI;
+  values
+END;
+
+COMMENT Check one row of a file. Returns 1 when it passed, 0 when it failed, -1 when it is not representable. COMMENT
+PROC check = (STRING name, STRING line) INT:
+BEGIN
+  IF name = "validate" THEN
+    IF field (line, 1) = "other" THEN -1 ELSE
+      (is valid (to int (field (line, 2))) = (field (line, 3) = "1") | 1 | 0)
+    FI
+  ELIF name = "band" THEN
+    (ok OF band (to int (field (line, 1))) AND value OF band (to int (field (line, 1))) = field (line, 2) | 1 | 0)
+  ELIF name = "parse" THEN
+    (matches (parse (decode hex (field (line, 1))), field (line, 2)) | 1 | 0)
+  ELIF name = "serialize" THEN
+    IF field (line, 1) = "other" THEN -1 ELSE
+      SRESULT r = serialize (to int (field (line, 2)));
+      STRING expected = field (line, 3);
+      ((expected = "ERR" | NOT ok OF r | ok OF r AND value OF r = expected) | 1 | 0)
+    FI
+  ELIF name = "aggregate" THEN
+    BOOL all integers;
+    [] INT values = tokens (field (line, 1), all integers);
+    IF NOT all integers THEN -1 ELSE
+      (matches (aggregate (values), field (line, 2)) | 1 | 0)
+    FI
+  ELIF name = "from_scale" THEN
+    (matches (from scale (to int (field (line, 3)), to int (field (line, 4)),
+                          to int (field (line, 5)), to int (field (line, 6))), field (line, 7)) | 1 | 0)
+  ELSE
+    COMMENT rounded COMMENT
+    INT w = to int (field (line, 1));
+    INT h = half steps (w), q = quarter steps (w), t = tenths (w), c = hundred point (w);
+    (h = to int (field (line, 2)) AND q = to int (field (line, 3)) AND t = to int (field (line, 4))
+       AND c = to int (field (line, 5)) AND half text (h) = field (line, 6)
+       AND quarter text (q) = field (line, 7) AND ten text (t) = field (line, 8) | 1 | 0)
+  FI
+END;
+
+PROC replay = (STRING name) VOID:
+BEGIN
+  FILE f;
+  IF open (f, dir + "/" + name + ".tsv", stand in channel) /= 0 THEN
+    print (("cannot open ", name, newline)); stop
+  FI;
+  BOOL at end := FALSE;
+  on logical file end (f, (REF FILE ff) BOOL: (at end := TRUE; TRUE));
+  INT count := 0, bad := 0, skipped := 0;
+  WHILE
+    STRING line;
+    get (f, (line, newline));
+    NOT at end
+  DO
+    IF UPB line >= LWB line THEN
+      INT outcome = check (name, line);
+      IF outcome < 0 THEN skipped +:= 1
+      ELSE
+        count +:= 1;
+        IF outcome = 0 THEN
+          bad +:= 1;
+          IF bad <= 10 THEN print (("FAIL ", name, ": ", line, newline)) FI
+        FI
+      FI
+    FI
+  OD;
+  close (f);
+  print ((name, ": ", whole (count - bad, 0), "/", whole (count, 0), " passed",
+          (skipped > 0 | ", " + whole (skipped, 0) + " not representable" | ""), newline));
+  replayed +:= count; failed +:= bad; skipped total +:= skipped
+END;
+
+replay ("validate");
+replay ("band");
+replay ("parse");
+replay ("serialize");
+replay ("aggregate");
+replay ("from_scale");
+replay ("rounded");
+print (("c3l algol68: ", whole (replayed, 0), " vectors replayed, ", whole (failed, 0), " failed, ",
+        whole (skipped total, 0), " not representable", newline));
+IF failed > 0 THEN stop FI

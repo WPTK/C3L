@@ -1,0 +1,44 @@
+name: Schemas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: schemas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate schemas with real tools
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxml2-utils jing trang protobuf-compiler
+      - name: Install buf
+        run: |
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 5 -o buf https://github.com/bufbuild/buf/releases/latest/download/buf-Linux-x86_64
+          sudo install -m 0755 buf /usr/local/bin/buf
+          buf --version
+      - name: Install avro-tools
+        run: |
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 5 -o "$RUNNER_TEMP/avro-tools.jar" https://repo1.maven.org/maven2/org/apache/avro/avro-tools/1.12.0/avro-tools-1.12.0.jar
+      - name: Install Python packages
+        run: >
+          python -m pip install pytest asn1tools pyang lxml fastavro jsonschema
+          openapi-spec-validator "graphql-core>=3.2,<3.3" pyyaml yangson grpcio-tools
+      - name: Unit tests
+        run: python -m pytest tests/test_schemas_more.py
+      - name: Validate every schema and example
+        run: bash scripts/check_schemas_more.sh
+        env:
+          AVRO_TOOLS: ${{ runner.temp }}/avro-tools.jar

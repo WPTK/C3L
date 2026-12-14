@@ -290,8 +290,11 @@ conversions in this paper reproducible, and the specification ties every number 
 implementation with tests.
 
 Conversion to a coarser scale is lossy by design. A quarter-star display has 20 values and C3L has 350, so about
-17 or 18 scores share each displayed value, and converting back lands on one of them. The round trips above happen to stay in
-the same band; the specification does not promise that.
+17 or 18 scores share each displayed value, and converting back lands on one of them. The round trips above stay in
+the same band, but a quarter-star round trip does not always do so. Of the 350 scores, #chk("len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])")[32] come back
+one band lower: #chk("min(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))")[71] to #chk("max(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))")[78], #chk("min(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))")[141] to #chk("max(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))")[148], #chk("min(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))")[211] to #chk("max(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))")[218] and #chk("min(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))")[281] to #chk("max(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))")[288]. These are the first eight scores of the #chk("band(71)")[Fair], #chk("band(141)")[Average], #chk("band(211)")[Good] and #chk("band(281)")[Excellent] bands. No score comes back in a higher
+band, and none moves by more than one band. A program that needs the band has to keep the score itself, not a
+rounded display of it.
 
 The agreement rate in the Results section measures how often a separate 5-star rating matches the quarter-star
 value of the C3L score. A low rate would not be an error: the 5-star rating and the C3L score are two separate

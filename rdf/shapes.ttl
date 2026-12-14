@@ -1,0 +1,107 @@
+@prefix c3l:     <https://wptk.github.io/C3L/ns#> .
+@prefix c3ls:    <https://wptk.github.io/C3L/shapes#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shapes for a C3L rating. They target every c3l:Rating.
+#
+# Rules:
+#   1. A rating has exactly one score, an xsd:integer from 1 to 350.
+#   2. A serialization, when present, is exactly N/350 with N from 1 to 350
+#      and no leading zeros or other characters.
+#   3. A band, when present, is a c3l:Band and agrees with the score.
+#   4. A serialization, when it has the right form, agrees with the score.
+
+<https://wptk.github.io/C3L/shapes> a owl:Ontology ;
+    dcterms:title "C3L shapes"@en ;
+    dcterms:creator "WPTK" ;
+    dcterms:license <https://opensource.org/license/mit> ;
+    sh:declare [ sh:prefix "c3l" ; sh:namespace "https://wptk.github.io/C3L/ns#"^^xsd:anyURI ] ,
+               [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+c3ls:RatingShape a sh:NodeShape ;
+    sh:targetClass c3l:Rating ;
+    sh:property c3ls:ScoreShape, c3ls:SerializationShape, c3ls:BandShape .
+
+# Rule 1: exactly one score, an integer from 1 to 350.
+c3ls:ScoreShape a sh:PropertyShape ;
+    sh:path c3l:score ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:maxInclusive 350 ;
+    sh:message "A rating has exactly one c3l:score, an xsd:integer from 1 to 350."@en .
+
+# Rule 2: the serialization is exactly N/350. The pattern accepts the 350 strings
+# 1/350 to 350/350 and nothing else, under the XPath regular expression rules
+# that SHACL specifies. (Python's re lets "$" match before a final newline, so a
+# validator built on re.search, such as pyshacl, also accepts "5/350" followed by
+# a newline.)
+c3ls:SerializationShape a sh:PropertyShape ;
+    sh:path c3l:serialization ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:pattern "^([1-9]|[1-9][0-9]|[12][0-9][0-9]|3[0-4][0-9]|350)/350$" ;
+    sh:message "c3l:serialization is N/350 with N an integer from 1 to 350 and no leading zeros."@en .
+
+# Rule 3, part one: at most one band, and it is a c3l:Band.
+c3ls:BandShape a sh:PropertyShape ;
+    sh:path c3l:band ;
+    sh:maxCount 1 ;
+    sh:class c3l:Band ;
+    sh:nodeKind sh:IRI ;
+    sh:message "c3l:band is one c3l:Band."@en .
+
+# Rule 3, part two: the band agrees with the score. A rating has no band, or has
+# the band whose range holds every one of its scores.
+c3ls:BandAgreesWithScoreShape a sh:NodeShape ;
+    sh:targetClass c3l:Rating ;
+    sh:or ( c3ls:NoBandShape c3ls:PoorShape c3ls:FairShape c3ls:AverageShape c3ls:GoodShape c3ls:ExcellentShape ) ;
+    sh:message "c3l:band must be the band that holds c3l:score."@en .
+
+c3ls:NoBandShape a sh:NodeShape ;
+    sh:property [ sh:path c3l:band ; sh:maxCount 0 ] .
+
+c3ls:PoorShape a sh:NodeShape ;
+    sh:property [ sh:path c3l:band ; sh:hasValue c3l:Poor ] ;
+    sh:property [ sh:path c3l:score ; sh:minInclusive 1 ; sh:maxInclusive 70 ] .
+
+c3ls:FairShape a sh:NodeShape ;
+    sh:property [ sh:path c3l:band ; sh:hasValue c3l:Fair ] ;
+    sh:property [ sh:path c3l:score ; sh:minInclusive 71 ; sh:maxInclusive 140 ] .
+
+c3ls:AverageShape a sh:NodeShape ;
+    sh:property [ sh:path c3l:band ; sh:hasValue c3l:Average ] ;
+    sh:property [ sh:path c3l:score ; sh:minInclusive 141 ; sh:maxInclusive 210 ] .
+
+c3ls:GoodShape a sh:NodeShape ;
+    sh:property [ sh:path c3l:band ; sh:hasValue c3l:Good ] ;
+    sh:property [ sh:path c3l:score ; sh:minInclusive 211 ; sh:maxInclusive 280 ] .
+
+c3ls:ExcellentShape a sh:NodeShape ;
+    sh:property [ sh:path c3l:band ; sh:hasValue c3l:Excellent ] ;
+    sh:property [ sh:path c3l:score ; sh:minInclusive 281 ; sh:maxInclusive 350 ] .
+
+# Rule 4: a well-formed serialization is the score followed by /350. This needs
+# SHACL-SPARQL because SHACL Core cannot compare a string with a number.
+c3ls:SerializationAgreesWithScoreShape a sh:NodeShape ;
+    sh:targetClass c3l:Rating ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://wptk.github.io/C3L/shapes> ;
+        sh:message "c3l:serialization must be the c3l:score followed by /350."@en ;
+        sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this c3l:score ?score ;
+                      c3l:serialization ?value .
+                FILTER (datatype(?score) = xsd:integer)
+                FILTER (REGEX(STR(?value), "^([1-9]|[1-9][0-9]|[12][0-9][0-9]|3[0-4][0-9]|350)/350$"))
+                FILTER (STR(?value) != CONCAT(STR(?score), "/350"))
+            }
+        """
+    ] .

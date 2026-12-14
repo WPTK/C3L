@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A small Atom 1.0 (RFC 4287) schema, enough for the example feed, with c3l:score allowed
+     once in an entry. It is not a full Atom schema. -->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
+         ns="http://www.w3.org/2005/Atom">
+  <include href="c3l-feed.rng">
+    <start>
+      <element name="feed">
+        <element name="title"><text/></element>
+        <element name="id"><data type="anyURI"/></element>
+        <element name="updated"><data type="dateTime"/></element>
+        <oneOrMore>
+          <element name="entry">
+            <element name="title"><text/></element>
+            <element name="id"><data type="anyURI"/></element>
+            <element name="updated"><data type="dateTime"/></element>
+            <optional>
+              <element name="link">
+                <attribute name="href"><data type="anyURI"/></attribute>
+              </element>
+            </optional>
+            <optional>
+              <ref name="c3l.score"/>
+            </optional>
+          </element>
+        </oneOrMore>
+      </element>
+    </start>
+  </include>
+</grammar>

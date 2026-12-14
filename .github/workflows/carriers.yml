@@ -1,0 +1,51 @@
+name: Carriers
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carriers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  protocol:
+    name: Protocol carriers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install http-sfv dnspython extruct lxml jsonschema mutagen icalendar vobject
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libimage-exiftool-perl libxml2-utils jing ffmpeg
+      - run: scripts/check_carriers.sh "$RUNNER_TEMP/out" protocol
+        env:
+          PYTHONIOENCODING: utf-8
+
+  procedure:
+    name: Procedure carriers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: scripts/check_carriers.sh "$RUNNER_TEMP/out" procedure
+
+  machine:
+    name: Machine carriers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install scratch-vm
+        run: npm install --prefix "$RUNNER_TEMP/scratchvm" scratch-vm
+      - run: scripts/check_carriers.sh "$RUNNER_TEMP/out" machine
+        env:
+          NODE_PATH: ${{ runner.temp }}/scratchvm/node_modules

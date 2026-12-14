@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="quarter-stars">
+  <title>Find the quarter-star value</title>
+  <shortdesc>5-star display with quarter-stars: steps of 0.25, a lowest value of 0.25 and a highest
+  value of 5.00 (the StoryGraph-style display).</shortdesc>
+  <taskbody>
+    <context>To find the quarter-star value of a score <varname>W</varname>:</context>
+    <steps>
+      <step><cmd>Let <varname>stars</varname> be <varname>W</varname> ÷ 70.</cmd></step>
+      <step><cmd>Let <varname>quarters</varname> be (<varname>stars</varname> × 4, rounded) ÷
+      4.</cmd></step>
+      <step><cmd>If <varname>quarters</varname> is less than 0.25, set <varname>quarters</varname>
+      to 0.25.</cmd></step>
+      <step><cmd>If <varname>quarters</varname> is greater than 5.00, set <varname>quarters</varname>
+      to 5.00.</cmd></step>
+      <step><cmd>Return <varname>quarters</varname>.</cmd></step>
+    </steps>
+    <result>
+      <note>The clamp in step 3 only changes the result for scores from
+      <?c3l-check min(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0)?><ph>1</ph>
+      to
+      <?c3l-check max(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0)?><ph>8</ph>,
+      which would otherwise come out as 0.00. A score of 9 already reaches
+      <?c3l-check to_fixed(quarter_stars(9), 2)?><ph>0.25</ph> by rounding. The clamp in step 4 never
+      changes the result, because the highest score, 350, is exactly
+      <?c3l-check to_fixed(quarter_stars(350), 2)?><ph>5.00</ph>.</note>
+      <note>Converting a quarter-star value back with the conversion from a reference scale does not
+      always give a score in the starting band. Of the 350 scores,
+      <?c3l-check len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])?><ph>32</ph>
+      come back one band lower:
+      <?c3l-check min(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))?><ph>71</ph>
+      to
+      <?c3l-check max(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))?><ph>78</ph>,
+      <?c3l-check min(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))?><ph>141</ph>
+      to
+      <?c3l-check max(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))?><ph>148</ph>,
+      <?c3l-check min(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))?><ph>211</ph>
+      to
+      <?c3l-check max(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))?><ph>218</ph>
+      and
+      <?c3l-check min(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))?><ph>281</ph>
+      to
+      <?c3l-check max(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))?><ph>288</ph>.
+      These are the first eight scores of the Fair, Average, Good and Excellent bands. No score
+      comes back in a higher band, and none moves by more than one band. A program that needs the
+      band has to keep the score itself, not a rounded display of it.</note>
+    </result>
+  </taskbody>
+</task>

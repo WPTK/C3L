@@ -1,0 +1,125 @@
+name: Classic implementations
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: impl-classic-${{ github.ref }}
+  cancel-in-progress: true
+
+# One job per language, so a failure in one toolchain does not hide the others.
+# Each job installs its tools, then runs one function of scripts/test_impl_classic.sh, which
+# replays the vectors and fails on any mismatch.
+jobs:
+  ada:
+    name: Ada (GNAT)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y gnat gprbuild
+      - run: bash scripts/test_impl_classic.sh ada
+
+  pascal:
+    name: Pascal (Free Pascal)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y fpc
+      - run: bash scripts/test_impl_classic.sh pascal
+
+  algol68:
+    name: ALGOL 68 (Genie)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y algol68g
+      - run: bash scripts/test_impl_classic.sh algol68
+
+  rexx:
+    name: REXX (Regina)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y regina-rexx
+      - run: bash scripts/test_impl_classic.sh rexx
+
+  erlang:
+    name: Erlang
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y erlang-base
+      - run: bash scripts/test_impl_classic.sh erlang
+
+  elixir:
+    name: Elixir
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y elixir
+      - run: bash scripts/test_impl_classic.sh elixir
+
+  jq:
+    name: jq
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y jq
+      - run: bash scripts/test_impl_classic.sh jq
+
+  wat:
+    name: WebAssembly text (wabt)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y wabt
+      - run: bash scripts/test_impl_classic.sh wat
+
+  vhdl:
+    name: VHDL (GHDL)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y ghdl
+      - run: bash scripts/test_impl_classic.sh vhdl
+
+  verilog:
+    name: Verilog (Icarus Verilog)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: bash scripts/test_impl_classic.sh verilog
+
+  nasm:
+    name: NASM (x86-64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y nasm gcc
+      - run: bash scripts/test_impl_classic.sh nasm
+
+  nix:
+    name: Nix
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Nix with the official installer script
+        run: |
+          curl -fsSL https://nixos.org/nix/install -o "$RUNNER_TEMP/install-nix.sh"
+          sh "$RUNNER_TEMP/install-nix.sh" --no-daemon
+          echo "$HOME/.nix-profile/bin" >> "$GITHUB_PATH"
+      - run: bash scripts/test_impl_classic.sh nix

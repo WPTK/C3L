@@ -1,0 +1,13 @@
+/ C3L conversions for GNU units. Author: WPTK. License: MIT.
+/ Usage: units -f c3l.units '267 c3l' c3l_star
+/
+/ These are the exact linear relations only. Rounding cannot be written in a
+/ units file: the half-star and quarter-star steps, round half up, the floor
+/ of 1 on the way in and the 0.25 clamp are not here. The results are unrounded.
+/ Results are floating point, so a value such as 2/7 is shown to about 15 digits.
+/
+c3l !
+c3l_star     70 c3l
+c3l_ten      35 c3l
+c3l_hundred  3.5 c3l
+c3l_percent  3.5 c3l

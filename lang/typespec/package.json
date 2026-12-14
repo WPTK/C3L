@@ -1,0 +1,10 @@
+{
+  "name": "c3l-typespec",
+  "private": true,
+  "license": "MIT",
+  "description": "C3L, a 350-point rating scale, in TypeSpec. Maintained by WPTK.",
+  "dependencies": {
+    "@typespec/compiler": "1.19.0",
+    "@typespec/json-schema": "1.19.0"
+  }
+}

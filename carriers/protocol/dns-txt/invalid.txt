@@ -1,0 +1,14 @@
+v=C3L1; score=0/350
+v=C3L1; score=351/350
+v=C3L1; score=267
+v=C3L1; score=267/351
+v=C3L1; score=0267/350
+v=C3L1;score=267/350
+v=C3L1;  score=267/350
+v=c3l1; score=267/350
+v=C3L2; score=267/350
+score=267/350
+v=C3L1; score=267/350; band=Fair
+v=C3L1; score=267/350; band=good
+v=C3L1; score=267/350; extra=1
+v=C3L1; band=Good; score=267/350

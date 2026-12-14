@@ -1,0 +1,9 @@
+name = "c3l_spark"
+description = "SPARK contracts for the C3L scale"
+version = "0.1.0"
+authors = ["WPTK"]
+licenses = "MIT"
+project-files = ["c3l_spark.gpr"]
+
+[[depends-on]]
+gnatprove = "*"

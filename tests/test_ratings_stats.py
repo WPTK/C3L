@@ -19,7 +19,8 @@ import c3l
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = ROOT / "paper" / "sample-ratings.csv"
-STATS = ROOT / "paper" / "stats.json"
+STATS = ROOT / "paper" / "stats-sample.json"
+REAL = ROOT / "paper" / "stats.json"
 SCRIPT = ROOT / "scripts" / "ratings_stats.py"
 
 spec = importlib.util.spec_from_file_location("ratings_stats", SCRIPT)
@@ -167,3 +168,45 @@ def test_wrong_columns_are_an_error(tmp_path):
     path.write_text("Title,C3L Rating\nA,100\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         ratings_stats.main([str(path), "--output", str(tmp_path / "x.json")])
+
+
+# --- the real statistics -----------------------------------------------------
+# paper/stats.json is generated from a private ratings export, so it cannot be
+# regenerated here. These tests check that it is the real one and that it is
+# internally consistent. It holds aggregates only: no titles, authors or reviews.
+
+
+@pytest.fixture(scope="module")
+def real():
+    return json.loads(REAL.read_text(encoding="utf-8"))
+
+
+def test_real_stats_are_not_the_sample(real):
+    assert real["source"] == "ratings"
+
+
+def test_real_stats_hold_aggregates_only(real):
+    assert set(real) == set(json.loads(STATS.read_text(encoding="utf-8")))
+    text = REAL.read_text(encoding="utf-8")
+    for column in ("Title", "Authors", "Review"):
+        assert column not in text
+
+
+def test_real_stats_are_consistent(real):
+    count = real["count_rated"]
+    assert 0 < count <= real["rows"]
+    for key in ("mean", "median", "min", "max"):
+        assert c3l.is_valid(real[key])
+    assert real["min"] <= real["median"] <= real["max"]
+    assert real["min"] <= real["mean"] <= real["max"]
+    assert [b["band"] for b in real["bands"]] == list(c3l.BANDS)
+    assert [(b["low"], b["high"]) for b in real["bands"]] == [c3l.band_range(n) for n in c3l.BANDS]
+    assert sum(b["count"] for b in real["bands"]) == count
+    assert sum(b["count"] for b in real["histogram"]) == count
+    for b in real["bands"]:
+        assert b["share_percent"] == c3l.to_fixed(Fraction(100 * b["count"], count), 1)
+    agreement = real["star_agreement"]
+    assert agreement["matched"] <= agreement["compared"] <= count
+    assert agreement["rate_percent"] == c3l.to_fixed(
+        Fraction(100 * agreement["matched"], agreement["compared"]), 1
+    )

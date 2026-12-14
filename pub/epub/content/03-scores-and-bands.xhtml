@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Scores and bands</title>
+  </head>
+  <body>
+    <section epub:type="chapter" id="scores-and-bands">
+      <h1>Scores and bands</h1>
+      <section id="valid-scores">
+        <h2>Valid scores</h2>
+        <p>A C3L score MUST be an integer. It MUST NOT be less than 1 and MUST NOT be greater than 350.</p>
+        <p>0 is not a score. There is no way to give something no stars.</p>
+        <p>A score MUST NOT have a fractional part. Any calculation defined in this document that produces a score, including aggregation (<a href="06-aggregation.xhtml#aggregation">Aggregation</a>) and conversion from a reference scale (<a href="07-conversion.xhtml#from-reference-scale">From a reference scale</a>), rounds its result to an integer.</p>
+      </section>
+      <section id="bands">
+        <h2>Bands</h2>
+        <p>Each score falls in exactly one of five bands. Each band covers 70 scores.</p>
+        <table id="band-table">
+          <caption>The five bands</caption>
+          <thead>
+            <tr><th>Number</th><th>Band</th><th>Lowest score</th><th>Highest score</th><th>Description (non-normative)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Poor</td><td><span data-check="band_range('Poor')[0]">1</span></td><td><span data-check="band_range('Poor')[1]">70</span></td><td>Significant flaws, low satisfaction, font hurt brain, possibly made you question life choices.</td></tr>
+            <tr><td>2</td><td>Fair</td><td><span data-check="band_range('Fair')[0]">71</span></td><td><span data-check="band_range('Fair')[1]">140</span></td><td>Below average, full of errors, yet still weirdly charming, like a movie so bad it's good.</td></tr>
+            <tr><td>3</td><td>Average</td><td><span data-check="band_range('Average')[0]">141</span></td><td><span data-check="band_range('Average')[1]">210</span></td><td>Meets basic expectations, neutral satisfaction, the oatmeal of ratings: filling but forgettable.</td></tr>
+            <tr><td>4</td><td>Good</td><td><span data-check="band_range('Good')[0]">211</span></td><td><span data-check="band_range('Good')[1]">280</span></td><td>Exceeds expectations, genuinely enjoyable, would probably recommend but might not remember it exists.</td></tr>
+            <tr><td>5</td><td>Excellent</td><td><span data-check="band_range('Excellent')[0]">281</span></td><td><span data-check="band_range('Excellent')[1]">350</span></td><td>Superior quality, outstanding performance, made you feel like you discovered gravity or invented your own complex rating system.</td></tr>
+          </tbody>
+        </table>
+        <p>The band names and their ranges are normative. The descriptions come from the original proposal and are guidance for raters only.</p>
+      </section>
+      <section id="finding-the-band">
+        <h2>Finding the band</h2>
+        <div class="algorithm" id="algo-band">
+          <p>To <em>find the band</em> of a score W:</p>
+          <ol>
+            <li>Let n be W ÷ 70, rounded up to the nearest integer.</li>
+            <li>Return the band whose number in the band table is n.</li>
+          </ol>
+        </div>
+        <div class="example" id="example-band-boundaries">
+          <p>70 ÷ 70 is exactly 1, so 70 is <span data-check="band(70)">Poor</span>. 71 ÷ 70 is a little more than 1 and goes up to 2, so 71 is <span data-check="band(71)">Fair</span>. In the same way 140 is <span data-check="band(140)">Fair</span> and 141 is <span data-check="band(141)">Average</span>, 210 is <span data-check="band(210)">Average</span> and 211 is <span data-check="band(211)">Good</span>, and 280 is <span data-check="band(280)">Good</span> and 281 is <span data-check="band(281)">Excellent</span>.</p>
+        </div>
+      </section>
+    </section>
+  </body>
+</html>

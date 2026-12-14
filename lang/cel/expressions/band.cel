@@ -1,0 +1,5 @@
+type(x) != int || x < 1 || x > 350 ? "" :
+x <= 70 ? "Poor" :
+x <= 140 ? "Fair" :
+x <= 210 ? "Average" :
+x <= 280 ? "Good" : "Excellent"

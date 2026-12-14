@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="intro">
+  <title>Introduction</title>
+  <shortdesc>C3L is a rating scale with 350 points. This document defines the valid scores and the
+  five bands they fall in, a text serialization (<codeph>267/350</codeph>) and its parser, how
+  several scores are aggregated, and how a score is converted to and from 5-star, 10-point,
+  100-point and other scales.</shortdesc>
+  <conbody>
+    <p><i>This section is non-normative.</i></p>
+    <p>The usual rating scales have 3, 5, 10 or 100 points. Each one pushes a rater into a few fixed
+    categories. C3L has 350 points. It was first described in
+    <xref href="https://wptk.org/350.html" format="html" scope="external">The 350-Star Rating
+    System</xref>, and this document is the precise version of that page: what counts as a score, how
+    to write one down, and how to turn one into the scales that everyone else uses.</p>
+    <section id="why-350">
+      <title>Why 350 points</title>
+      <p>The original proposal gives four reasons:</p>
+      <ul>
+        <li><b>Psychological effect.</b> An unusual number breaks the habits that come with familiar
+        scales, so the rater has to think about the rating.</li>
+        <li><b>Enhanced granularity.</b> With 350 discrete points a rater can express small
+        differences. Or just be difficult.</li>
+        <li><b>Comparative depth.</b> Closely rated items can be told apart, which reduces
+        clustering.</li>
+        <li><b>Entertainment value.</b> Somebody has to explain the difference between a 78-star
+        rating and a 103-star rating.</li>
+      </ul>
+    </section>
+    <section id="name">
+      <title>The name</title>
+      <p>350 in Roman numerals is CCCL: three Cs and an L. "C3L" is short for that. The scale is also
+      called the 350-star rating system.</p>
+    </section>
+    <section id="disclaimer">
+      <title>Disclaimer</title>
+      <p>The original proposal closes by describing itself as having "absolutely no backing for it"
+      and "no academic standing outside of unrelated degrees", from "someone who likes books but
+      hates stars". This document keeps that standing. It is exact about the arithmetic and makes no
+      claim that 350 points measure anything better than 5 do.</p>
+    </section>
+  </conbody>
+</concept>

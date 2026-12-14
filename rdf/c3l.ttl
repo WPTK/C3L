@@ -1,0 +1,105 @@
+@prefix c3l:     <https://wptk.github.io/C3L/ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:  <https://schema.org/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# C3L vocabulary: a 350-point rating scale.
+# A score is an integer from 1 to 350. Its serialization is "N/350".
+# Bands: Poor 1-70, Fair 71-140, Average 141-210, Good 211-280, Excellent 281-350.
+
+<https://wptk.github.io/C3L/ns> a owl:Ontology ;
+    dcterms:title "C3L vocabulary"@en ;
+    dcterms:description "Terms for a C3L rating: an integer score from 1 to 350, its serialization N/350, and its band."@en ;
+    dcterms:creator "WPTK" ;
+    dcterms:license <https://opensource.org/license/mit> ;
+    rdfs:comment "The score range 1 to 350 is a datatype restriction on xsd:integer. That a band, a serialization and a score agree is checked by the SHACL shapes in shapes.ttl, not by OWL."@en .
+
+# Datatype
+
+c3l:ScoreValue a rdfs:Datatype ;
+    rdfs:label "C3L score value"@en ;
+    rdfs:comment "An integer from 1 to 350 inclusive."@en ;
+    owl:onDatatype xsd:integer ;
+    owl:withRestrictions ( [ xsd:minInclusive 1 ] [ xsd:maxInclusive 350 ] ) .
+
+# Classes
+
+c3l:Rating a owl:Class ;
+    rdfs:label "C3L rating"@en ;
+    rdfs:comment "A rating on the C3L scale. It has one score."@en ;
+    rdfs:subClassOf schema:Rating ;
+    skos:closeMatch schema:Rating ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty schema:bestRating ; owl:hasValue 350 ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty schema:worstRating ; owl:hasValue 1 ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty c3l:score ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+c3l:Band a owl:Class ;
+    rdfs:label "C3L band"@en ;
+    rdfs:comment "One of the five named ranges of scores."@en ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( c3l:Poor c3l:Fair c3l:Average c3l:Good c3l:Excellent ) ] .
+
+# Properties
+
+c3l:score a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "score"@en ;
+    rdfs:comment "The score of a rating: an integer from 1 to 350."@en ;
+    rdfs:domain c3l:Rating ;
+    rdfs:range c3l:ScoreValue ;
+    rdfs:subPropertyOf schema:ratingValue ;
+    skos:closeMatch schema:ratingValue .
+
+c3l:serialization a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "serialization"@en ;
+    rdfs:comment "The score written as N/350, with no leading zeros, for example 267/350."@en ;
+    rdfs:domain c3l:Rating ;
+    rdfs:range xsd:string .
+
+c3l:band a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "band"@en ;
+    rdfs:comment "The band the score of a rating falls in."@en ;
+    rdfs:domain c3l:Rating ;
+    rdfs:range c3l:Band .
+
+c3l:lowestScore a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "lowest score"@en ;
+    rdfs:comment "The lowest score of a band, inclusive."@en ;
+    rdfs:domain c3l:Band ;
+    rdfs:range c3l:ScoreValue .
+
+c3l:highestScore a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "highest score"@en ;
+    rdfs:comment "The highest score of a band, inclusive."@en ;
+    rdfs:domain c3l:Band ;
+    rdfs:range c3l:ScoreValue .
+
+# Bands. The Schema.org ends of the scale (bestRating 350, worstRating 1) are the
+# restrictions on c3l:Rating above.
+
+c3l:Poor a c3l:Band, owl:NamedIndividual ;
+    c3l:lowestScore 1 ;
+    c3l:highestScore 70 ;
+    rdfs:label "Poor"@en .
+
+c3l:Fair a c3l:Band, owl:NamedIndividual ;
+    c3l:lowestScore 71 ;
+    c3l:highestScore 140 ;
+    rdfs:label "Fair"@en .
+
+c3l:Average a c3l:Band, owl:NamedIndividual ;
+    c3l:lowestScore 141 ;
+    c3l:highestScore 210 ;
+    rdfs:label "Average"@en .
+
+c3l:Good a c3l:Band, owl:NamedIndividual ;
+    c3l:lowestScore 211 ;
+    c3l:highestScore 280 ;
+    rdfs:label "Good"@en .
+
+c3l:Excellent a c3l:Band, owl:NamedIndividual ;
+    c3l:lowestScore 281 ;
+    c3l:highestScore 350 ;
+    rdfs:label "Excellent"@en .

@@ -1,0 +1,4 @@
+session C3L = HOL +
+  options [document = false]
+  theories
+    C3L

@@ -1,5 +1,8 @@
+# Every text file is checked out with LF on every platform. Several tools here (ecmarkup, bash,
+# byte-for-byte artifact tests) need that, and Windows would otherwise convert to CRLF.
+* text=auto eol=lf
+
 # Ecmarkup's linter and bash both need LF line endings, also on Windows checkouts.
 *.emu text eol=lf
 *.sh text eol=lf
-*.tsv text eol=lf
-impl/** text eol=lf
+pub/** text eol=lf
