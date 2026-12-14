@@ -46,12 +46,12 @@ definition q_of :: "int \<Rightarrow> int" where
   "q_of w = min 20 (max 1 (q_raw w))"
 
 text \<open>From q quarter units back to a score: max(1, round(350 q / 20)).\<close>
-definition back :: "int \<Rightarrow> int" where
-  "back q = max 1 (round_div (350 * q) 20)"
+definition from_quarter :: "int \<Rightarrow> int" where
+  "from_quarter q = max 1 (round_div (350 * q) 20)"
 
 text \<open>The round trip: score, quarter stars, score.\<close>
 definition rt :: "int \<Rightarrow> int" where
-  "rt w = back (q_of w)"
+  "rt w = from_quarter (q_of w)"
 
 text \<open>The 32 scores whose band changes.\<close>
 definition changed :: "int \<Rightarrow> bool" where
@@ -138,6 +138,7 @@ proof -
   let ?q = "(2 * s + n) div (2 * n)"
   let ?m = "(2 * s + n) mod (2 * n)"
   have eq: "?q * (2 * n) + ?m = 2 * s + n" by (rule div_mult_mod_eq)
+  have eq2: "2 * (n * ?q) + ?m = 2 * s + n" using eq by (simp add: algebra_simps)
   have m0: "0 \<le> ?m" by (rule pos_mod_sign[OF n2])
   have m1: "?m < 2 * n" by (rule pos_mod_bound[OF n2])
   have lo: "1 \<le> ?q"
@@ -145,14 +146,14 @@ proof -
     assume "\<not> 1 \<le> ?q"
     hence q0: "?q \<le> 0" by linarith
     have "n * ?q \<le> 0" by (rule mult_nonneg_nonpos[OF n0 q0])
-    thus False using eq m1 s1 n1 by linarith
+    thus False using eq2 m1 s1 n1 by linarith
   qed
   have hi: "?q \<le> 350"
   proof (rule ccontr)
     assume "\<not> ?q \<le> 350"
     hence q1: "351 \<le> ?q" by linarith
     have "n * 351 \<le> n * ?q" by (rule mult_left_mono[OF q1 n0])
-    thus False using eq m0 s2 n1 by linarith
+    thus False using eq2 m0 s2 n1 by linarith
   qed
   show ?thesis unfolding round_div_def using lo hi by blast
 qed
@@ -209,13 +210,14 @@ proof -
   let ?q = "(2 * (350 * s) + m) div (2 * m)"
   let ?r = "(2 * (350 * s) + m) mod (2 * m)"
   have eq: "?q * (2 * m) + ?r = 2 * (350 * s) + m" by (rule div_mult_mod_eq)
+  have eq2: "2 * (m * ?q) + ?r = 2 * (350 * s) + m" using eq by (simp add: algebra_simps)
   have r0: "0 \<le> ?r" by (rule pos_mod_sign[OF m2])
   have hi: "?q \<le> 350"
   proof (rule ccontr)
     assume "\<not> ?q \<le> 350"
     hence q1: "351 \<le> ?q" by linarith
     have "m * 351 \<le> m * ?q" by (rule mult_left_mono[OF q1 m1])
-    thus False using eq r0 s1 m0 by linarith
+    thus False using eq2 r0 s1 m0 by linarith
   qed
   show ?thesis unfolding from_scale_def round_div_def valid_def
     using hi by (auto simp add: max_def)
