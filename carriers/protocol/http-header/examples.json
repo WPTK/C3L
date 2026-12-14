@@ -1,0 +1,31 @@
+{
+  "valid": [
+    {"value": "1", "score": 1, "band": null},
+    {"value": "267", "score": 267, "band": null},
+    {"value": "267;band=Good", "score": 267, "band": "Good"},
+    {"value": "70;band=Poor", "score": 70, "band": "Poor"},
+    {"value": "71;band=Fair", "score": 71, "band": "Fair"},
+    {"value": "350;band=Excellent", "score": 350, "band": "Excellent"},
+    {"value": "175;band=Average;source=\"reviewer\"", "score": 175, "band": "Average"},
+    {"value": "267;band=Fair;band=Good", "score": 267, "band": "Good"},
+    {"value": "  267  ", "score": 267, "band": null}
+  ],
+  "invalid": [
+    "0",
+    "351",
+    "-5",
+    "267.5",
+    "267.0",
+    "\"267\"",
+    "Good",
+    "?1",
+    "",
+    "267/350",
+    "267;band=Fair",
+    "267;band=good",
+    "267;band=\"Good\"",
+    "267;band",
+    "267;band=Good;band=Fair",
+    "1000000"
+  ]
+}

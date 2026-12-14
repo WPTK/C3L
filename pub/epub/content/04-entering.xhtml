@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Entering a score</title>
+  </head>
+  <body>
+    <section epub:type="chapter" id="entering">
+      <h1>Entering a score</h1>
+      <section id="input-methods">
+        <h2>Input methods</h2>
+        <p>A rater can enter a score in three ways:</p>
+        <dl>
+          <dt>Number input</dt>
+          <dd>The rater types the score as a number.</dd>
+          <dt>Slider</dt>
+          <dd>The rater drags a control along a track that runs from 1 to 350.</dd>
+          <dt>Incremental selector</dt>
+          <dd>The rater moves the score up or down in fixed steps, for example with plus and minus buttons.</dd>
+        </dl>
+        <p>Whichever method is used, the value that an input control hands on MUST be a C3L score as defined in <a href="03-scores-and-bands.xhtml#valid-scores">Valid scores</a>. In particular:</p>
+        <ul>
+          <li>A number input MUST NOT accept 0, a number greater than 350, a negative number, or a number with a fractional part. It MUST NOT quietly change such an entry into a valid score; the rater has to correct it.</li>
+          <li>A slider MUST have a lowest position of 1, a highest position of 350, and a step of 1.</li>
+          <li>An incremental selector MUST move in whole-number steps, MUST NOT go below 1 and MUST NOT go above 350.</li>
+        </ul>
+        <p>An input control SHOULD show the band of the current score, and MAY show the five bands as labeled segments of the track.</p>
+      </section>
+      <section id="quiz">
+        <h2>The quiz</h2>
+        <p><em>This section is non-normative.</em></p>
+        <p>The original proposal offers five questions to help a rater settle on a score:</p>
+        <ol>
+          <li><em>Story development.</em> Did the plot unfold gracefully or trip over itself?</li>
+          <li><em>Character depth.</em> Were they cardboard cutouts or oddly relatable human beings?</li>
+          <li><em>Pacing.</em> Was it a sprint, a marathon, or a belly-crawl over glass?</li>
+          <li><em>Originality.</em> Did this break new ground, or was it a pile of tropes?</li>
+          <li><em>Overall enjoyment.</em> Would you repeat it voluntarily or under duress?</li>
+        </ol>
+        <p>The questions have no point weights, and no calculation turns the answers into a score. They are there to make the rater think. The score is still whatever the rater says it is.</p>
+      </section>
+    </section>
+  </body>
+</html>

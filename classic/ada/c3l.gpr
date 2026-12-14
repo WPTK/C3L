@@ -1,0 +1,11 @@
+project C3L is
+   for Languages use ("Ada");
+   for Source_Dirs use ("src");
+   for Object_Dir use "_build/obj";
+   for Exec_Dir use "_build";
+   for Main use ("vectors.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2012", "-gnata", "-gnatwa", "-O1");
+   end Compiler;
+end C3L;

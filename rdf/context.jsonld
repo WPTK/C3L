@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "id": "@id",
+    "type": "@type",
+    "c3l": "https://wptk.github.io/C3L/ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "Rating": "c3l:Rating",
+    "Band": "c3l:Band",
+    "score": "c3l:score",
+    "serialization": "c3l:serialization",
+    "band": {
+      "@id": "c3l:band",
+      "@type": "@vocab"
+    },
+    "lowestScore": "c3l:lowestScore",
+    "highestScore": "c3l:highestScore",
+    "Poor": "c3l:Poor",
+    "Fair": "c3l:Fair",
+    "Average": "c3l:Average",
+    "Good": "c3l:Good",
+    "Excellent": "c3l:Excellent"
+  }
+}

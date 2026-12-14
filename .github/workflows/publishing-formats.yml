@@ -1,0 +1,138 @@
+name: Publishing formats
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publishing-formats-${{ github.ref }}
+  cancel-in-progress: true
+
+# One job per format, so a failure names the format. Each job installs its own tools and runs
+# scripts/build_publishing_formats.sh for that format only. Tool versions: see pub/README.md.
+jobs:
+  numbers:
+    name: Numbers match the reference implementation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install pytest
+      - run: python -m pytest tests/test_publishing_numbers.py
+
+  asciidoc:
+    name: AsciiDoc
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo gem install asciidoctor -v 2.0.26 --no-document
+      - run: scripts/build_publishing_formats.sh out asciidoc
+
+  epub:
+    name: EPUB 3 (EPUBCheck 5.4.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: scripts/build_publishing_formats.sh out epub
+
+  jats:
+    name: JATS 1.3 (DTD)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      - run: scripts/build_publishing_formats.sh out jats
+
+  akn:
+    name: Akoma Ntoso 3.0 (XSD)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      - run: scripts/build_publishing_formats.sh out akn
+
+  srfi:
+    name: SRFI-style (vnu 26.12.12, chibi-scheme)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      # chibi-scheme is not in every Ubuntu release, so build the pinned release.
+      - name: Build chibi-scheme 0.12
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/chibi.tgz" https://github.com/ashinn/chibi-scheme/archive/refs/tags/0.12.tar.gz
+          echo "b70a1147bc70a0f90df3fb6081bc99808237fd17a9accf9ee7a2cc20d95a4df0  $RUNNER_TEMP/chibi.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/chibi.tgz" -C "$RUNNER_TEMP"
+          make -C "$RUNNER_TEMP/chibi-scheme-0.12"
+          sudo make -C "$RUNNER_TEMP/chibi-scheme-0.12" install
+          sudo ldconfig
+      - run: chibi-scheme -V | head -1
+      - run: scripts/build_publishing_formats.sh out srfi
+
+  sphinx:
+    name: Sphinx 9.1.1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install sphinx==9.1.1
+      - run: scripts/build_publishing_formats.sh out sphinx
+
+  org:
+    name: Org mode (Emacs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y emacs-nox
+      - run: emacs --version | head -1
+      - run: scripts/build_publishing_formats.sh out org
+
+  eip:
+    name: EIP-style (eipw 0.11.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: cargo install eipw --version 0.11.0 --locked
+      - run: echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - run: scripts/build_publishing_formats.sh out eip
+
+  groff-ms:
+    name: groff ms
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y groff
+      - run: groff --version | head -1
+      - run: scripts/build_publishing_formats.sh out groff-ms
+
+  sgml:
+    name: SGML (OpenSP 1.5.2)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y opensp
+      - run: scripts/build_publishing_formats.sh out sgml

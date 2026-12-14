@@ -1,0 +1,16 @@
+# Ratings whose stated band is not the band their score falls in.
+# Run over the ratings plus c3l.ttl.
+PREFIX c3l: <https://wptk.github.io/C3L/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?rating ?score ?stated ?expected
+WHERE {
+  ?rating a c3l:Rating ;
+          c3l:score ?score ;
+          c3l:band ?stated .
+  FILTER (datatype(?score) = xsd:integer && ?score >= 1 && ?score <= 350)
+  BIND (xsd:integer(70 * FLOOR((?score - 1) / 70) + 1) AS ?lowest)
+  ?expected c3l:lowestScore ?lowest .
+  FILTER (?stated != ?expected)
+}
+ORDER BY ?rating

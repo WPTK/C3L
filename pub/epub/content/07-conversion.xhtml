@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Conversion</title>
+  </head>
+  <body>
+    <section epub:type="chapter" id="conversion">
+      <h1>Conversion</h1>
+      <section id="to-reference-scale">
+        <h2>To a reference scale</h2>
+        <div class="algorithm" id="algo-to-scale">
+          <p>To <em>convert to a reference scale</em> a score W, given the scale's maximum M:</p>
+          <ol>
+            <li>If M is not greater than 0, return failure.</li>
+            <li>Return W × M ÷ 350.</li>
+          </ol>
+        </div>
+        <p>The result is a value on the reference scale, not a C3L score, so it can have decimals. The algorithm itself does not round. A program that shows the result with a fixed number of decimals MUST round at the last decimal shown, with exact halves going up.</p>
+        <p class="note"><strong>Note:</strong> W ÷ 350 is the score normalized to the range 0 to 1. The original proposal calls it p.</p>
+      </section>
+      <section id="from-reference-scale">
+        <h2>From a reference scale</h2>
+        <div class="algorithm" id="algo-from-scale">
+          <p>To <em>convert from a reference scale</em> a value S, given the scale's maximum M:</p>
+          <ol>
+            <li>If M is not greater than 0, return failure.</li>
+            <li>If S is less than 0 or greater than M, return failure.</li>
+            <li>Let W be 350 × (S ÷ M), rounded.</li>
+            <li>If W is less than 1, set W to 1.</li>
+            <li>Return W.</li>
+          </ol>
+        </div>
+        <p>The result is always a C3L score. The floor of 1 in step 4 exists because a reference scale can hold 0 and C3L cannot.</p>
+        <div class="example" id="example-from">
+          <p>7.5 on a 10-point scale is 350 × 0.75 = 262.5, which goes up to <span data-check="from_scale('7.5', 10)">263</span>.</p>
+          <p>0 stars on a 5-star scale is 350 × 0 = 0, which is raised to <span data-check="from_scale(0, 5)">1</span>.</p>
+        </div>
+      </section>
+      <section id="common-scales">
+        <h2>Common reference scales</h2>
+        <p>The table below applies the two algorithms above to six common scales. The last column converts a score of 267 and shows two decimals.</p>
+        <table id="scale-table">
+          <caption>Common reference scales</caption>
+          <thead>
+            <tr><th>Scale</th><th>M</th><th>From C3L</th><th>To C3L, before rounding</th><th>267 is</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>5-star</td><td>5</td><td>W ÷ 70</td><td>70 × S</td><td><span data-check="to_fixed(to_scale(267, 5), 2)">3.81</span></td></tr>
+            <tr><td>10-point (IMDb-style)</td><td>10</td><td>W ÷ 35</td><td>35 × S</td><td><span data-check="to_fixed(to_scale(267, 10), 2)">7.63</span></td></tr>
+            <tr><td>100-point (Metacritic-style)</td><td>100</td><td>W ÷ 3.5</td><td>3.5 × S</td><td><span data-check="to_fixed(to_scale(267, 100), 2)">76.29</span></td></tr>
+            <tr><td>Percentage</td><td>100</td><td>W ÷ 3.5, with a percent sign</td><td>3.5 × S</td><td><span data-check="to_fixed(to_scale(267, 100), 2)">76.29</span>%</td></tr>
+            <tr><td>4.0 scale (GPA-style)</td><td>4</td><td>W ÷ 87.5</td><td>87.5 × S</td><td><span data-check="to_fixed(to_scale(267, 4), 2)">3.05</span></td></tr>
+            <tr><td>3-star</td><td>3</td><td>3 × W ÷ 350</td><td>350 × S ÷ 3</td><td><span data-check="to_fixed(to_scale(267, 3), 2)">2.29</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </body>
+</html>

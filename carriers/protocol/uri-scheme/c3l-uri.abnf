@@ -1,0 +1,15 @@
+; C3L URI, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; The scheme name is matched case-insensitively (ABNF quoted strings already are).
+; Matches exactly "c3l:1" through "c3l:350".
+
+c3l-uri      = "c3l:" score
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39

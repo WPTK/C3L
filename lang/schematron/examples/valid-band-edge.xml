@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rating xmlns="https://wptk.github.io/C3L/schematron/">
+  <title>Example Book Three</title>
+  <score>70</score>
+  <serialized>70/350</serialized>
+  <band>Poor</band>
+</rating>

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>C3L calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pick a C3L score and read its band and star values. HTML and CSS only.">
+  <link rel="stylesheet" href="../../base.css">
+  <style>
+:root {
+  color-scheme: light dark;
+  --font: "Arimo", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --bg-0: #ffffff;
+  --bg-1: #f4f4f5;
+  --text-0: #111113;
+  --text-1: #5b5b63;
+  --line: #d9d9de;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-0: #111113;
+    --bg-1: #1b1b1f;
+    --text-0: #f2f2f3;
+    --text-1: #a3a3ad;
+    --line: #34343b;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+p { margin: 0 0 1.5rem; color: var(--text-1); }
+label { display: block; margin-bottom: 0.5rem; font-weight: 700; }
+select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--text-0);
+  border-radius: 0;
+  background: var(--bg-0);
+  color: var(--text-0);
+  font: inherit;
+}
+select:focus-visible { outline: 2px solid var(--text-0); outline-offset: 2px; }
+.results { margin-top: 2rem; border-top: 1px solid var(--line); }
+.prompt { margin: 1rem 0 0; }
+.result { display: none; margin: 0; }
+.result div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.result dt { color: var(--text-1); }
+.result dd { margin: 0; font-weight: 700; text-align: right; }
+form:has(option[value]:not([value=""]):checked) .prompt { display: none; }
+form:has(option[value="1"]:checked) .r1 { display: block; }
+form:has(option[value="2"]:checked) .r2 { display: block; }
+form:has(option[value="3"]:checked) .r3 { display: block; }
+form:has(option[value="4"]:checked) .r4 { display: block; }
+form:has(option[value="5"]:checked) .r5 { display: block; }
+form:has(option[value="6"]:checked) .r6 { display: block; }
+form:has(option[value="7"]:checked) .r7 { display: block; }
+form:has(option[value="8"]:checked) .r8 { display: block; }
+form:has(option[value="9"]:checked) .r9 { display: block; }
+form:has(option[value="10"]:checked) .r10 { display: block; }
+form:has(option[value="11"]:checked) .r11 { display: block; }
+form:has(option[value="12"]:checked) .r12 { display: block; }
+form:has(option[value="13"]:checked) .r13 { display: block; }
+form:has(option[value="14"]:checked) .r14 { display: block; }
+form:has(option[value="15"]:checked) .r15 { display: block; }
+form:has(option[value="16"]:checked) .r16 { display: block; }
+form:has(option[value="17"]:checked) .r17 { display: block; }
+form:has(option[value="18"]:checked) .r18 { display: block; }
+form:has(option[value="19"]:checked) .r19 { display: block; }
+form:has(option[value="20"]:checked) .r20 { display: block; }
+form:has(option[value="21"]:checked) .r21 { display: block; }
+form:has(option[value="22"]:checked) .r22 { display: block; }
+form:has(option[value="23"]:checked) .r23 { display: block; }
+form:has(option[value="24"]:checked) .r24 { display: block; }
+form:has(option[value="25"]:checked) .r25 { display: block; }
+form:has(option[value="26"]:checked) .r26 { display: block; }
+form:has(option[value="27"]:checked) .r27 { display: block; }
+form:has(option[value="28"]:checked) .r28 { display: block; }
+form:has(option[value="29"]:checked) .r29 { display: block; }
+form:has(option[value="30"]:checked) .r30 { display: block; }
+form:has(option[value="31"]:checked) .r31 { display: block; }
+form:has(option[value="32"]:checked) .r32 { display: block; }
+form:has(option[value="33"]:checked) .r33 { display: block; }
+form:has(option[value="34"]:checked) .r34 { display: block; }
+form:has(option[value="35"]:checked) .r35 { display: block; }
+form:has(option[value="36"]:checked) .r36 { display: block; }
+form:has(option[value="37"]:checked) .r37 { display: block; }
+form:has(option[value="38"]:checked) .r38 { display: block; }
+form:has(option[value="39"]:checked) .r39 { display: block; }
+form:has(option[value="40"]:checked) .r40 { display: block; }
+form:has(option[value="41"]:checked) .r41 { display: block; }
+form:has(option[value="42"]:checked) .r42 { display: block; }
+form:has(option[value="43"]:checked) .r43 { display: block; }
+form:has(option[value="44"]:checked) .r44 { display: block; }
+form:has(option[value="45"]:checked) .r45 { display: block; }
+form:has(option[value="46"]:checked) .r46 { display: block; }
+form:has(option[value="47"]:checked) .r47 { display: block; }
+form:has(option[value="48"]:checked) .r48 { display: block; }
+form:has(option[value="49"]:checked) .r49 { display: block; }
+form:has(option[value="50"]:checked) .r50 { display: block; }
+form:has(option[value="51"]:checked) .r51 { display: block; }
+form:has(option[value="52"]:checked) .r52 { display: block; }
+form:has(option[value="53"]:checked) .r53 { display: block; }
+form:has(option[value="54"]:checked) .r54 { display: block; }
+form:has(option[value="55"]:checked) .r55 { display: block; }
+form:has(option[value="56"]:checked) .r56 { display: block; }
+form:has(option[value="57"]:checked) .r57 { display: block; }
+form:has(option[value="58"]:checked) .r58 { display: block; }
+form:has(option[value="59"]:checked) .r59 { display: block; }
+form:has(option[value="60"]:checked) .r60 { display: block; }
+form:has(option[value="61"]:checked) .r61 { display: block; }
+form:has(option[value="62"]:checked) .r62 { display: block; }
+form:has(option[value="63"]:checked) .r63 { display: block; }
+form:has(option[value="64"]:checked) .r64 { display: block; }
+form:has(option[value="65"]:checked) .r65 { display: block; }
+form:has(option[value="66"]:checked) .r66 { display: block; }
+form:has(option[value="67"]:checked) .r67 { display: block; }
+form:has(option[value="68"]:checked) .r68 { display: block; }
+form:has(option[value="69"]:checked) .r69 { display: block; }
+form:has(option[value="70"]:checked) .r70 { display: block; }
+form:has(option[value="71"]:checked) .r71 { display: block; }
+form:has(option[value="72"]:checked) .r72 { display: block; }
+form:has(option[value="73"]:checked) .r73 { display: block; }
+form:has(option[value="74"]:checked) .r74 { display: block; }
+form:has(option[value="75"]:checked) .r75 { display: block; }
+form:has(option[value="76"]:checked) .r76 { display: block; }
+form:has(option[value="77"]:checked) .r77 { display: block; }
+form:has(option[value="78"]:checked) .r78 { display: block; }
+form:has(option[value="79"]:checked) .r79 { display: block; }
+form:has(option[value="80"]:checked) .r80 { display: block; }
+form:has(option[value="81"]:checked) .r81 { display: block; }
+form:has(option[value="82"]:checked) .r82 { display: block; }
+form:has(option[value="83"]:checked) .r83 { display: block; }
+form:has(option[value="84"]:checked) .r84 { display: block; }
+form:has(option[value="85"]:checked) .r85 { display: block; }
+form:has(option[value="86"]:checked) .r86 { display: block; }
+form:has(option[value="87"]:checked) .r87 { display: block; }
+form:has(option[value="88"]:checked) .r88 { display: block; }
+form:has(option[value="89"]:checked) .r89 { display: block; }
+form:has(option[value="90"]:checked) .r90 { display: block; }
+form:has(option[value="91"]:checked) .r91 { display: block; }
+form:has(option[value="92"]:checked) .r92 { display: block; }
+form:has(option[value="93"]:checked) .r93 { display: block; }
+form:has(option[value="94"]:checked) .r94 { display: block; }
+form:has(option[value="95"]:checked) .r95 { display: block; }
+form:has(option[value="96"]:checked) .r96 { display: block; }
+form:has(option[value="97"]:checked) .r97 { display: block; }
+form:has(option[value="98"]:checked) .r98 { display: block; }
+form:has(option[value="99"]:checked) .r99 { display: block; }
+form:has(option[value="100"]:checked) .r100 { display: block; }
+form:has(option[value="101"]:checked) .r101 { display: block; }
+form:has(option[value="102"]:checked) .r102 { display: block; }
+form:has(option[value="103"]:checked) .r103 { display: block; }
+form:has(option[value="104"]:checked) .r104 { display: block; }
+form:has(option[value="105"]:checked) .r105 { display: block; }
+form:has(option[value="106"]:checked) .r106 { display: block; }
+form:has(option[value="107"]:checked) .r107 { display: block; }
+form:has(option[value="108"]:checked) .r108 { display: block; }
+form:has(option[value="109"]:checked) .r109 { display: block; }
+form:has(option[value="110"]:checked) .r110 { display: block; }
+form:has(option[value="111"]:checked) .r111 { display: block; }
+form:has(option[value="112"]:checked) .r112 { display: block; }
+form:has(option[value="113"]:checked) .r113 { display: block; }
+form:has(option[value="114"]:checked) .r114 { display: block; }
+form:has(option[value="115"]:checked) .r115 { display: block; }
+form:has(option[value="116"]:checked) .r116 { display: block; }
+form:has(option[value="117"]:checked) .r117 { display: block; }
+form:has(option[value="118"]:checked) .r118 { display: block; }
+form:has(option[value="119"]:checked) .r119 { display: block; }
+form:has(option[value="120"]:checked) .r120 { display: block; }
+form:has(option[value="121"]:checked) .r121 { display: block; }
+form:has(option[value="122"]:checked) .r122 { display: block; }
+form:has(option[value="123"]:checked) .r123 { display: block; }
+form:has(option[value="124"]:checked) .r124 { display: block; }
+form:has(option[value="125"]:checked) .r125 { display: block; }
+form:has(option[value="126"]:checked) .r126 { display: block; }
+form:has(option[value="127"]:checked) .r127 { display: block; }
+form:has(option[value="128"]:checked) .r128 { display: block; }
+form:has(option[value="129"]:checked) .r129 { display: block; }
+form:has(option[value="130"]:checked) .r130 { display: block; }
+form:has(option[value="131"]:checked) .r131 { display: block; }
+form:has(option[value="132"]:checked) .r132 { display: block; }
+form:has(option[value="133"]:checked) .r133 { display: block; }
+form:has(option[value="134"]:checked) .r134 { display: block; }
+form:has(option[value="135"]:checked) .r135 { display: block; }
+form:has(option[value="136"]:checked) .r136 { display: block; }
+form:has(option[value="137"]:checked) .r137 { display: block; }
+form:has(option[value="138"]:checked) .r138 { display: block; }
+form:has(option[value="139"]:checked) .r139 { display: block; }
+form:has(option[value="140"]:checked) .r140 { display: block; }
+form:has(option[value="141"]:checked) .r141 { display: block; }
+form:has(option[value="142"]:checked) .r142 { display: block; }
+form:has(option[value="143"]:checked) .r143 { display: block; }
+form:has(option[value="144"]:checked) .r144 { display: block; }
+form:has(option[value="145"]:checked) .r145 { display: block; }
+form:has(option[value="146"]:checked) .r146 { display: block; }
+form:has(option[value="147"]:checked) .r147 { display: block; }
+form:has(option[value="148"]:checked) .r148 { display: block; }
+form:has(option[value="149"]:checked) .r149 { display: block; }
+form:has(option[value="150"]:checked) .r150 { display: block; }
+form:has(option[value="151"]:checked) .r151 { display: block; }
+form:has(option[value="152"]:checked) .r152 { display: block; }
+form:has(option[value="153"]:checked) .r153 { display: block; }
+form:has(option[value="154"]:checked) .r154 { display: block; }
+form:has(option[value="155"]:checked) .r155 { display: block; }
+form:has(option[value="156"]:checked) .r156 { display: block; }
+form:has(option[value="157"]:checked) .r157 { display: block; }
+form:has(option[value="158"]:checked) .r158 { display: block; }
+form:has(option[value="159"]:checked) .r159 { display: block; }
+form:has(option[value="160"]:checked) .r160 { display: block; }
+form:has(option[value="161"]:checked) .r161 { display: block; }
+form:has(option[value="162"]:checked) .r162 { display: block; }
+form:has(option[value="163"]:checked) .r163 { display: block; }
+form:has(option[value="164"]:checked) .r164 { display: block; }
+form:has(option[value="165"]:checked) .r165 { display: block; }
+form:has(option[value="166"]:checked) .r166 { display: block; }
+form:has(option[value="167"]:checked) .r167 { display: block; }
+form:has(option[value="168"]:checked) .r168 { display: block; }
+form:has(option[value="169"]:checked) .r169 { display: block; }
+form:has(option[value="170"]:checked) .r170 { display: block; }
+form:has(option[value="171"]:checked) .r171 { display: block; }
+form:has(option[value="172"]:checked) .r172 { display: block; }
+form:has(option[value="173"]:checked) .r173 { display: block; }
+form:has(option[value="174"]:checked) .r174 { display: block; }
+form:has(option[value="175"]:checked) .r175 { display: block; }
+form:has(option[value="176"]:checked) .r176 { display: block; }
+form:has(option[value="177"]:checked) .r177 { display: block; }
+form:has(option[value="178"]:checked) .r178 { display: block; }
+form:has(option[value="179"]:checked) .r179 { display: block; }
+form:has(option[value="180"]:checked) .r180 { display: block; }
+form:has(option[value="181"]:checked) .r181 { display: block; }
+form:has(option[value="182"]:checked) .r182 { display: block; }
+form:has(option[value="183"]:checked) .r183 { display: block; }
+form:has(option[value="184"]:checked) .r184 { display: block; }
+form:has(option[value="185"]:checked) .r185 { display: block; }
+form:has(option[value="186"]:checked) .r186 { display: block; }
+form:has(option[value="187"]:checked) .r187 { display: block; }
+form:has(option[value="188"]:checked) .r188 { display: block; }
+form:has(option[value="189"]:checked) .r189 { display: block; }
+form:has(option[value="190"]:checked) .r190 { display: block; }
+form:has(option[value="191"]:checked) .r191 { display: block; }
+form:has(option[value="192"]:checked) .r192 { display: block; }
+form:has(option[value="193"]:checked) .r193 { display: block; }
+form:has(option[value="194"]:checked) .r194 { display: block; }
+form:has(option[value="195"]:checked) .r195 { display: block; }
+form:has(option[value="196"]:checked) .r196 { display: block; }
+form:has(option[value="197"]:checked) .r197 { display: block; }
+form:has(option[value="198"]:checked) .r198 { display: block; }
+form:has(option[value="199"]:checked) .r199 { display: block; }
+form:has(option[value="200"]:checked) .r200 { display: block; }
+form:has(option[value="201"]:checked) .r201 { display: block; }
+form:has(option[value="202"]:checked) .r202 { display: block; }
+form:has(option[value="203"]:checked) .r203 { display: block; }
+form:has(option[value="204"]:checked) .r204 { display: block; }
+form:has(option[value="205"]:checked) .r205 { display: block; }
+form:has(option[value="206"]:checked) .r206 { display: block; }
+form:has(option[value="207"]:checked) .r207 { display: block; }
+form:has(option[value="208"]:checked) .r208 { display: block; }
+form:has(option[value="209"]:checked) .r209 { display: block; }
+form:has(option[value="210"]:checked) .r210 { display: block; }
+form:has(option[value="211"]:checked) .r211 { display: block; }
+form:has(option[value="212"]:checked) .r212 { display: block; }
+form:has(option[value="213"]:checked) .r213 { display: block; }
+form:has(option[value="214"]:checked) .r214 { display: block; }
+form:has(option[value="215"]:checked) .r215 { display: block; }
+form:has(option[value="216"]:checked) .r216 { display: block; }
+form:has(option[value="217"]:checked) .r217 { display: block; }
+form:has(option[value="218"]:checked) .r218 { display: block; }
+form:has(option[value="219"]:checked) .r219 { display: block; }
+form:has(option[value="220"]:checked) .r220 { display: block; }
+form:has(option[value="221"]:checked) .r221 { display: block; }
+form:has(option[value="222"]:checked) .r222 { display: block; }
+form:has(option[value="223"]:checked) .r223 { display: block; }
+form:has(option[value="224"]:checked) .r224 { display: block; }
+form:has(option[value="225"]:checked) .r225 { display: block; }
+form:has(option[value="226"]:checked) .r226 { display: block; }
+form:has(option[value="227"]:checked) .r227 { display: block; }
+form:has(option[value="228"]:checked) .r228 { display: block; }
+form:has(option[value="229"]:checked) .r229 { display: block; }
+form:has(option[value="230"]:checked) .r230 { display: block; }
+form:has(option[value="231"]:checked) .r231 { display: block; }
+form:has(option[value="232"]:checked) .r232 { display: block; }
+form:has(option[value="233"]:checked) .r233 { display: block; }
+form:has(option[value="234"]:checked) .r234 { display: block; }
+form:has(option[value="235"]:checked) .r235 { display: block; }
+form:has(option[value="236"]:checked) .r236 { display: block; }
+form:has(option[value="237"]:checked) .r237 { display: block; }
+form:has(option[value="238"]:checked) .r238 { display: block; }
+form:has(option[value="239"]:checked) .r239 { display: block; }
+form:has(option[value="240"]:checked) .r240 { display: block; }
+form:has(option[value="241"]:checked) .r241 { display: block; }
+form:has(option[value="242"]:checked) .r242 { display: block; }
+form:has(option[value="243"]:checked) .r243 { display: block; }
+form:has(option[value="244"]:checked) .r244 { display: block; }
+form:has(option[value="245"]:checked) .r245 { display: block; }
+form:has(option[value="246"]:checked) .r246 { display: block; }
+form:has(option[value="247"]:checked) .r247 { display: block; }
+form:has(option[value="248"]:checked) .r248 { display: block; }
+form:has(option[value="249"]:checked) .r249 { display: block; }
+form:has(option[value="250"]:checked) .r250 { display: block; }
+form:has(option[value="251"]:checked) .r251 { display: block; }
+form:has(option[value="252"]:checked) .r252 { display: block; }
+form:has(option[value="253"]:checked) .r253 { display: block; }
+form:has(option[value="254"]:checked) .r254 { display: block; }
+form:has(option[value="255"]:checked) .r255 { display: block; }
+form:has(option[value="256"]:checked) .r256 { display: block; }
+form:has(option[value="257"]:checked) .r257 { display: block; }
+form:has(option[value="258"]:checked) .r258 { display: block; }
+form:has(option[value="259"]:checked) .r259 { display: block; }
+form:has(option[value="260"]:checked) .r260 { display: block; }
+form:has(option[value="261"]:checked) .r261 { display: block; }
+form:has(option[value="262"]:checked) .r262 { display: block; }
+form:has(option[value="263"]:checked) .r263 { display: block; }
+form:has(option[value="264"]:checked) .r264 { display: block; }
+form:has(option[value="265"]:checked) .r265 { display: block; }
+form:has(option[value="266"]:checked) .r266 { display: block; }
+form:has(option[value="267"]:checked) .r267 { display: block; }
+form:has(option[value="268"]:checked) .r268 { display: block; }
+form:has(option[value="269"]:checked) .r269 { display: block; }
+form:has(option[value="270"]:checked) .r270 { display: block; }
+form:has(option[value="271"]:checked) .r271 { display: block; }
+form:has(option[value="272"]:checked) .r272 { display: block; }
+form:has(option[value="273"]:checked) .r273 { display: block; }
+form:has(option[value="274"]:checked) .r274 { display: block; }
+form:has(option[value="275"]:checked) .r275 { display: block; }
+form:has(option[value="276"]:checked) .r276 { display: block; }
+form:has(option[value="277"]:checked) .r277 { display: block; }
+form:has(option[value="278"]:checked) .r278 { display: block; }
+form:has(option[value="279"]:checked) .r279 { display: block; }
+form:has(option[value="280"]:checked) .r280 { display: block; }
+form:has(option[value="281"]:checked) .r281 { display: block; }
+form:has(option[value="282"]:checked) .r282 { display: block; }
+form:has(option[value="283"]:checked) .r283 { display: block; }
+form:has(option[value="284"]:checked) .r284 { display: block; }
+form:has(option[value="285"]:checked) .r285 { display: block; }
+form:has(option[value="286"]:checked) .r286 { display: block; }
+form:has(option[value="287"]:checked) .r287 { display: block; }
+form:has(option[value="288"]:checked) .r288 { display: block; }
+form:has(option[value="289"]:checked) .r289 { display: block; }
+form:has(option[value="290"]:checked) .r290 { display: block; }
+form:has(option[value="291"]:checked) .r291 { display: block; }
+form:has(option[value="292"]:checked) .r292 { display: block; }
+form:has(option[value="293"]:checked) .r293 { display: block; }
+form:has(option[value="294"]:checked) .r294 { display: block; }
+form:has(option[value="295"]:checked) .r295 { display: block; }
+form:has(option[value="296"]:checked) .r296 { display: block; }
+form:has(option[value="297"]:checked) .r297 { display: block; }
+form:has(option[value="298"]:checked) .r298 { display: block; }
+form:has(option[value="299"]:checked) .r299 { display: block; }
+form:has(option[value="300"]:checked) .r300 { display: block; }
+form:has(option[value="301"]:checked) .r301 { display: block; }
+form:has(option[value="302"]:checked) .r302 { display: block; }
+form:has(option[value="303"]:checked) .r303 { display: block; }
+form:has(option[value="304"]:checked) .r304 { display: block; }
+form:has(option[value="305"]:checked) .r305 { display: block; }
+form:has(option[value="306"]:checked) .r306 { display: block; }
+form:has(option[value="307"]:checked) .r307 { display: block; }
+form:has(option[value="308"]:checked) .r308 { display: block; }
+form:has(option[value="309"]:checked) .r309 { display: block; }
+form:has(option[value="310"]:checked) .r310 { display: block; }
+form:has(option[value="311"]:checked) .r311 { display: block; }
+form:has(option[value="312"]:checked) .r312 { display: block; }
+form:has(option[value="313"]:checked) .r313 { display: block; }
+form:has(option[value="314"]:checked) .r314 { display: block; }
+form:has(option[value="315"]:checked) .r315 { display: block; }
+form:has(option[value="316"]:checked) .r316 { display: block; }
+form:has(option[value="317"]:checked) .r317 { display: block; }
+form:has(option[value="318"]:checked) .r318 { display: block; }
+form:has(option[value="319"]:checked) .r319 { display: block; }
+form:has(option[value="320"]:checked) .r320 { display: block; }
+form:has(option[value="321"]:checked) .r321 { display: block; }
+form:has(option[value="322"]:checked) .r322 { display: block; }
+form:has(option[value="323"]:checked) .r323 { display: block; }
+form:has(option[value="324"]:checked) .r324 { display: block; }
+form:has(option[value="325"]:checked) .r325 { display: block; }
+form:has(option[value="326"]:checked) .r326 { display: block; }
+form:has(option[value="327"]:checked) .r327 { display: block; }
+form:has(option[value="328"]:checked) .r328 { display: block; }
+form:has(option[value="329"]:checked) .r329 { display: block; }
+form:has(option[value="330"]:checked) .r330 { display: block; }
+form:has(option[value="331"]:checked) .r331 { display: block; }
+form:has(option[value="332"]:checked) .r332 { display: block; }
+form:has(option[value="333"]:checked) .r333 { display: block; }
+form:has(option[value="334"]:checked) .r334 { display: block; }
+form:has(option[value="335"]:checked) .r335 { display: block; }
+form:has(option[value="336"]:checked) .r336 { display: block; }
+form:has(option[value="337"]:checked) .r337 { display: block; }
+form:has(option[value="338"]:checked) .r338 { display: block; }
+form:has(option[value="339"]:checked) .r339 { display: block; }
+form:has(option[value="340"]:checked) .r340 { display: block; }
+form:has(option[value="341"]:checked) .r341 { display: block; }
+form:has(option[value="342"]:checked) .r342 { display: block; }
+form:has(option[value="343"]:checked) .r343 { display: block; }
+form:has(option[value="344"]:checked) .r344 { display: block; }
+form:has(option[value="345"]:checked) .r345 { display: block; }
+form:has(option[value="346"]:checked) .r346 { display: block; }
+form:has(option[value="347"]:checked) .r347 { display: block; }
+form:has(option[value="348"]:checked) .r348 { display: block; }
+form:has(option[value="349"]:checked) .r349 { display: block; }
+form:has(option[value="350"]:checked) .r350 { display: block; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>C3L</h1>
+  <p>Pick a score from 1 to 350. The band and the star values appear below. This page has no script.</p>
+  <form>
+    <label for="score">Score out of 350</label>
+    <select id="score" name="score">
+      <option value="">Choose a score</option>
+      <optgroup label="Poor, 1 to 70"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option><option value="60">60</option><option value="61">61</option><option value="62">62</option><option value="63">63</option><option value="64">64</option><option value="65">65</option><option value="66">66</option><option value="67">67</option><option value="68">68</option><option value="69">69</option><option value="70">70</option></optgroup>
+      <optgroup label="Fair, 71 to 140"><option value="71">71</option><option value="72">72</option><option value="73">73</option><option value="74">74</option><option value="75">75</option><option value="76">76</option><option value="77">77</option><option value="78">78</option><option value="79">79</option><option value="80">80</option><option value="81">81</option><option value="82">82</option><option value="83">83</option><option value="84">84</option><option value="85">85</option><option value="86">86</option><option value="87">87</option><option value="88">88</option><option value="89">89</option><option value="90">90</option><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option><option value="96">96</option><option value="97">97</option><option value="98">98</option><option value="99">99</option><option value="100">100</option><option value="101">101</option><option value="102">102</option><option value="103">103</option><option value="104">104</option><option value="105">105</option><option value="106">106</option><option value="107">107</option><option value="108">108</option><option value="109">109</option><option value="110">110</option><option value="111">111</option><option value="112">112</option><option value="113">113</option><option value="114">114</option><option value="115">115</option><option value="116">116</option><option value="117">117</option><option value="118">118</option><option value="119">119</option><option value="120">120</option><option value="121">121</option><option value="122">122</option><option value="123">123</option><option value="124">124</option><option value="125">125</option><option value="126">126</option><option value="127">127</option><option value="128">128</option><option value="129">129</option><option value="130">130</option><option value="131">131</option><option value="132">132</option><option value="133">133</option><option value="134">134</option><option value="135">135</option><option value="136">136</option><option value="137">137</option><option value="138">138</option><option value="139">139</option><option value="140">140</option></optgroup>
+      <optgroup label="Average, 141 to 210"><option value="141">141</option><option value="142">142</option><option value="143">143</option><option value="144">144</option><option value="145">145</option><option value="146">146</option><option value="147">147</option><option value="148">148</option><option value="149">149</option><option value="150">150</option><option value="151">151</option><option value="152">152</option><option value="153">153</option><option value="154">154</option><option value="155">155</option><option value="156">156</option><option value="157">157</option><option value="158">158</option><option value="159">159</option><option value="160">160</option><option value="161">161</option><option value="162">162</option><option value="163">163</option><option value="164">164</option><option value="165">165</option><option value="166">166</option><option value="167">167</option><option value="168">168</option><option value="169">169</option><option value="170">170</option><option value="171">171</option><option value="172">172</option><option value="173">173</option><option value="174">174</option><option value="175">175</option><option value="176">176</option><option value="177">177</option><option value="178">178</option><option value="179">179</option><option value="180">180</option><option value="181">181</option><option value="182">182</option><option value="183">183</option><option value="184">184</option><option value="185">185</option><option value="186">186</option><option value="187">187</option><option value="188">188</option><option value="189">189</option><option value="190">190</option><option value="191">191</option><option value="192">192</option><option value="193">193</option><option value="194">194</option><option value="195">195</option><option value="196">196</option><option value="197">197</option><option value="198">198</option><option value="199">199</option><option value="200">200</option><option value="201">201</option><option value="202">202</option><option value="203">203</option><option value="204">204</option><option value="205">205</option><option value="206">206</option><option value="207">207</option><option value="208">208</option><option value="209">209</option><option value="210">210</option></optgroup>
+      <optgroup label="Good, 211 to 280"><option value="211">211</option><option value="212">212</option><option value="213">213</option><option value="214">214</option><option value="215">215</option><option value="216">216</option><option value="217">217</option><option value="218">218</option><option value="219">219</option><option value="220">220</option><option value="221">221</option><option value="222">222</option><option value="223">223</option><option value="224">224</option><option value="225">225</option><option value="226">226</option><option value="227">227</option><option value="228">228</option><option value="229">229</option><option value="230">230</option><option value="231">231</option><option value="232">232</option><option value="233">233</option><option value="234">234</option><option value="235">235</option><option value="236">236</option><option value="237">237</option><option value="238">238</option><option value="239">239</option><option value="240">240</option><option value="241">241</option><option value="242">242</option><option value="243">243</option><option value="244">244</option><option value="245">245</option><option value="246">246</option><option value="247">247</option><option value="248">248</option><option value="249">249</option><option value="250">250</option><option value="251">251</option><option value="252">252</option><option value="253">253</option><option value="254">254</option><option value="255">255</option><option value="256">256</option><option value="257">257</option><option value="258">258</option><option value="259">259</option><option value="260">260</option><option value="261">261</option><option value="262">262</option><option value="263">263</option><option value="264">264</option><option value="265">265</option><option value="266">266</option><option value="267">267</option><option value="268">268</option><option value="269">269</option><option value="270">270</option><option value="271">271</option><option value="272">272</option><option value="273">273</option><option value="274">274</option><option value="275">275</option><option value="276">276</option><option value="277">277</option><option value="278">278</option><option value="279">279</option><option value="280">280</option></optgroup>
+      <optgroup label="Excellent, 281 to 350"><option value="281">281</option><option value="282">282</option><option value="283">283</option><option value="284">284</option><option value="285">285</option><option value="286">286</option><option value="287">287</option><option value="288">288</option><option value="289">289</option><option value="290">290</option><option value="291">291</option><option value="292">292</option><option value="293">293</option><option value="294">294</option><option value="295">295</option><option value="296">296</option><option value="297">297</option><option value="298">298</option><option value="299">299</option><option value="300">300</option><option value="301">301</option><option value="302">302</option><option value="303">303</option><option value="304">304</option><option value="305">305</option><option value="306">306</option><option value="307">307</option><option value="308">308</option><option value="309">309</option><option value="310">310</option><option value="311">311</option><option value="312">312</option><option value="313">313</option><option value="314">314</option><option value="315">315</option><option value="316">316</option><option value="317">317</option><option value="318">318</option><option value="319">319</option><option value="320">320</option><option value="321">321</option><option value="322">322</option><option value="323">323</option><option value="324">324</option><option value="325">325</option><option value="326">326</option><option value="327">327</option><option value="328">328</option><option value="329">329</option><option value="330">330</option><option value="331">331</option><option value="332">332</option><option value="333">333</option><option value="334">334</option><option value="335">335</option><option value="336">336</option><option value="337">337</option><option value="338">338</option><option value="339">339</option><option value="340">340</option><option value="341">341</option><option value="342">342</option><option value="343">343</option><option value="344">344</option><option value="345">345</option><option value="346">346</option><option value="347">347</option><option value="348">348</option><option value="349">349</option><option value="350">350</option></optgroup>
+    </select>
+    <div class="results" aria-live="polite">
+    <p class="prompt">No score chosen.</p>
+    <dl class="result r1"><div><dt>Score</dt><dd>1/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.0 of 10</dd></div><div><dt>100-point</dt><dd>0 of 100</dd></div></dl>
+    <dl class="result r2"><div><dt>Score</dt><dd>2/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.1 of 10</dd></div><div><dt>100-point</dt><dd>1 of 100</dd></div></dl>
+    <dl class="result r3"><div><dt>Score</dt><dd>3/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.1 of 10</dd></div><div><dt>100-point</dt><dd>1 of 100</dd></div></dl>
+    <dl class="result r4"><div><dt>Score</dt><dd>4/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.1 of 10</dd></div><div><dt>100-point</dt><dd>1 of 100</dd></div></dl>
+    <dl class="result r5"><div><dt>Score</dt><dd>5/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.1 of 10</dd></div><div><dt>100-point</dt><dd>1 of 100</dd></div></dl>
+    <dl class="result r6"><div><dt>Score</dt><dd>6/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.2 of 10</dd></div><div><dt>100-point</dt><dd>2 of 100</dd></div></dl>
+    <dl class="result r7"><div><dt>Score</dt><dd>7/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.2 of 10</dd></div><div><dt>100-point</dt><dd>2 of 100</dd></div></dl>
+    <dl class="result r8"><div><dt>Score</dt><dd>8/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.2 of 10</dd></div><div><dt>100-point</dt><dd>2 of 100</dd></div></dl>
+    <dl class="result r9"><div><dt>Score</dt><dd>9/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.3 of 10</dd></div><div><dt>100-point</dt><dd>3 of 100</dd></div></dl>
+    <dl class="result r10"><div><dt>Score</dt><dd>10/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.3 of 10</dd></div><div><dt>100-point</dt><dd>3 of 100</dd></div></dl>
+    <dl class="result r11"><div><dt>Score</dt><dd>11/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.3 of 10</dd></div><div><dt>100-point</dt><dd>3 of 100</dd></div></dl>
+    <dl class="result r12"><div><dt>Score</dt><dd>12/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.3 of 10</dd></div><div><dt>100-point</dt><dd>3 of 100</dd></div></dl>
+    <dl class="result r13"><div><dt>Score</dt><dd>13/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.4 of 10</dd></div><div><dt>100-point</dt><dd>4 of 100</dd></div></dl>
+    <dl class="result r14"><div><dt>Score</dt><dd>14/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.4 of 10</dd></div><div><dt>100-point</dt><dd>4 of 100</dd></div></dl>
+    <dl class="result r15"><div><dt>Score</dt><dd>15/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.4 of 10</dd></div><div><dt>100-point</dt><dd>4 of 100</dd></div></dl>
+    <dl class="result r16"><div><dt>Score</dt><dd>16/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.5 of 10</dd></div><div><dt>100-point</dt><dd>5 of 100</dd></div></dl>
+    <dl class="result r17"><div><dt>Score</dt><dd>17/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.5 of 10</dd></div><div><dt>100-point</dt><dd>5 of 100</dd></div></dl>
+    <dl class="result r18"><div><dt>Score</dt><dd>18/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.5 of 10</dd></div><div><dt>100-point</dt><dd>5 of 100</dd></div></dl>
+    <dl class="result r19"><div><dt>Score</dt><dd>19/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.5 of 10</dd></div><div><dt>100-point</dt><dd>5 of 100</dd></div></dl>
+    <dl class="result r20"><div><dt>Score</dt><dd>20/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.6 of 10</dd></div><div><dt>100-point</dt><dd>6 of 100</dd></div></dl>
+    <dl class="result r21"><div><dt>Score</dt><dd>21/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.6 of 10</dd></div><div><dt>100-point</dt><dd>6 of 100</dd></div></dl>
+    <dl class="result r22"><div><dt>Score</dt><dd>22/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.6 of 10</dd></div><div><dt>100-point</dt><dd>6 of 100</dd></div></dl>
+    <dl class="result r23"><div><dt>Score</dt><dd>23/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.7 of 10</dd></div><div><dt>100-point</dt><dd>7 of 100</dd></div></dl>
+    <dl class="result r24"><div><dt>Score</dt><dd>24/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.7 of 10</dd></div><div><dt>100-point</dt><dd>7 of 100</dd></div></dl>
+    <dl class="result r25"><div><dt>Score</dt><dd>25/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.7 of 10</dd></div><div><dt>100-point</dt><dd>7 of 100</dd></div></dl>
+    <dl class="result r26"><div><dt>Score</dt><dd>26/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.25 of 5</dd></div><div><dt>10-point</dt><dd>0.7 of 10</dd></div><div><dt>100-point</dt><dd>7 of 100</dd></div></dl>
+    <dl class="result r27"><div><dt>Score</dt><dd>27/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>0.8 of 10</dd></div><div><dt>100-point</dt><dd>8 of 100</dd></div></dl>
+    <dl class="result r28"><div><dt>Score</dt><dd>28/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>0.8 of 10</dd></div><div><dt>100-point</dt><dd>8 of 100</dd></div></dl>
+    <dl class="result r29"><div><dt>Score</dt><dd>29/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>0.8 of 10</dd></div><div><dt>100-point</dt><dd>8 of 100</dd></div></dl>
+    <dl class="result r30"><div><dt>Score</dt><dd>30/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>0.9 of 10</dd></div><div><dt>100-point</dt><dd>9 of 100</dd></div></dl>
+    <dl class="result r31"><div><dt>Score</dt><dd>31/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>0.9 of 10</dd></div><div><dt>100-point</dt><dd>9 of 100</dd></div></dl>
+    <dl class="result r32"><div><dt>Score</dt><dd>32/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>0.9 of 10</dd></div><div><dt>100-point</dt><dd>9 of 100</dd></div></dl>
+    <dl class="result r33"><div><dt>Score</dt><dd>33/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>0.9 of 10</dd></div><div><dt>100-point</dt><dd>9 of 100</dd></div></dl>
+    <dl class="result r34"><div><dt>Score</dt><dd>34/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>1.0 of 10</dd></div><div><dt>100-point</dt><dd>10 of 100</dd></div></dl>
+    <dl class="result r35"><div><dt>Score</dt><dd>35/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>1.0 of 10</dd></div><div><dt>100-point</dt><dd>10 of 100</dd></div></dl>
+    <dl class="result r36"><div><dt>Score</dt><dd>36/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>1.0 of 10</dd></div><div><dt>100-point</dt><dd>10 of 100</dd></div></dl>
+    <dl class="result r37"><div><dt>Score</dt><dd>37/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>1.1 of 10</dd></div><div><dt>100-point</dt><dd>11 of 100</dd></div></dl>
+    <dl class="result r38"><div><dt>Score</dt><dd>38/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>1.1 of 10</dd></div><div><dt>100-point</dt><dd>11 of 100</dd></div></dl>
+    <dl class="result r39"><div><dt>Score</dt><dd>39/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>1.1 of 10</dd></div><div><dt>100-point</dt><dd>11 of 100</dd></div></dl>
+    <dl class="result r40"><div><dt>Score</dt><dd>40/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>1.1 of 10</dd></div><div><dt>100-point</dt><dd>11 of 100</dd></div></dl>
+    <dl class="result r41"><div><dt>Score</dt><dd>41/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>1.2 of 10</dd></div><div><dt>100-point</dt><dd>12 of 100</dd></div></dl>
+    <dl class="result r42"><div><dt>Score</dt><dd>42/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>1.2 of 10</dd></div><div><dt>100-point</dt><dd>12 of 100</dd></div></dl>
+    <dl class="result r43"><div><dt>Score</dt><dd>43/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.50 of 5</dd></div><div><dt>10-point</dt><dd>1.2 of 10</dd></div><div><dt>100-point</dt><dd>12 of 100</dd></div></dl>
+    <dl class="result r44"><div><dt>Score</dt><dd>44/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.3 of 10</dd></div><div><dt>100-point</dt><dd>13 of 100</dd></div></dl>
+    <dl class="result r45"><div><dt>Score</dt><dd>45/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.3 of 10</dd></div><div><dt>100-point</dt><dd>13 of 100</dd></div></dl>
+    <dl class="result r46"><div><dt>Score</dt><dd>46/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.3 of 10</dd></div><div><dt>100-point</dt><dd>13 of 100</dd></div></dl>
+    <dl class="result r47"><div><dt>Score</dt><dd>47/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.3 of 10</dd></div><div><dt>100-point</dt><dd>13 of 100</dd></div></dl>
+    <dl class="result r48"><div><dt>Score</dt><dd>48/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.4 of 10</dd></div><div><dt>100-point</dt><dd>14 of 100</dd></div></dl>
+    <dl class="result r49"><div><dt>Score</dt><dd>49/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.4 of 10</dd></div><div><dt>100-point</dt><dd>14 of 100</dd></div></dl>
+    <dl class="result r50"><div><dt>Score</dt><dd>50/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.4 of 10</dd></div><div><dt>100-point</dt><dd>14 of 100</dd></div></dl>
+    <dl class="result r51"><div><dt>Score</dt><dd>51/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.5 of 10</dd></div><div><dt>100-point</dt><dd>15 of 100</dd></div></dl>
+    <dl class="result r52"><div><dt>Score</dt><dd>52/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>0.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.5 of 10</dd></div><div><dt>100-point</dt><dd>15 of 100</dd></div></dl>
+    <dl class="result r53"><div><dt>Score</dt><dd>53/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.5 of 10</dd></div><div><dt>100-point</dt><dd>15 of 100</dd></div></dl>
+    <dl class="result r54"><div><dt>Score</dt><dd>54/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.5 of 10</dd></div><div><dt>100-point</dt><dd>15 of 100</dd></div></dl>
+    <dl class="result r55"><div><dt>Score</dt><dd>55/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.6 of 10</dd></div><div><dt>100-point</dt><dd>16 of 100</dd></div></dl>
+    <dl class="result r56"><div><dt>Score</dt><dd>56/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.6 of 10</dd></div><div><dt>100-point</dt><dd>16 of 100</dd></div></dl>
+    <dl class="result r57"><div><dt>Score</dt><dd>57/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.6 of 10</dd></div><div><dt>100-point</dt><dd>16 of 100</dd></div></dl>
+    <dl class="result r58"><div><dt>Score</dt><dd>58/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.7 of 10</dd></div><div><dt>100-point</dt><dd>17 of 100</dd></div></dl>
+    <dl class="result r59"><div><dt>Score</dt><dd>59/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.7 of 10</dd></div><div><dt>100-point</dt><dd>17 of 100</dd></div></dl>
+    <dl class="result r60"><div><dt>Score</dt><dd>60/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.7 of 10</dd></div><div><dt>100-point</dt><dd>17 of 100</dd></div></dl>
+    <dl class="result r61"><div><dt>Score</dt><dd>61/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>0.75 of 5</dd></div><div><dt>10-point</dt><dd>1.7 of 10</dd></div><div><dt>100-point</dt><dd>17 of 100</dd></div></dl>
+    <dl class="result r62"><div><dt>Score</dt><dd>62/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>1.8 of 10</dd></div><div><dt>100-point</dt><dd>18 of 100</dd></div></dl>
+    <dl class="result r63"><div><dt>Score</dt><dd>63/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>1.8 of 10</dd></div><div><dt>100-point</dt><dd>18 of 100</dd></div></dl>
+    <dl class="result r64"><div><dt>Score</dt><dd>64/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>1.8 of 10</dd></div><div><dt>100-point</dt><dd>18 of 100</dd></div></dl>
+    <dl class="result r65"><div><dt>Score</dt><dd>65/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>1.9 of 10</dd></div><div><dt>100-point</dt><dd>19 of 100</dd></div></dl>
+    <dl class="result r66"><div><dt>Score</dt><dd>66/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>1.9 of 10</dd></div><div><dt>100-point</dt><dd>19 of 100</dd></div></dl>
+    <dl class="result r67"><div><dt>Score</dt><dd>67/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>1.9 of 10</dd></div><div><dt>100-point</dt><dd>19 of 100</dd></div></dl>
+    <dl class="result r68"><div><dt>Score</dt><dd>68/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>1.9 of 10</dd></div><div><dt>100-point</dt><dd>19 of 100</dd></div></dl>
+    <dl class="result r69"><div><dt>Score</dt><dd>69/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>2.0 of 10</dd></div><div><dt>100-point</dt><dd>20 of 100</dd></div></dl>
+    <dl class="result r70"><div><dt>Score</dt><dd>70/350</dd></div><div><dt>Band</dt><dd>Poor, 1 to 70</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>2.0 of 10</dd></div><div><dt>100-point</dt><dd>20 of 100</dd></div></dl>
+    <dl class="result r71"><div><dt>Score</dt><dd>71/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>2.0 of 10</dd></div><div><dt>100-point</dt><dd>20 of 100</dd></div></dl>
+    <dl class="result r72"><div><dt>Score</dt><dd>72/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>2.1 of 10</dd></div><div><dt>100-point</dt><dd>21 of 100</dd></div></dl>
+    <dl class="result r73"><div><dt>Score</dt><dd>73/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>2.1 of 10</dd></div><div><dt>100-point</dt><dd>21 of 100</dd></div></dl>
+    <dl class="result r74"><div><dt>Score</dt><dd>74/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>2.1 of 10</dd></div><div><dt>100-point</dt><dd>21 of 100</dd></div></dl>
+    <dl class="result r75"><div><dt>Score</dt><dd>75/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>2.1 of 10</dd></div><div><dt>100-point</dt><dd>21 of 100</dd></div></dl>
+    <dl class="result r76"><div><dt>Score</dt><dd>76/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>2.2 of 10</dd></div><div><dt>100-point</dt><dd>22 of 100</dd></div></dl>
+    <dl class="result r77"><div><dt>Score</dt><dd>77/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>2.2 of 10</dd></div><div><dt>100-point</dt><dd>22 of 100</dd></div></dl>
+    <dl class="result r78"><div><dt>Score</dt><dd>78/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.00 of 5</dd></div><div><dt>10-point</dt><dd>2.2 of 10</dd></div><div><dt>100-point</dt><dd>22 of 100</dd></div></dl>
+    <dl class="result r79"><div><dt>Score</dt><dd>79/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.3 of 10</dd></div><div><dt>100-point</dt><dd>23 of 100</dd></div></dl>
+    <dl class="result r80"><div><dt>Score</dt><dd>80/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.3 of 10</dd></div><div><dt>100-point</dt><dd>23 of 100</dd></div></dl>
+    <dl class="result r81"><div><dt>Score</dt><dd>81/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.3 of 10</dd></div><div><dt>100-point</dt><dd>23 of 100</dd></div></dl>
+    <dl class="result r82"><div><dt>Score</dt><dd>82/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.3 of 10</dd></div><div><dt>100-point</dt><dd>23 of 100</dd></div></dl>
+    <dl class="result r83"><div><dt>Score</dt><dd>83/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.4 of 10</dd></div><div><dt>100-point</dt><dd>24 of 100</dd></div></dl>
+    <dl class="result r84"><div><dt>Score</dt><dd>84/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.4 of 10</dd></div><div><dt>100-point</dt><dd>24 of 100</dd></div></dl>
+    <dl class="result r85"><div><dt>Score</dt><dd>85/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.4 of 10</dd></div><div><dt>100-point</dt><dd>24 of 100</dd></div></dl>
+    <dl class="result r86"><div><dt>Score</dt><dd>86/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.5 of 10</dd></div><div><dt>100-point</dt><dd>25 of 100</dd></div></dl>
+    <dl class="result r87"><div><dt>Score</dt><dd>87/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.5 of 10</dd></div><div><dt>100-point</dt><dd>25 of 100</dd></div></dl>
+    <dl class="result r88"><div><dt>Score</dt><dd>88/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.5 of 10</dd></div><div><dt>100-point</dt><dd>25 of 100</dd></div></dl>
+    <dl class="result r89"><div><dt>Score</dt><dd>89/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.5 of 10</dd></div><div><dt>100-point</dt><dd>25 of 100</dd></div></dl>
+    <dl class="result r90"><div><dt>Score</dt><dd>90/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.6 of 10</dd></div><div><dt>100-point</dt><dd>26 of 100</dd></div></dl>
+    <dl class="result r91"><div><dt>Score</dt><dd>91/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.6 of 10</dd></div><div><dt>100-point</dt><dd>26 of 100</dd></div></dl>
+    <dl class="result r92"><div><dt>Score</dt><dd>92/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.6 of 10</dd></div><div><dt>100-point</dt><dd>26 of 100</dd></div></dl>
+    <dl class="result r93"><div><dt>Score</dt><dd>93/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.7 of 10</dd></div><div><dt>100-point</dt><dd>27 of 100</dd></div></dl>
+    <dl class="result r94"><div><dt>Score</dt><dd>94/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.7 of 10</dd></div><div><dt>100-point</dt><dd>27 of 100</dd></div></dl>
+    <dl class="result r95"><div><dt>Score</dt><dd>95/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.7 of 10</dd></div><div><dt>100-point</dt><dd>27 of 100</dd></div></dl>
+    <dl class="result r96"><div><dt>Score</dt><dd>96/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.25 of 5</dd></div><div><dt>10-point</dt><dd>2.7 of 10</dd></div><div><dt>100-point</dt><dd>27 of 100</dd></div></dl>
+    <dl class="result r97"><div><dt>Score</dt><dd>97/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>2.8 of 10</dd></div><div><dt>100-point</dt><dd>28 of 100</dd></div></dl>
+    <dl class="result r98"><div><dt>Score</dt><dd>98/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>2.8 of 10</dd></div><div><dt>100-point</dt><dd>28 of 100</dd></div></dl>
+    <dl class="result r99"><div><dt>Score</dt><dd>99/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>2.8 of 10</dd></div><div><dt>100-point</dt><dd>28 of 100</dd></div></dl>
+    <dl class="result r100"><div><dt>Score</dt><dd>100/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>2.9 of 10</dd></div><div><dt>100-point</dt><dd>29 of 100</dd></div></dl>
+    <dl class="result r101"><div><dt>Score</dt><dd>101/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>2.9 of 10</dd></div><div><dt>100-point</dt><dd>29 of 100</dd></div></dl>
+    <dl class="result r102"><div><dt>Score</dt><dd>102/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>2.9 of 10</dd></div><div><dt>100-point</dt><dd>29 of 100</dd></div></dl>
+    <dl class="result r103"><div><dt>Score</dt><dd>103/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>2.9 of 10</dd></div><div><dt>100-point</dt><dd>29 of 100</dd></div></dl>
+    <dl class="result r104"><div><dt>Score</dt><dd>104/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>3.0 of 10</dd></div><div><dt>100-point</dt><dd>30 of 100</dd></div></dl>
+    <dl class="result r105"><div><dt>Score</dt><dd>105/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>3.0 of 10</dd></div><div><dt>100-point</dt><dd>30 of 100</dd></div></dl>
+    <dl class="result r106"><div><dt>Score</dt><dd>106/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>3.0 of 10</dd></div><div><dt>100-point</dt><dd>30 of 100</dd></div></dl>
+    <dl class="result r107"><div><dt>Score</dt><dd>107/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>3.1 of 10</dd></div><div><dt>100-point</dt><dd>31 of 100</dd></div></dl>
+    <dl class="result r108"><div><dt>Score</dt><dd>108/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>3.1 of 10</dd></div><div><dt>100-point</dt><dd>31 of 100</dd></div></dl>
+    <dl class="result r109"><div><dt>Score</dt><dd>109/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>3.1 of 10</dd></div><div><dt>100-point</dt><dd>31 of 100</dd></div></dl>
+    <dl class="result r110"><div><dt>Score</dt><dd>110/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>3.1 of 10</dd></div><div><dt>100-point</dt><dd>31 of 100</dd></div></dl>
+    <dl class="result r111"><div><dt>Score</dt><dd>111/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>3.2 of 10</dd></div><div><dt>100-point</dt><dd>32 of 100</dd></div></dl>
+    <dl class="result r112"><div><dt>Score</dt><dd>112/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>3.2 of 10</dd></div><div><dt>100-point</dt><dd>32 of 100</dd></div></dl>
+    <dl class="result r113"><div><dt>Score</dt><dd>113/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.50 of 5</dd></div><div><dt>10-point</dt><dd>3.2 of 10</dd></div><div><dt>100-point</dt><dd>32 of 100</dd></div></dl>
+    <dl class="result r114"><div><dt>Score</dt><dd>114/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.3 of 10</dd></div><div><dt>100-point</dt><dd>33 of 100</dd></div></dl>
+    <dl class="result r115"><div><dt>Score</dt><dd>115/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.3 of 10</dd></div><div><dt>100-point</dt><dd>33 of 100</dd></div></dl>
+    <dl class="result r116"><div><dt>Score</dt><dd>116/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.3 of 10</dd></div><div><dt>100-point</dt><dd>33 of 100</dd></div></dl>
+    <dl class="result r117"><div><dt>Score</dt><dd>117/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.3 of 10</dd></div><div><dt>100-point</dt><dd>33 of 100</dd></div></dl>
+    <dl class="result r118"><div><dt>Score</dt><dd>118/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.4 of 10</dd></div><div><dt>100-point</dt><dd>34 of 100</dd></div></dl>
+    <dl class="result r119"><div><dt>Score</dt><dd>119/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.4 of 10</dd></div><div><dt>100-point</dt><dd>34 of 100</dd></div></dl>
+    <dl class="result r120"><div><dt>Score</dt><dd>120/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.4 of 10</dd></div><div><dt>100-point</dt><dd>34 of 100</dd></div></dl>
+    <dl class="result r121"><div><dt>Score</dt><dd>121/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.5 of 10</dd></div><div><dt>100-point</dt><dd>35 of 100</dd></div></dl>
+    <dl class="result r122"><div><dt>Score</dt><dd>122/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>1.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.5 of 10</dd></div><div><dt>100-point</dt><dd>35 of 100</dd></div></dl>
+    <dl class="result r123"><div><dt>Score</dt><dd>123/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.5 of 10</dd></div><div><dt>100-point</dt><dd>35 of 100</dd></div></dl>
+    <dl class="result r124"><div><dt>Score</dt><dd>124/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.5 of 10</dd></div><div><dt>100-point</dt><dd>35 of 100</dd></div></dl>
+    <dl class="result r125"><div><dt>Score</dt><dd>125/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.6 of 10</dd></div><div><dt>100-point</dt><dd>36 of 100</dd></div></dl>
+    <dl class="result r126"><div><dt>Score</dt><dd>126/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.6 of 10</dd></div><div><dt>100-point</dt><dd>36 of 100</dd></div></dl>
+    <dl class="result r127"><div><dt>Score</dt><dd>127/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.6 of 10</dd></div><div><dt>100-point</dt><dd>36 of 100</dd></div></dl>
+    <dl class="result r128"><div><dt>Score</dt><dd>128/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.7 of 10</dd></div><div><dt>100-point</dt><dd>37 of 100</dd></div></dl>
+    <dl class="result r129"><div><dt>Score</dt><dd>129/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.7 of 10</dd></div><div><dt>100-point</dt><dd>37 of 100</dd></div></dl>
+    <dl class="result r130"><div><dt>Score</dt><dd>130/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.7 of 10</dd></div><div><dt>100-point</dt><dd>37 of 100</dd></div></dl>
+    <dl class="result r131"><div><dt>Score</dt><dd>131/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>1.75 of 5</dd></div><div><dt>10-point</dt><dd>3.7 of 10</dd></div><div><dt>100-point</dt><dd>37 of 100</dd></div></dl>
+    <dl class="result r132"><div><dt>Score</dt><dd>132/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>3.8 of 10</dd></div><div><dt>100-point</dt><dd>38 of 100</dd></div></dl>
+    <dl class="result r133"><div><dt>Score</dt><dd>133/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>3.8 of 10</dd></div><div><dt>100-point</dt><dd>38 of 100</dd></div></dl>
+    <dl class="result r134"><div><dt>Score</dt><dd>134/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>3.8 of 10</dd></div><div><dt>100-point</dt><dd>38 of 100</dd></div></dl>
+    <dl class="result r135"><div><dt>Score</dt><dd>135/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>3.9 of 10</dd></div><div><dt>100-point</dt><dd>39 of 100</dd></div></dl>
+    <dl class="result r136"><div><dt>Score</dt><dd>136/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>3.9 of 10</dd></div><div><dt>100-point</dt><dd>39 of 100</dd></div></dl>
+    <dl class="result r137"><div><dt>Score</dt><dd>137/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>3.9 of 10</dd></div><div><dt>100-point</dt><dd>39 of 100</dd></div></dl>
+    <dl class="result r138"><div><dt>Score</dt><dd>138/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>3.9 of 10</dd></div><div><dt>100-point</dt><dd>39 of 100</dd></div></dl>
+    <dl class="result r139"><div><dt>Score</dt><dd>139/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>4.0 of 10</dd></div><div><dt>100-point</dt><dd>40 of 100</dd></div></dl>
+    <dl class="result r140"><div><dt>Score</dt><dd>140/350</dd></div><div><dt>Band</dt><dd>Fair, 71 to 140</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>4.0 of 10</dd></div><div><dt>100-point</dt><dd>40 of 100</dd></div></dl>
+    <dl class="result r141"><div><dt>Score</dt><dd>141/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>4.0 of 10</dd></div><div><dt>100-point</dt><dd>40 of 100</dd></div></dl>
+    <dl class="result r142"><div><dt>Score</dt><dd>142/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>4.1 of 10</dd></div><div><dt>100-point</dt><dd>41 of 100</dd></div></dl>
+    <dl class="result r143"><div><dt>Score</dt><dd>143/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>4.1 of 10</dd></div><div><dt>100-point</dt><dd>41 of 100</dd></div></dl>
+    <dl class="result r144"><div><dt>Score</dt><dd>144/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>4.1 of 10</dd></div><div><dt>100-point</dt><dd>41 of 100</dd></div></dl>
+    <dl class="result r145"><div><dt>Score</dt><dd>145/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>4.1 of 10</dd></div><div><dt>100-point</dt><dd>41 of 100</dd></div></dl>
+    <dl class="result r146"><div><dt>Score</dt><dd>146/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>4.2 of 10</dd></div><div><dt>100-point</dt><dd>42 of 100</dd></div></dl>
+    <dl class="result r147"><div><dt>Score</dt><dd>147/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>4.2 of 10</dd></div><div><dt>100-point</dt><dd>42 of 100</dd></div></dl>
+    <dl class="result r148"><div><dt>Score</dt><dd>148/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.00 of 5</dd></div><div><dt>10-point</dt><dd>4.2 of 10</dd></div><div><dt>100-point</dt><dd>42 of 100</dd></div></dl>
+    <dl class="result r149"><div><dt>Score</dt><dd>149/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.3 of 10</dd></div><div><dt>100-point</dt><dd>43 of 100</dd></div></dl>
+    <dl class="result r150"><div><dt>Score</dt><dd>150/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.3 of 10</dd></div><div><dt>100-point</dt><dd>43 of 100</dd></div></dl>
+    <dl class="result r151"><div><dt>Score</dt><dd>151/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.3 of 10</dd></div><div><dt>100-point</dt><dd>43 of 100</dd></div></dl>
+    <dl class="result r152"><div><dt>Score</dt><dd>152/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.3 of 10</dd></div><div><dt>100-point</dt><dd>43 of 100</dd></div></dl>
+    <dl class="result r153"><div><dt>Score</dt><dd>153/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.4 of 10</dd></div><div><dt>100-point</dt><dd>44 of 100</dd></div></dl>
+    <dl class="result r154"><div><dt>Score</dt><dd>154/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.4 of 10</dd></div><div><dt>100-point</dt><dd>44 of 100</dd></div></dl>
+    <dl class="result r155"><div><dt>Score</dt><dd>155/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.4 of 10</dd></div><div><dt>100-point</dt><dd>44 of 100</dd></div></dl>
+    <dl class="result r156"><div><dt>Score</dt><dd>156/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.5 of 10</dd></div><div><dt>100-point</dt><dd>45 of 100</dd></div></dl>
+    <dl class="result r157"><div><dt>Score</dt><dd>157/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.5 of 10</dd></div><div><dt>100-point</dt><dd>45 of 100</dd></div></dl>
+    <dl class="result r158"><div><dt>Score</dt><dd>158/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.5 of 10</dd></div><div><dt>100-point</dt><dd>45 of 100</dd></div></dl>
+    <dl class="result r159"><div><dt>Score</dt><dd>159/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.5 of 10</dd></div><div><dt>100-point</dt><dd>45 of 100</dd></div></dl>
+    <dl class="result r160"><div><dt>Score</dt><dd>160/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.6 of 10</dd></div><div><dt>100-point</dt><dd>46 of 100</dd></div></dl>
+    <dl class="result r161"><div><dt>Score</dt><dd>161/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.6 of 10</dd></div><div><dt>100-point</dt><dd>46 of 100</dd></div></dl>
+    <dl class="result r162"><div><dt>Score</dt><dd>162/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.6 of 10</dd></div><div><dt>100-point</dt><dd>46 of 100</dd></div></dl>
+    <dl class="result r163"><div><dt>Score</dt><dd>163/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.7 of 10</dd></div><div><dt>100-point</dt><dd>47 of 100</dd></div></dl>
+    <dl class="result r164"><div><dt>Score</dt><dd>164/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.7 of 10</dd></div><div><dt>100-point</dt><dd>47 of 100</dd></div></dl>
+    <dl class="result r165"><div><dt>Score</dt><dd>165/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.7 of 10</dd></div><div><dt>100-point</dt><dd>47 of 100</dd></div></dl>
+    <dl class="result r166"><div><dt>Score</dt><dd>166/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.25 of 5</dd></div><div><dt>10-point</dt><dd>4.7 of 10</dd></div><div><dt>100-point</dt><dd>47 of 100</dd></div></dl>
+    <dl class="result r167"><div><dt>Score</dt><dd>167/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>4.8 of 10</dd></div><div><dt>100-point</dt><dd>48 of 100</dd></div></dl>
+    <dl class="result r168"><div><dt>Score</dt><dd>168/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>4.8 of 10</dd></div><div><dt>100-point</dt><dd>48 of 100</dd></div></dl>
+    <dl class="result r169"><div><dt>Score</dt><dd>169/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>4.8 of 10</dd></div><div><dt>100-point</dt><dd>48 of 100</dd></div></dl>
+    <dl class="result r170"><div><dt>Score</dt><dd>170/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>4.9 of 10</dd></div><div><dt>100-point</dt><dd>49 of 100</dd></div></dl>
+    <dl class="result r171"><div><dt>Score</dt><dd>171/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>4.9 of 10</dd></div><div><dt>100-point</dt><dd>49 of 100</dd></div></dl>
+    <dl class="result r172"><div><dt>Score</dt><dd>172/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>4.9 of 10</dd></div><div><dt>100-point</dt><dd>49 of 100</dd></div></dl>
+    <dl class="result r173"><div><dt>Score</dt><dd>173/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>4.9 of 10</dd></div><div><dt>100-point</dt><dd>49 of 100</dd></div></dl>
+    <dl class="result r174"><div><dt>Score</dt><dd>174/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>5.0 of 10</dd></div><div><dt>100-point</dt><dd>50 of 100</dd></div></dl>
+    <dl class="result r175"><div><dt>Score</dt><dd>175/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>5.0 of 10</dd></div><div><dt>100-point</dt><dd>50 of 100</dd></div></dl>
+    <dl class="result r176"><div><dt>Score</dt><dd>176/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>5.0 of 10</dd></div><div><dt>100-point</dt><dd>50 of 100</dd></div></dl>
+    <dl class="result r177"><div><dt>Score</dt><dd>177/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>5.1 of 10</dd></div><div><dt>100-point</dt><dd>51 of 100</dd></div></dl>
+    <dl class="result r178"><div><dt>Score</dt><dd>178/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>5.1 of 10</dd></div><div><dt>100-point</dt><dd>51 of 100</dd></div></dl>
+    <dl class="result r179"><div><dt>Score</dt><dd>179/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>5.1 of 10</dd></div><div><dt>100-point</dt><dd>51 of 100</dd></div></dl>
+    <dl class="result r180"><div><dt>Score</dt><dd>180/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>5.1 of 10</dd></div><div><dt>100-point</dt><dd>51 of 100</dd></div></dl>
+    <dl class="result r181"><div><dt>Score</dt><dd>181/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>5.2 of 10</dd></div><div><dt>100-point</dt><dd>52 of 100</dd></div></dl>
+    <dl class="result r182"><div><dt>Score</dt><dd>182/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>5.2 of 10</dd></div><div><dt>100-point</dt><dd>52 of 100</dd></div></dl>
+    <dl class="result r183"><div><dt>Score</dt><dd>183/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.50 of 5</dd></div><div><dt>10-point</dt><dd>5.2 of 10</dd></div><div><dt>100-point</dt><dd>52 of 100</dd></div></dl>
+    <dl class="result r184"><div><dt>Score</dt><dd>184/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.3 of 10</dd></div><div><dt>100-point</dt><dd>53 of 100</dd></div></dl>
+    <dl class="result r185"><div><dt>Score</dt><dd>185/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.3 of 10</dd></div><div><dt>100-point</dt><dd>53 of 100</dd></div></dl>
+    <dl class="result r186"><div><dt>Score</dt><dd>186/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.3 of 10</dd></div><div><dt>100-point</dt><dd>53 of 100</dd></div></dl>
+    <dl class="result r187"><div><dt>Score</dt><dd>187/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.3 of 10</dd></div><div><dt>100-point</dt><dd>53 of 100</dd></div></dl>
+    <dl class="result r188"><div><dt>Score</dt><dd>188/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.4 of 10</dd></div><div><dt>100-point</dt><dd>54 of 100</dd></div></dl>
+    <dl class="result r189"><div><dt>Score</dt><dd>189/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.4 of 10</dd></div><div><dt>100-point</dt><dd>54 of 100</dd></div></dl>
+    <dl class="result r190"><div><dt>Score</dt><dd>190/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.4 of 10</dd></div><div><dt>100-point</dt><dd>54 of 100</dd></div></dl>
+    <dl class="result r191"><div><dt>Score</dt><dd>191/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.5 of 10</dd></div><div><dt>100-point</dt><dd>55 of 100</dd></div></dl>
+    <dl class="result r192"><div><dt>Score</dt><dd>192/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>2.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.5 of 10</dd></div><div><dt>100-point</dt><dd>55 of 100</dd></div></dl>
+    <dl class="result r193"><div><dt>Score</dt><dd>193/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.5 of 10</dd></div><div><dt>100-point</dt><dd>55 of 100</dd></div></dl>
+    <dl class="result r194"><div><dt>Score</dt><dd>194/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.5 of 10</dd></div><div><dt>100-point</dt><dd>55 of 100</dd></div></dl>
+    <dl class="result r195"><div><dt>Score</dt><dd>195/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.6 of 10</dd></div><div><dt>100-point</dt><dd>56 of 100</dd></div></dl>
+    <dl class="result r196"><div><dt>Score</dt><dd>196/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.6 of 10</dd></div><div><dt>100-point</dt><dd>56 of 100</dd></div></dl>
+    <dl class="result r197"><div><dt>Score</dt><dd>197/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.6 of 10</dd></div><div><dt>100-point</dt><dd>56 of 100</dd></div></dl>
+    <dl class="result r198"><div><dt>Score</dt><dd>198/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.7 of 10</dd></div><div><dt>100-point</dt><dd>57 of 100</dd></div></dl>
+    <dl class="result r199"><div><dt>Score</dt><dd>199/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.7 of 10</dd></div><div><dt>100-point</dt><dd>57 of 100</dd></div></dl>
+    <dl class="result r200"><div><dt>Score</dt><dd>200/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.7 of 10</dd></div><div><dt>100-point</dt><dd>57 of 100</dd></div></dl>
+    <dl class="result r201"><div><dt>Score</dt><dd>201/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>2.75 of 5</dd></div><div><dt>10-point</dt><dd>5.7 of 10</dd></div><div><dt>100-point</dt><dd>57 of 100</dd></div></dl>
+    <dl class="result r202"><div><dt>Score</dt><dd>202/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>5.8 of 10</dd></div><div><dt>100-point</dt><dd>58 of 100</dd></div></dl>
+    <dl class="result r203"><div><dt>Score</dt><dd>203/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>5.8 of 10</dd></div><div><dt>100-point</dt><dd>58 of 100</dd></div></dl>
+    <dl class="result r204"><div><dt>Score</dt><dd>204/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>5.8 of 10</dd></div><div><dt>100-point</dt><dd>58 of 100</dd></div></dl>
+    <dl class="result r205"><div><dt>Score</dt><dd>205/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>5.9 of 10</dd></div><div><dt>100-point</dt><dd>59 of 100</dd></div></dl>
+    <dl class="result r206"><div><dt>Score</dt><dd>206/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>5.9 of 10</dd></div><div><dt>100-point</dt><dd>59 of 100</dd></div></dl>
+    <dl class="result r207"><div><dt>Score</dt><dd>207/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>5.9 of 10</dd></div><div><dt>100-point</dt><dd>59 of 100</dd></div></dl>
+    <dl class="result r208"><div><dt>Score</dt><dd>208/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>5.9 of 10</dd></div><div><dt>100-point</dt><dd>59 of 100</dd></div></dl>
+    <dl class="result r209"><div><dt>Score</dt><dd>209/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>6.0 of 10</dd></div><div><dt>100-point</dt><dd>60 of 100</dd></div></dl>
+    <dl class="result r210"><div><dt>Score</dt><dd>210/350</dd></div><div><dt>Band</dt><dd>Average, 141 to 210</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>6.0 of 10</dd></div><div><dt>100-point</dt><dd>60 of 100</dd></div></dl>
+    <dl class="result r211"><div><dt>Score</dt><dd>211/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>6.0 of 10</dd></div><div><dt>100-point</dt><dd>60 of 100</dd></div></dl>
+    <dl class="result r212"><div><dt>Score</dt><dd>212/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>6.1 of 10</dd></div><div><dt>100-point</dt><dd>61 of 100</dd></div></dl>
+    <dl class="result r213"><div><dt>Score</dt><dd>213/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>6.1 of 10</dd></div><div><dt>100-point</dt><dd>61 of 100</dd></div></dl>
+    <dl class="result r214"><div><dt>Score</dt><dd>214/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>6.1 of 10</dd></div><div><dt>100-point</dt><dd>61 of 100</dd></div></dl>
+    <dl class="result r215"><div><dt>Score</dt><dd>215/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>6.1 of 10</dd></div><div><dt>100-point</dt><dd>61 of 100</dd></div></dl>
+    <dl class="result r216"><div><dt>Score</dt><dd>216/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>6.2 of 10</dd></div><div><dt>100-point</dt><dd>62 of 100</dd></div></dl>
+    <dl class="result r217"><div><dt>Score</dt><dd>217/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>6.2 of 10</dd></div><div><dt>100-point</dt><dd>62 of 100</dd></div></dl>
+    <dl class="result r218"><div><dt>Score</dt><dd>218/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.00 of 5</dd></div><div><dt>10-point</dt><dd>6.2 of 10</dd></div><div><dt>100-point</dt><dd>62 of 100</dd></div></dl>
+    <dl class="result r219"><div><dt>Score</dt><dd>219/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.3 of 10</dd></div><div><dt>100-point</dt><dd>63 of 100</dd></div></dl>
+    <dl class="result r220"><div><dt>Score</dt><dd>220/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.3 of 10</dd></div><div><dt>100-point</dt><dd>63 of 100</dd></div></dl>
+    <dl class="result r221"><div><dt>Score</dt><dd>221/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.3 of 10</dd></div><div><dt>100-point</dt><dd>63 of 100</dd></div></dl>
+    <dl class="result r222"><div><dt>Score</dt><dd>222/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.3 of 10</dd></div><div><dt>100-point</dt><dd>63 of 100</dd></div></dl>
+    <dl class="result r223"><div><dt>Score</dt><dd>223/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.4 of 10</dd></div><div><dt>100-point</dt><dd>64 of 100</dd></div></dl>
+    <dl class="result r224"><div><dt>Score</dt><dd>224/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.4 of 10</dd></div><div><dt>100-point</dt><dd>64 of 100</dd></div></dl>
+    <dl class="result r225"><div><dt>Score</dt><dd>225/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.4 of 10</dd></div><div><dt>100-point</dt><dd>64 of 100</dd></div></dl>
+    <dl class="result r226"><div><dt>Score</dt><dd>226/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.5 of 10</dd></div><div><dt>100-point</dt><dd>65 of 100</dd></div></dl>
+    <dl class="result r227"><div><dt>Score</dt><dd>227/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.5 of 10</dd></div><div><dt>100-point</dt><dd>65 of 100</dd></div></dl>
+    <dl class="result r228"><div><dt>Score</dt><dd>228/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.5 of 10</dd></div><div><dt>100-point</dt><dd>65 of 100</dd></div></dl>
+    <dl class="result r229"><div><dt>Score</dt><dd>229/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.5 of 10</dd></div><div><dt>100-point</dt><dd>65 of 100</dd></div></dl>
+    <dl class="result r230"><div><dt>Score</dt><dd>230/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.6 of 10</dd></div><div><dt>100-point</dt><dd>66 of 100</dd></div></dl>
+    <dl class="result r231"><div><dt>Score</dt><dd>231/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.6 of 10</dd></div><div><dt>100-point</dt><dd>66 of 100</dd></div></dl>
+    <dl class="result r232"><div><dt>Score</dt><dd>232/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.6 of 10</dd></div><div><dt>100-point</dt><dd>66 of 100</dd></div></dl>
+    <dl class="result r233"><div><dt>Score</dt><dd>233/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.7 of 10</dd></div><div><dt>100-point</dt><dd>67 of 100</dd></div></dl>
+    <dl class="result r234"><div><dt>Score</dt><dd>234/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.7 of 10</dd></div><div><dt>100-point</dt><dd>67 of 100</dd></div></dl>
+    <dl class="result r235"><div><dt>Score</dt><dd>235/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.7 of 10</dd></div><div><dt>100-point</dt><dd>67 of 100</dd></div></dl>
+    <dl class="result r236"><div><dt>Score</dt><dd>236/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.25 of 5</dd></div><div><dt>10-point</dt><dd>6.7 of 10</dd></div><div><dt>100-point</dt><dd>67 of 100</dd></div></dl>
+    <dl class="result r237"><div><dt>Score</dt><dd>237/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>6.8 of 10</dd></div><div><dt>100-point</dt><dd>68 of 100</dd></div></dl>
+    <dl class="result r238"><div><dt>Score</dt><dd>238/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>6.8 of 10</dd></div><div><dt>100-point</dt><dd>68 of 100</dd></div></dl>
+    <dl class="result r239"><div><dt>Score</dt><dd>239/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>6.8 of 10</dd></div><div><dt>100-point</dt><dd>68 of 100</dd></div></dl>
+    <dl class="result r240"><div><dt>Score</dt><dd>240/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>6.9 of 10</dd></div><div><dt>100-point</dt><dd>69 of 100</dd></div></dl>
+    <dl class="result r241"><div><dt>Score</dt><dd>241/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>6.9 of 10</dd></div><div><dt>100-point</dt><dd>69 of 100</dd></div></dl>
+    <dl class="result r242"><div><dt>Score</dt><dd>242/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>6.9 of 10</dd></div><div><dt>100-point</dt><dd>69 of 100</dd></div></dl>
+    <dl class="result r243"><div><dt>Score</dt><dd>243/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>6.9 of 10</dd></div><div><dt>100-point</dt><dd>69 of 100</dd></div></dl>
+    <dl class="result r244"><div><dt>Score</dt><dd>244/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>7.0 of 10</dd></div><div><dt>100-point</dt><dd>70 of 100</dd></div></dl>
+    <dl class="result r245"><div><dt>Score</dt><dd>245/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>7.0 of 10</dd></div><div><dt>100-point</dt><dd>70 of 100</dd></div></dl>
+    <dl class="result r246"><div><dt>Score</dt><dd>246/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>7.0 of 10</dd></div><div><dt>100-point</dt><dd>70 of 100</dd></div></dl>
+    <dl class="result r247"><div><dt>Score</dt><dd>247/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>7.1 of 10</dd></div><div><dt>100-point</dt><dd>71 of 100</dd></div></dl>
+    <dl class="result r248"><div><dt>Score</dt><dd>248/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>7.1 of 10</dd></div><div><dt>100-point</dt><dd>71 of 100</dd></div></dl>
+    <dl class="result r249"><div><dt>Score</dt><dd>249/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>7.1 of 10</dd></div><div><dt>100-point</dt><dd>71 of 100</dd></div></dl>
+    <dl class="result r250"><div><dt>Score</dt><dd>250/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>7.1 of 10</dd></div><div><dt>100-point</dt><dd>71 of 100</dd></div></dl>
+    <dl class="result r251"><div><dt>Score</dt><dd>251/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>7.2 of 10</dd></div><div><dt>100-point</dt><dd>72 of 100</dd></div></dl>
+    <dl class="result r252"><div><dt>Score</dt><dd>252/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>7.2 of 10</dd></div><div><dt>100-point</dt><dd>72 of 100</dd></div></dl>
+    <dl class="result r253"><div><dt>Score</dt><dd>253/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.50 of 5</dd></div><div><dt>10-point</dt><dd>7.2 of 10</dd></div><div><dt>100-point</dt><dd>72 of 100</dd></div></dl>
+    <dl class="result r254"><div><dt>Score</dt><dd>254/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.3 of 10</dd></div><div><dt>100-point</dt><dd>73 of 100</dd></div></dl>
+    <dl class="result r255"><div><dt>Score</dt><dd>255/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.3 of 10</dd></div><div><dt>100-point</dt><dd>73 of 100</dd></div></dl>
+    <dl class="result r256"><div><dt>Score</dt><dd>256/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.3 of 10</dd></div><div><dt>100-point</dt><dd>73 of 100</dd></div></dl>
+    <dl class="result r257"><div><dt>Score</dt><dd>257/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.3 of 10</dd></div><div><dt>100-point</dt><dd>73 of 100</dd></div></dl>
+    <dl class="result r258"><div><dt>Score</dt><dd>258/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.4 of 10</dd></div><div><dt>100-point</dt><dd>74 of 100</dd></div></dl>
+    <dl class="result r259"><div><dt>Score</dt><dd>259/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.4 of 10</dd></div><div><dt>100-point</dt><dd>74 of 100</dd></div></dl>
+    <dl class="result r260"><div><dt>Score</dt><dd>260/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.4 of 10</dd></div><div><dt>100-point</dt><dd>74 of 100</dd></div></dl>
+    <dl class="result r261"><div><dt>Score</dt><dd>261/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.5 of 10</dd></div><div><dt>100-point</dt><dd>75 of 100</dd></div></dl>
+    <dl class="result r262"><div><dt>Score</dt><dd>262/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>3.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.5 of 10</dd></div><div><dt>100-point</dt><dd>75 of 100</dd></div></dl>
+    <dl class="result r263"><div><dt>Score</dt><dd>263/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.5 of 10</dd></div><div><dt>100-point</dt><dd>75 of 100</dd></div></dl>
+    <dl class="result r264"><div><dt>Score</dt><dd>264/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.5 of 10</dd></div><div><dt>100-point</dt><dd>75 of 100</dd></div></dl>
+    <dl class="result r265"><div><dt>Score</dt><dd>265/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.6 of 10</dd></div><div><dt>100-point</dt><dd>76 of 100</dd></div></dl>
+    <dl class="result r266"><div><dt>Score</dt><dd>266/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.6 of 10</dd></div><div><dt>100-point</dt><dd>76 of 100</dd></div></dl>
+    <dl class="result r267"><div><dt>Score</dt><dd>267/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.6 of 10</dd></div><div><dt>100-point</dt><dd>76 of 100</dd></div></dl>
+    <dl class="result r268"><div><dt>Score</dt><dd>268/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.7 of 10</dd></div><div><dt>100-point</dt><dd>77 of 100</dd></div></dl>
+    <dl class="result r269"><div><dt>Score</dt><dd>269/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.7 of 10</dd></div><div><dt>100-point</dt><dd>77 of 100</dd></div></dl>
+    <dl class="result r270"><div><dt>Score</dt><dd>270/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.7 of 10</dd></div><div><dt>100-point</dt><dd>77 of 100</dd></div></dl>
+    <dl class="result r271"><div><dt>Score</dt><dd>271/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>3.75 of 5</dd></div><div><dt>10-point</dt><dd>7.7 of 10</dd></div><div><dt>100-point</dt><dd>77 of 100</dd></div></dl>
+    <dl class="result r272"><div><dt>Score</dt><dd>272/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>7.8 of 10</dd></div><div><dt>100-point</dt><dd>78 of 100</dd></div></dl>
+    <dl class="result r273"><div><dt>Score</dt><dd>273/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>7.8 of 10</dd></div><div><dt>100-point</dt><dd>78 of 100</dd></div></dl>
+    <dl class="result r274"><div><dt>Score</dt><dd>274/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>7.8 of 10</dd></div><div><dt>100-point</dt><dd>78 of 100</dd></div></dl>
+    <dl class="result r275"><div><dt>Score</dt><dd>275/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>7.9 of 10</dd></div><div><dt>100-point</dt><dd>79 of 100</dd></div></dl>
+    <dl class="result r276"><div><dt>Score</dt><dd>276/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>7.9 of 10</dd></div><div><dt>100-point</dt><dd>79 of 100</dd></div></dl>
+    <dl class="result r277"><div><dt>Score</dt><dd>277/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>7.9 of 10</dd></div><div><dt>100-point</dt><dd>79 of 100</dd></div></dl>
+    <dl class="result r278"><div><dt>Score</dt><dd>278/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>7.9 of 10</dd></div><div><dt>100-point</dt><dd>79 of 100</dd></div></dl>
+    <dl class="result r279"><div><dt>Score</dt><dd>279/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>8.0 of 10</dd></div><div><dt>100-point</dt><dd>80 of 100</dd></div></dl>
+    <dl class="result r280"><div><dt>Score</dt><dd>280/350</dd></div><div><dt>Band</dt><dd>Good, 211 to 280</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>8.0 of 10</dd></div><div><dt>100-point</dt><dd>80 of 100</dd></div></dl>
+    <dl class="result r281"><div><dt>Score</dt><dd>281/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>8.0 of 10</dd></div><div><dt>100-point</dt><dd>80 of 100</dd></div></dl>
+    <dl class="result r282"><div><dt>Score</dt><dd>282/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>8.1 of 10</dd></div><div><dt>100-point</dt><dd>81 of 100</dd></div></dl>
+    <dl class="result r283"><div><dt>Score</dt><dd>283/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>8.1 of 10</dd></div><div><dt>100-point</dt><dd>81 of 100</dd></div></dl>
+    <dl class="result r284"><div><dt>Score</dt><dd>284/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>8.1 of 10</dd></div><div><dt>100-point</dt><dd>81 of 100</dd></div></dl>
+    <dl class="result r285"><div><dt>Score</dt><dd>285/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>8.1 of 10</dd></div><div><dt>100-point</dt><dd>81 of 100</dd></div></dl>
+    <dl class="result r286"><div><dt>Score</dt><dd>286/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>8.2 of 10</dd></div><div><dt>100-point</dt><dd>82 of 100</dd></div></dl>
+    <dl class="result r287"><div><dt>Score</dt><dd>287/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>8.2 of 10</dd></div><div><dt>100-point</dt><dd>82 of 100</dd></div></dl>
+    <dl class="result r288"><div><dt>Score</dt><dd>288/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.00 of 5</dd></div><div><dt>10-point</dt><dd>8.2 of 10</dd></div><div><dt>100-point</dt><dd>82 of 100</dd></div></dl>
+    <dl class="result r289"><div><dt>Score</dt><dd>289/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.3 of 10</dd></div><div><dt>100-point</dt><dd>83 of 100</dd></div></dl>
+    <dl class="result r290"><div><dt>Score</dt><dd>290/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.3 of 10</dd></div><div><dt>100-point</dt><dd>83 of 100</dd></div></dl>
+    <dl class="result r291"><div><dt>Score</dt><dd>291/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.3 of 10</dd></div><div><dt>100-point</dt><dd>83 of 100</dd></div></dl>
+    <dl class="result r292"><div><dt>Score</dt><dd>292/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.3 of 10</dd></div><div><dt>100-point</dt><dd>83 of 100</dd></div></dl>
+    <dl class="result r293"><div><dt>Score</dt><dd>293/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.4 of 10</dd></div><div><dt>100-point</dt><dd>84 of 100</dd></div></dl>
+    <dl class="result r294"><div><dt>Score</dt><dd>294/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.4 of 10</dd></div><div><dt>100-point</dt><dd>84 of 100</dd></div></dl>
+    <dl class="result r295"><div><dt>Score</dt><dd>295/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.4 of 10</dd></div><div><dt>100-point</dt><dd>84 of 100</dd></div></dl>
+    <dl class="result r296"><div><dt>Score</dt><dd>296/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.5 of 10</dd></div><div><dt>100-point</dt><dd>85 of 100</dd></div></dl>
+    <dl class="result r297"><div><dt>Score</dt><dd>297/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.5 of 10</dd></div><div><dt>100-point</dt><dd>85 of 100</dd></div></dl>
+    <dl class="result r298"><div><dt>Score</dt><dd>298/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.5 of 10</dd></div><div><dt>100-point</dt><dd>85 of 100</dd></div></dl>
+    <dl class="result r299"><div><dt>Score</dt><dd>299/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.5 of 10</dd></div><div><dt>100-point</dt><dd>85 of 100</dd></div></dl>
+    <dl class="result r300"><div><dt>Score</dt><dd>300/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.6 of 10</dd></div><div><dt>100-point</dt><dd>86 of 100</dd></div></dl>
+    <dl class="result r301"><div><dt>Score</dt><dd>301/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.6 of 10</dd></div><div><dt>100-point</dt><dd>86 of 100</dd></div></dl>
+    <dl class="result r302"><div><dt>Score</dt><dd>302/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.6 of 10</dd></div><div><dt>100-point</dt><dd>86 of 100</dd></div></dl>
+    <dl class="result r303"><div><dt>Score</dt><dd>303/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.7 of 10</dd></div><div><dt>100-point</dt><dd>87 of 100</dd></div></dl>
+    <dl class="result r304"><div><dt>Score</dt><dd>304/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.7 of 10</dd></div><div><dt>100-point</dt><dd>87 of 100</dd></div></dl>
+    <dl class="result r305"><div><dt>Score</dt><dd>305/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.7 of 10</dd></div><div><dt>100-point</dt><dd>87 of 100</dd></div></dl>
+    <dl class="result r306"><div><dt>Score</dt><dd>306/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.25 of 5</dd></div><div><dt>10-point</dt><dd>8.7 of 10</dd></div><div><dt>100-point</dt><dd>87 of 100</dd></div></dl>
+    <dl class="result r307"><div><dt>Score</dt><dd>307/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>8.8 of 10</dd></div><div><dt>100-point</dt><dd>88 of 100</dd></div></dl>
+    <dl class="result r308"><div><dt>Score</dt><dd>308/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>8.8 of 10</dd></div><div><dt>100-point</dt><dd>88 of 100</dd></div></dl>
+    <dl class="result r309"><div><dt>Score</dt><dd>309/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>8.8 of 10</dd></div><div><dt>100-point</dt><dd>88 of 100</dd></div></dl>
+    <dl class="result r310"><div><dt>Score</dt><dd>310/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>8.9 of 10</dd></div><div><dt>100-point</dt><dd>89 of 100</dd></div></dl>
+    <dl class="result r311"><div><dt>Score</dt><dd>311/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>8.9 of 10</dd></div><div><dt>100-point</dt><dd>89 of 100</dd></div></dl>
+    <dl class="result r312"><div><dt>Score</dt><dd>312/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>8.9 of 10</dd></div><div><dt>100-point</dt><dd>89 of 100</dd></div></dl>
+    <dl class="result r313"><div><dt>Score</dt><dd>313/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>8.9 of 10</dd></div><div><dt>100-point</dt><dd>89 of 100</dd></div></dl>
+    <dl class="result r314"><div><dt>Score</dt><dd>314/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>9.0 of 10</dd></div><div><dt>100-point</dt><dd>90 of 100</dd></div></dl>
+    <dl class="result r315"><div><dt>Score</dt><dd>315/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>9.0 of 10</dd></div><div><dt>100-point</dt><dd>90 of 100</dd></div></dl>
+    <dl class="result r316"><div><dt>Score</dt><dd>316/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>9.0 of 10</dd></div><div><dt>100-point</dt><dd>90 of 100</dd></div></dl>
+    <dl class="result r317"><div><dt>Score</dt><dd>317/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>9.1 of 10</dd></div><div><dt>100-point</dt><dd>91 of 100</dd></div></dl>
+    <dl class="result r318"><div><dt>Score</dt><dd>318/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>9.1 of 10</dd></div><div><dt>100-point</dt><dd>91 of 100</dd></div></dl>
+    <dl class="result r319"><div><dt>Score</dt><dd>319/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>9.1 of 10</dd></div><div><dt>100-point</dt><dd>91 of 100</dd></div></dl>
+    <dl class="result r320"><div><dt>Score</dt><dd>320/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>9.1 of 10</dd></div><div><dt>100-point</dt><dd>91 of 100</dd></div></dl>
+    <dl class="result r321"><div><dt>Score</dt><dd>321/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>9.2 of 10</dd></div><div><dt>100-point</dt><dd>92 of 100</dd></div></dl>
+    <dl class="result r322"><div><dt>Score</dt><dd>322/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>9.2 of 10</dd></div><div><dt>100-point</dt><dd>92 of 100</dd></div></dl>
+    <dl class="result r323"><div><dt>Score</dt><dd>323/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.50 of 5</dd></div><div><dt>10-point</dt><dd>9.2 of 10</dd></div><div><dt>100-point</dt><dd>92 of 100</dd></div></dl>
+    <dl class="result r324"><div><dt>Score</dt><dd>324/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.3 of 10</dd></div><div><dt>100-point</dt><dd>93 of 100</dd></div></dl>
+    <dl class="result r325"><div><dt>Score</dt><dd>325/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.3 of 10</dd></div><div><dt>100-point</dt><dd>93 of 100</dd></div></dl>
+    <dl class="result r326"><div><dt>Score</dt><dd>326/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.3 of 10</dd></div><div><dt>100-point</dt><dd>93 of 100</dd></div></dl>
+    <dl class="result r327"><div><dt>Score</dt><dd>327/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.3 of 10</dd></div><div><dt>100-point</dt><dd>93 of 100</dd></div></dl>
+    <dl class="result r328"><div><dt>Score</dt><dd>328/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.4 of 10</dd></div><div><dt>100-point</dt><dd>94 of 100</dd></div></dl>
+    <dl class="result r329"><div><dt>Score</dt><dd>329/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.4 of 10</dd></div><div><dt>100-point</dt><dd>94 of 100</dd></div></dl>
+    <dl class="result r330"><div><dt>Score</dt><dd>330/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.4 of 10</dd></div><div><dt>100-point</dt><dd>94 of 100</dd></div></dl>
+    <dl class="result r331"><div><dt>Score</dt><dd>331/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.5 of 10</dd></div><div><dt>100-point</dt><dd>95 of 100</dd></div></dl>
+    <dl class="result r332"><div><dt>Score</dt><dd>332/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>4.5 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.5 of 10</dd></div><div><dt>100-point</dt><dd>95 of 100</dd></div></dl>
+    <dl class="result r333"><div><dt>Score</dt><dd>333/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.5 of 10</dd></div><div><dt>100-point</dt><dd>95 of 100</dd></div></dl>
+    <dl class="result r334"><div><dt>Score</dt><dd>334/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.5 of 10</dd></div><div><dt>100-point</dt><dd>95 of 100</dd></div></dl>
+    <dl class="result r335"><div><dt>Score</dt><dd>335/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.6 of 10</dd></div><div><dt>100-point</dt><dd>96 of 100</dd></div></dl>
+    <dl class="result r336"><div><dt>Score</dt><dd>336/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.6 of 10</dd></div><div><dt>100-point</dt><dd>96 of 100</dd></div></dl>
+    <dl class="result r337"><div><dt>Score</dt><dd>337/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.6 of 10</dd></div><div><dt>100-point</dt><dd>96 of 100</dd></div></dl>
+    <dl class="result r338"><div><dt>Score</dt><dd>338/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.7 of 10</dd></div><div><dt>100-point</dt><dd>97 of 100</dd></div></dl>
+    <dl class="result r339"><div><dt>Score</dt><dd>339/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.7 of 10</dd></div><div><dt>100-point</dt><dd>97 of 100</dd></div></dl>
+    <dl class="result r340"><div><dt>Score</dt><dd>340/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.7 of 10</dd></div><div><dt>100-point</dt><dd>97 of 100</dd></div></dl>
+    <dl class="result r341"><div><dt>Score</dt><dd>341/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>4.75 of 5</dd></div><div><dt>10-point</dt><dd>9.7 of 10</dd></div><div><dt>100-point</dt><dd>97 of 100</dd></div></dl>
+    <dl class="result r342"><div><dt>Score</dt><dd>342/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>5.00 of 5</dd></div><div><dt>10-point</dt><dd>9.8 of 10</dd></div><div><dt>100-point</dt><dd>98 of 100</dd></div></dl>
+    <dl class="result r343"><div><dt>Score</dt><dd>343/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>5.00 of 5</dd></div><div><dt>10-point</dt><dd>9.8 of 10</dd></div><div><dt>100-point</dt><dd>98 of 100</dd></div></dl>
+    <dl class="result r344"><div><dt>Score</dt><dd>344/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>5.00 of 5</dd></div><div><dt>10-point</dt><dd>9.8 of 10</dd></div><div><dt>100-point</dt><dd>98 of 100</dd></div></dl>
+    <dl class="result r345"><div><dt>Score</dt><dd>345/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>5.00 of 5</dd></div><div><dt>10-point</dt><dd>9.9 of 10</dd></div><div><dt>100-point</dt><dd>99 of 100</dd></div></dl>
+    <dl class="result r346"><div><dt>Score</dt><dd>346/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>5.00 of 5</dd></div><div><dt>10-point</dt><dd>9.9 of 10</dd></div><div><dt>100-point</dt><dd>99 of 100</dd></div></dl>
+    <dl class="result r347"><div><dt>Score</dt><dd>347/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>5.00 of 5</dd></div><div><dt>10-point</dt><dd>9.9 of 10</dd></div><div><dt>100-point</dt><dd>99 of 100</dd></div></dl>
+    <dl class="result r348"><div><dt>Score</dt><dd>348/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>5.00 of 5</dd></div><div><dt>10-point</dt><dd>9.9 of 10</dd></div><div><dt>100-point</dt><dd>99 of 100</dd></div></dl>
+    <dl class="result r349"><div><dt>Score</dt><dd>349/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>5.00 of 5</dd></div><div><dt>10-point</dt><dd>10.0 of 10</dd></div><div><dt>100-point</dt><dd>100 of 100</dd></div></dl>
+    <dl class="result r350"><div><dt>Score</dt><dd>350/350</dd></div><div><dt>Band</dt><dd>Excellent, 281 to 350</dd></div><div><dt>Half stars</dt><dd>5.0 of 5</dd></div><div><dt>Quarter stars</dt><dd>5.00 of 5</dd></div><div><dt>10-point</dt><dd>10.0 of 10</dd></div><div><dt>100-point</dt><dd>100 of 100</dd></div></dl>
+    </div>
+  </form>
+</main>
+</body>
+</html>

@@ -454,5 +454,573 @@
     "repo": "signals/tapcode",
     "tree": true,
     "about": "The 5 by 5 knock code, extended for digits and the slash"
+  },
+  {
+    "name": "Model",
+    "format": "Smithy",
+    "site": null,
+    "repo": "lang/smithy",
+    "tree": true,
+    "about": "Smithy 2.0 shapes with range and pattern traits"
+  },
+  {
+    "name": "Definitions",
+    "format": "CUE",
+    "site": null,
+    "repo": "lang/cue",
+    "tree": true,
+    "about": "Constraints and the full set of operations in CUE"
+  },
+  {
+    "name": "Module",
+    "format": "Pkl",
+    "site": null,
+    "repo": "lang/pkl",
+    "tree": true,
+    "about": "Constrained types and functions, with tests"
+  },
+  {
+    "name": "Policy",
+    "format": "Rego",
+    "site": null,
+    "repo": "lang/rego",
+    "tree": true,
+    "about": "Open Policy Agent rules with tests"
+  },
+  {
+    "name": "Schema",
+    "format": "LinkML",
+    "site": null,
+    "repo": "lang/linkml",
+    "tree": true,
+    "about": "LinkML schema with rules that the band agrees with the score"
+  },
+  {
+    "name": "Model",
+    "format": "TypeSpec",
+    "site": null,
+    "repo": "lang/typespec",
+    "tree": true,
+    "about": "TypeSpec scalars and models, compiled to JSON Schema"
+  },
+  {
+    "name": "Contracts",
+    "format": "Nickel",
+    "site": null,
+    "repo": "lang/nickel",
+    "tree": true,
+    "about": "Nickel contracts and functions"
+  },
+  {
+    "name": "Schema",
+    "format": "KCL",
+    "site": null,
+    "repo": "lang/kcl",
+    "tree": true,
+    "about": "KCL schema with check blocks"
+  },
+  {
+    "name": "Library",
+    "format": "Jsonnet",
+    "site": null,
+    "repo": "lang/jsonnet",
+    "tree": true,
+    "about": "The operations as a Jsonnet library"
+  },
+  {
+    "name": "Expressions",
+    "format": "CEL",
+    "site": null,
+    "repo": "lang/cel",
+    "tree": true,
+    "about": "Common Expression Language checks, run with cel-go"
+  },
+  {
+    "name": "Rules",
+    "format": "Schematron",
+    "site": null,
+    "repo": "lang/schematron",
+    "tree": true,
+    "about": "ISO Schematron rules over an XML rating"
+  },
+  {
+    "name": "Table schema",
+    "format": "Frictionless",
+    "site": null,
+    "repo": "lang/frictionless",
+    "tree": true,
+    "about": "Table Schema for ratings in CSV"
+  },
+  {
+    "name": "Document",
+    "format": "AsciiDoc",
+    "site": null,
+    "repo": "pub/asciidoc/c3l.adoc",
+    "tree": false,
+    "about": "The spec in AsciiDoc"
+  },
+  {
+    "name": "Book",
+    "format": "EPUB",
+    "site": null,
+    "repo": "pub/epub",
+    "tree": true,
+    "about": "The spec as an EPUB 3 book that passes EPUBCheck"
+  },
+  {
+    "name": "Article",
+    "format": "JATS",
+    "site": null,
+    "repo": "pub/jats/c3l.xml",
+    "tree": false,
+    "about": "The spec in the Journal Article Tag Set"
+  },
+  {
+    "name": "Model act",
+    "format": "Akoma Ntoso",
+    "site": null,
+    "repo": "pub/akn/c3l-act.xml",
+    "tree": false,
+    "about": "The spec as legal XML, written as model text with numbered sections"
+  },
+  {
+    "name": "Request for implementation",
+    "format": "SRFI-style",
+    "site": null,
+    "repo": "pub/srfi",
+    "tree": true,
+    "about": "An SRFI-style document with a Scheme implementation and tests"
+  },
+  {
+    "name": "Documentation",
+    "format": "Sphinx",
+    "site": null,
+    "repo": "pub/sphinx",
+    "tree": true,
+    "about": "A Sphinx project whose examples run as doctests"
+  },
+  {
+    "name": "Document",
+    "format": "Org-mode",
+    "site": null,
+    "repo": "pub/org/c3l.org",
+    "tree": false,
+    "about": "The spec in Org-mode with executable source blocks"
+  },
+  {
+    "name": "Improvement proposal",
+    "format": "EIP-style",
+    "site": null,
+    "repo": "pub/eip/eip-0.md",
+    "tree": false,
+    "about": "The spec in the structure of an Ethereum Improvement Proposal"
+  },
+  {
+    "name": "Paper",
+    "format": "groff ms",
+    "site": null,
+    "repo": "pub/groff-ms/c3l.ms",
+    "tree": false,
+    "about": "The spec in the classic Unix paper macros"
+  },
+  {
+    "name": "Document",
+    "format": "SGML",
+    "site": null,
+    "repo": "pub/sgml",
+    "tree": true,
+    "about": "The spec in SGML with its own DTD"
+  },
+  {
+    "name": "Header field",
+    "format": "HTTP",
+    "site": null,
+    "repo": "carriers/protocol/http-header",
+    "tree": true,
+    "about": "A C3L-Score structured field"
+  },
+  {
+    "name": "URI scheme",
+    "format": "c3l:",
+    "site": null,
+    "repo": "carriers/protocol/uri-scheme",
+    "tree": true,
+    "about": "A c3l: URI scheme template, not registered"
+  },
+  {
+    "name": "Media type",
+    "format": "application/c3l+json",
+    "site": null,
+    "repo": "carriers/protocol/media-type",
+    "tree": true,
+    "about": "A media type template, not registered"
+  },
+  {
+    "name": "Record",
+    "format": "DNS TXT",
+    "site": null,
+    "repo": "carriers/protocol/dns-txt",
+    "tree": true,
+    "about": "A TXT record convention"
+  },
+  {
+    "name": "Markup",
+    "format": "HTML meta, microdata, RDFa",
+    "site": null,
+    "repo": "carriers/protocol/html",
+    "tree": true,
+    "about": "Carrying a score in a web page"
+  },
+  {
+    "name": "Feed element",
+    "format": "Atom and RSS",
+    "site": null,
+    "repo": "carriers/protocol/feed",
+    "tree": true,
+    "about": "A c3l:score extension element"
+  },
+  {
+    "name": "Metadata",
+    "format": "XMP",
+    "site": null,
+    "repo": "carriers/protocol/xmp",
+    "tree": true,
+    "about": "Image and PDF metadata, written and read with ExifTool"
+  },
+  {
+    "name": "Tags",
+    "format": "ID3 and Vorbis",
+    "site": null,
+    "repo": "carriers/protocol/audio",
+    "tree": true,
+    "about": "Audio file tags"
+  },
+  {
+    "name": "Properties",
+    "format": "iCalendar and vCard",
+    "site": null,
+    "repo": "carriers/protocol/calendar",
+    "tree": true,
+    "about": "Calendar and contact properties"
+  },
+  {
+    "name": "Trailer",
+    "format": "Git",
+    "site": null,
+    "repo": "carriers/protocol/git",
+    "tree": true,
+    "about": "A commit trailer and a notes convention"
+  },
+  {
+    "name": "Procedure",
+    "format": "Dice",
+    "site": null,
+    "repo": "carriers/procedure/dice",
+    "tree": true,
+    "about": "Drawing a uniformly random score with a d10, a d7 and a d5"
+  },
+  {
+    "name": "Procedure",
+    "format": "Playing cards",
+    "site": null,
+    "repo": "carriers/procedure/cards",
+    "tree": true,
+    "about": "Drawing a uniformly random score from a deck"
+  },
+  {
+    "name": "Slide rule",
+    "format": "SVG",
+    "site": null,
+    "repo": "carriers/procedure/slide-rule",
+    "tree": true,
+    "about": "A printable linear and circular slide rule"
+  },
+  {
+    "name": "Lookup wheel",
+    "format": "SVG",
+    "site": null,
+    "repo": "carriers/procedure/volvelle",
+    "tree": true,
+    "about": "A printable wheel that shows the band"
+  },
+  {
+    "name": "Turing machine",
+    "format": "State table",
+    "site": null,
+    "repo": "carriers/machine/turing",
+    "tree": true,
+    "about": "A 19-state machine that halts with the band"
+  },
+  {
+    "name": "Lambda calculus",
+    "format": "Church numerals",
+    "site": null,
+    "repo": "carriers/machine/lambda",
+    "tree": true,
+    "about": "Validate and band with no primitives"
+  },
+  {
+    "name": "Counter machine",
+    "format": "Program",
+    "site": null,
+    "repo": "carriers/machine/counter",
+    "tree": true,
+    "about": "A register machine that computes the band"
+  },
+  {
+    "name": "Project",
+    "format": "Scratch",
+    "site": null,
+    "repo": "carriers/machine/scratch",
+    "tree": true,
+    "about": "A Scratch block that reports the band"
+  },
+  {
+    "name": "Vocabulary",
+    "format": "RDF and OWL",
+    "site": null,
+    "repo": "rdf/c3l.ttl",
+    "tree": false,
+    "about": "An OWL vocabulary aligned to Schema.org"
+  },
+  {
+    "name": "Concept scheme",
+    "format": "SKOS",
+    "site": null,
+    "repo": "rdf/bands.skos.ttl",
+    "tree": false,
+    "about": "The five bands as a SKOS scheme"
+  },
+  {
+    "name": "Shapes",
+    "format": "SHACL",
+    "site": null,
+    "repo": "rdf/shapes.ttl",
+    "tree": false,
+    "about": "Shapes that validate a rating graph"
+  },
+  {
+    "name": "Queries",
+    "format": "SPARQL",
+    "site": null,
+    "repo": "rdf/queries",
+    "tree": true,
+    "about": "Band, aggregate and mismatch queries"
+  },
+  {
+    "name": "Specification",
+    "format": "TLA+",
+    "site": null,
+    "repo": "formal/tla/C3L.tla",
+    "tree": false,
+    "about": "The facts as invariants, checked by TLC"
+  },
+  {
+    "name": "Proofs",
+    "format": "Rocq",
+    "site": null,
+    "repo": "formal/rocq/C3L.v",
+    "tree": false,
+    "about": "Machine-checked proofs in Rocq (Coq)"
+  },
+  {
+    "name": "Proofs",
+    "format": "Isabelle/HOL",
+    "site": null,
+    "repo": "formal/isabelle/C3L.thy",
+    "tree": false,
+    "about": "A checked Isabelle theory"
+  },
+  {
+    "name": "Verified program",
+    "format": "Dafny",
+    "site": null,
+    "repo": "formal/dafny/C3L.dfy",
+    "tree": false,
+    "about": "Functions with contracts and lemmas, verified by Dafny"
+  },
+  {
+    "name": "Scripts",
+    "format": "SMT-LIB",
+    "site": null,
+    "repo": "formal/smt",
+    "tree": true,
+    "about": "Each fact as an unsatisfiable query for Z3"
+  },
+  {
+    "name": "Lookup table",
+    "format": "CSV and regex",
+    "site": null,
+    "repo": "media/table",
+    "tree": true,
+    "about": "All 350 scores, and one regular expression tested in three engines"
+  },
+  {
+    "name": "State machine",
+    "format": "Graphviz",
+    "site": null,
+    "repo": "media/fsm",
+    "tree": true,
+    "about": "The strict parser as a finite automaton"
+  },
+  {
+    "name": "Calculator",
+    "format": "HTML and CSS",
+    "site": null,
+    "repo": "media/html-css",
+    "tree": true,
+    "about": "A calculator with no script"
+  },
+  {
+    "name": "Conversion chart",
+    "format": "SVG and PDF",
+    "site": null,
+    "repo": "media/chart",
+    "tree": true,
+    "about": "A printable one-page chart with aligned rulers"
+  },
+  {
+    "name": "QR code",
+    "format": "QR",
+    "site": null,
+    "repo": "media/qr",
+    "tree": true,
+    "about": "The serialization as a QR payload, encoded and read back"
+  },
+  {
+    "name": "Sheet music",
+    "format": "LilyPond",
+    "site": null,
+    "repo": "media/music",
+    "tree": true,
+    "about": "A score for a score: the band as a pitch"
+  },
+  {
+    "name": "Slider",
+    "format": "OpenSCAD",
+    "site": null,
+    "repo": "media/openscad",
+    "tree": true,
+    "about": "A 3D model of a 350-tick ruler with a marker"
+  },
+  {
+    "name": "Unit definitions",
+    "format": "GNU units",
+    "site": null,
+    "repo": "media/units",
+    "tree": true,
+    "about": "The linear conversions as a units file"
+  },
+  {
+    "name": "Font",
+    "format": "OpenType",
+    "site": null,
+    "repo": "media/font",
+    "tree": true,
+    "about": "A font whose ligatures turn the serialization into stars"
+  },
+  {
+    "name": "Programs",
+    "format": "Brainfuck, Shakespeare, INTERCAL",
+    "site": null,
+    "repo": "media/esolang",
+    "tree": true,
+    "about": "Three programs that print the band"
+  },
+  {
+    "name": "Implementation",
+    "format": "Ada",
+    "site": null,
+    "repo": "classic/ada",
+    "tree": true,
+    "about": "A range type holds the score"
+  },
+  {
+    "name": "Implementation",
+    "format": "Pascal",
+    "site": null,
+    "repo": "classic/pascal",
+    "tree": true,
+    "about": "Free Pascal unit with a subrange type"
+  },
+  {
+    "name": "Implementation",
+    "format": "ALGOL 68",
+    "site": null,
+    "repo": "classic/algol68",
+    "tree": true,
+    "about": "For Algol 68 Genie"
+  },
+  {
+    "name": "Implementation",
+    "format": "REXX",
+    "site": null,
+    "repo": "classic/rexx",
+    "tree": true,
+    "about": "For Regina REXX"
+  },
+  {
+    "name": "Implementation",
+    "format": "Erlang",
+    "site": null,
+    "repo": "classic/erlang",
+    "tree": true,
+    "about": "Binary pattern matching for the parser"
+  },
+  {
+    "name": "Implementation",
+    "format": "Elixir",
+    "site": null,
+    "repo": "classic/elixir",
+    "tree": true,
+    "about": "An Elixir module"
+  },
+  {
+    "name": "Implementation",
+    "format": "jq",
+    "site": null,
+    "repo": "classic/jq",
+    "tree": true,
+    "about": "A jq library that reads the vectors directly"
+  },
+  {
+    "name": "Implementation",
+    "format": "Nix",
+    "site": null,
+    "repo": "classic/nix",
+    "tree": true,
+    "about": "The scale as pure Nix functions"
+  },
+  {
+    "name": "Implementation",
+    "format": "WebAssembly",
+    "site": null,
+    "repo": "classic/wat",
+    "tree": true,
+    "about": "The integer functions in WebAssembly text format"
+  },
+  {
+    "name": "Implementation",
+    "format": "x86-64 assembly",
+    "site": null,
+    "repo": "classic/nasm",
+    "tree": true,
+    "about": "NASM routines with a C driver"
+  },
+  {
+    "name": "Circuit",
+    "format": "VHDL",
+    "site": null,
+    "repo": "classic/vhdl",
+    "tree": true,
+    "about": "A combinational band decoder, simulated with GHDL"
+  },
+  {
+    "name": "Circuit",
+    "format": "Verilog",
+    "site": null,
+    "repo": "classic/verilog",
+    "tree": true,
+    "about": "The same circuit, simulated with Icarus Verilog"
   }
 ]
