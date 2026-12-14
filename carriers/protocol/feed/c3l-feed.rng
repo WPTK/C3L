@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- RELAX NG (XML syntax) for the C3L feed extension element. Stand-alone, it validates one
+     <c3l:score> element. A feed schema includes this file and uses the define "c3l.score". -->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
+         ns="https://wptk.github.io/C3L/ns/feed">
+  <start>
+    <ref name="c3l.score"/>
+  </start>
+
+  <define name="c3l.score">
+    <element name="score">
+      <data type="string">
+        <!-- 1/350 to 350/350: no leading zero, denominator exactly 350. XSD patterns are anchored. -->
+        <param name="pattern">([1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-4][0-9]|350)/350</param>
+      </data>
+    </element>
+  </define>
+</grammar>

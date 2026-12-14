@@ -105,10 +105,13 @@ def check_record(record: object) -> bool:
 
 
 def parse_trailer(message: str) -> int:
-    """Find the one C3L-Score trailer in the last paragraph of a commit message or note."""
+    """Find the one C3L-Score trailer in the last paragraph of a commit message or note.
+
+    The message needs a subject paragraph before the trailer paragraph.
+    """
     paragraphs = [p for p in message.strip("\n").split("\n\n") if p.strip()]
-    if not paragraphs:
-        raise c3l.C3LError("empty message")
+    if len(paragraphs) < 2:  # the first paragraph is the subject, as for git interpret-trailers
+        raise c3l.C3LError("no trailer block")
     found = []
     for line in paragraphs[-1].split("\n"):
         key, sep, val = line.partition(": ")

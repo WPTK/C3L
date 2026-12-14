@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:c3l="https://wptk.github.io/C3L/ns/feed">
+  <title>Example Ratings</title>
+  <id>https://example.org/feed</id>
+  <updated>1970-01-01T00:00:00Z</updated>
+  <entry>
+    <title>Example Work</title>
+    <id>https://example.org/work/1</id>
+    <updated>1970-01-01T00:00:00Z</updated>
+    <link href="https://example.org/work/1"/>
+    <c3l:score>267/350</c3l:score>
+  </entry>
+  <entry>
+    <title>Another Work</title>
+    <id>https://example.org/work/2</id>
+    <updated>1970-01-01T00:00:00Z</updated>
+    <c3l:score>1/350</c3l:score>
+  </entry>
+</feed>

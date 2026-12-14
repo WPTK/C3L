@@ -36,7 +36,9 @@ for n in range(1, 351):
         if not regex.fullmatch(text) or parse_txt(text)[0] != n:
             print(f"FAIL: {text!r}")
             failures += 1
-invalid = (HERE / "invalid.txt").read_text(encoding="utf-8").split("\n")[:-1]
+invalid = (HERE / "invalid.txt").read_text(encoding="utf-8").splitlines()
+# These cannot live in the file, because editors strip the spaces or the line end.
+invalid += ["v=C3L1; score=267/350 ", " v=C3L1; score=267/350", "v=C3L1; score=267/350\n"]
 for text in invalid:
     try:
         parse_txt(text)
