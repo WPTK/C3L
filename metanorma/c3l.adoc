@@ -5,6 +5,7 @@
 :language: en
 :title-main-en: C3L: The 350-Star Rating System
 :mn-document-class: generic
+:customize: metanorma.yml
 :mn-output-extensions: xml,html,pdf
 :local-cache-only:
 :data-uri-image:
