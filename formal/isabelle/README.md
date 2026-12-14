@@ -48,5 +48,8 @@ trusts the code generator and the ML runtime in addition to the kernel.
 
 ## Status
 
-Not run on the author's machine (the Isabelle download host was not reachable
-there). Checked in CI only; see the pull request for the run.
+Built with Isabelle2026 on Linux (WSL): `Finished C3L`. Also built in CI; see the
+pull request for the run. The CI job downloads the tarball from
+`dists.isabelle.cit.tum.de`, the host that `isabelle.in.tum.de/dist/` redirects
+to, over HTTPS (the redirect itself points at plain HTTP on port 80, which did not
+answer from GitHub runners).

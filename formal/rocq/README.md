@@ -7,7 +7,7 @@ There is no `Admitted`, no `Axiom` and no `Parameter`. The file ends with
 
 ## Run
 
-Needs Rocq 9.x or Coq 8.18 or later (the file uses only `ZArith`, `Lia` and `List`).
+Needs Rocq 9.x or Coq 8.12 or later (the file uses only `ZArith`, `Lia` and `List`).
 
 ```
 cd formal/rocq
@@ -28,8 +28,8 @@ Expected: no error, and 18 lines `Closed under the global context`.
   `quarter_units_in_range`, `round_trip_valid`, `band_changes_exactly_on_32_scores`,
   `change_is_to_the_band_below`, `round_trip_band_within_one`,
   `round_trip_keeps_quarter_units`: linear integer arithmetic with `div` and `mod`
-  by constants, proved by `lia` (for the scores 1..350; the half and band-below
-  statements hold by `lia` without any case enumeration).
+  by constants, proved by the tactic `zl` (`Z.to_euclidean_division_equations; lia`), with no case
+  enumeration. They are stated for the scores 1..350.
 
 ## Proved by computation over the scores
 
@@ -42,5 +42,6 @@ Expected: no error, and 18 lines `Closed under the global context`.
 
 ## Status
 
-Not run on the author's machine (the Rocq installer could not be run unattended
-there). Checked in CI only; see the pull request for the run.
+Compiled with Coq 8.12.2 on Linux (WSL, from conda-forge): no errors, 18 lines
+`Closed under the global context`. Also built in CI with the Coq that apt installs
+on `ubuntu-latest`; see the pull request for the run.

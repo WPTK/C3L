@@ -14,6 +14,9 @@ Require Import List.
 Import ListNotations.
 Open Scope Z_scope.
 
+(* lia with division and modulo by constants made explicit (works in Coq 8.12 to Rocq 9). *)
+Ltac zl := Z.to_euclidean_division_equations; lia.
+
 (* ---------- definitions ---------- *)
 
 (* Round half up of a / b. *)
@@ -103,8 +106,8 @@ Theorem every_score_in_exactly_one_band :
 Proof.
   intros w Hw. unfold valid, inBand, band in *.
   split.
-  - lia.
-  - intros b Hb. lia.
+  - zl.
+  - intros b Hb. zl.
 Qed.
 
 (* The boundaries are 70/71, 140/141, 210/211 and 280/281. *)
@@ -117,7 +120,7 @@ Proof. repeat split; reflexivity. Qed.
 Theorem zero_and_351_invalid :
   ~ valid 0 /\ ~ valid 351 /\ (forall b, ~ inBand 0 b) /\ (forall b, ~ inBand 351 b).
 Proof.
-  unfold valid, inBand. repeat split; intros; lia.
+  unfold valid, inBand. repeat split; intros; zl.
 Qed.
 
 (* ---------- serialization ---------- *)
@@ -141,7 +144,7 @@ Qed.
 Theorem aggregate2_valid :
   forall a b, valid a -> valid b -> valid (roundDiv (a + b) 2).
 Proof. unfold valid, roundDiv. intros a b Ha Hb.
-  replace (2 * 2) with 4 by reflexivity. lia. Qed.
+  replace (2 * 2) with 4 by reflexivity. zl. Qed.
 
 (* For every n >= 1 and every sum s with n <= s <= 350 n, the rounded mean s / n
    is between 1 and 350. *)
@@ -208,7 +211,7 @@ Theorem no_exact_halves :
     ~ isHalf (4 * w) 70 /\ ~ isHalf (2 * w) 70 /\
     ~ isHalf (10 * w) 35 /\ ~ isHalf (2 * w) 7.
 Proof.
-  unfold valid, isHalf. intros w Hw. repeat split; intros H; lia.
+  unfold valid, isHalf. intros w Hw. repeat split; intros H; zl.
 Qed.
 
 (* ---------- quarter stars ---------- *)
@@ -217,14 +220,14 @@ Qed.
 Theorem clamp_changes_exactly_1_to_8 :
   forall w, valid w -> (qOf w <> qRaw w <-> w <= 8).
 Proof.
-  unfold valid, qOf, qRaw, roundDiv. intros w Hw. lia.
+  unfold valid, qOf, qRaw, roundDiv. intros w Hw. zl.
 Qed.
 
 (* Quarter units of a valid score are 1 to 20. *)
 Theorem quarter_units_in_range :
   forall w, valid w -> 1 <= qOf w <= 20.
 Proof.
-  unfold valid, qOf. intros w Hw. lia.
+  unfold valid, qOf. intros w Hw. zl.
 Qed.
 
 (* ---------- the quarter-star round trip ---------- *)
@@ -238,14 +241,14 @@ Proof. repeat split; reflexivity. Qed.
 Theorem round_trip_valid :
   forall w, valid w -> valid (rt w).
 Proof.
-  unfold valid, rt, back, qOf, qRaw, roundDiv. intros w Hw. lia.
+  unfold valid, rt, back, qOf, qRaw, roundDiv. intros w Hw. zl.
 Qed.
 
 (* The band changes exactly for 71..78, 141..148, 211..218 and 281..288. *)
 Theorem band_changes_exactly_on_32_scores :
   forall w, valid w -> (band (rt w) <> band w <-> changed w).
 Proof.
-  unfold valid, changed, band, rt, back, qOf, qRaw, roundDiv. intros w Hw. lia.
+  unfold valid, changed, band, rt, back, qOf, qRaw, roundDiv. intros w Hw. zl.
 Qed.
 
 (* There are exactly 32 such scores. *)
@@ -257,21 +260,21 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem change_is_to_the_band_below :
   forall w, valid w -> band (rt w) <> band w -> band (rt w) = band w - 1.
 Proof.
-  unfold valid, band, rt, back, qOf, qRaw, roundDiv. intros w Hw. lia.
+  unfold valid, band, rt, back, qOf, qRaw, roundDiv. intros w Hw. zl.
 Qed.
 
 (* The band never moves by more than one. *)
 Theorem round_trip_band_within_one :
   forall w, valid w -> band w - 1 <= band (rt w) <= band w + 1.
 Proof.
-  unfold valid, band, rt, back, qOf, qRaw, roundDiv. intros w Hw. lia.
+  unfold valid, band, rt, back, qOf, qRaw, roundDiv. intros w Hw. zl.
 Qed.
 
 (* The round trip keeps the quarter units: converting again gives the same value. *)
 Theorem round_trip_keeps_quarter_units :
   forall w, valid w -> qOf (rt w) = qOf w.
 Proof.
-  unfold valid, rt, back, qOf, qRaw, roundDiv. intros w Hw. lia.
+  unfold valid, rt, back, qOf, qRaw, roundDiv. intros w Hw. zl.
 Qed.
 
 (* ---------- no axioms and no admitted proofs ---------- *)
