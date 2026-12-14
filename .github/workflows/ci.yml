@@ -76,10 +76,25 @@ jobs:
         with:
           path: _site
 
+  formal:
+    name: Alloy model and Lean proofs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install elan (the Lean toolchain manager)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download Alloy 6.2.0
+        run: curl -sSfL -o "$RUNNER_TEMP/alloy.jar" https://github.com/AlloyTools/org.alloytools.alloy/releases/download/v6.2.0/org.alloytools.alloy.dist.jar
+      - run: scripts/build_formal.sh
+        env:
+          ALLOY_JAR: ${{ runner.temp }}/alloy.jar
+
   deploy:
     name: Publish spec to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [test, actions-lock, spec]
+    needs: [test, actions-lock, spec, formal]
     runs-on: ubuntu-latest
     permissions:
       pages: write
