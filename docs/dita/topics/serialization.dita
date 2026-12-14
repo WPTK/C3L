@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="serialization">
+  <title>Serialization</title>
+  <shortdesc>How a C3L score is written as text, and read back.</shortdesc>
+  <conbody>
+    <p>A C3L score is written as text in the form <codeph>267/350</codeph>: the score, a slash, and
+    350. <xref href="serialize.dita"/> defines how to write one, <xref href="parse.dita"/> defines how
+    to read one, and <xref href="grammar.dita"/> gives the same strings as a grammar.</p>
+    <p>A program that writes C3L scores as text MUST produce exactly the output of the serializing
+    task. It MUST NOT add spaces, pad the number with zeros, or use any denominator other than
+    350.</p>
+    <p>A parser MUST return failure for every string that the parsing task fails on. It MUST NOT trim
+    whitespace, accept other digits, or repair the input in any other way.</p>
+  </conbody>
+</concept>

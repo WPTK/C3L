@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="conformance">
+  <title>Conformance classes</title>
+  <shortdesc>The four kinds of thing this document defines requirements for.</shortdesc>
+  <conbody>
+    <dl>
+      <dlentry>
+        <dt>Conforming C3L score</dt>
+        <dd>A value that meets the requirements of
+        <xref href="scores-and-bands.dita#scores-and-bands/valid-scores"/>.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Conforming C3L string</dt>
+        <dd>A string for which the parsing task does not return failure.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Conforming C3L producer</dt>
+        <dd>A program that writes scores as text. Everything it writes as a score MUST be a
+        conforming C3L string, produced as described in <xref href="serialize.dita"/>. If it offers
+        input controls, they MUST meet the requirements of <xref href="input-methods.dita"/>.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Conforming C3L processor</dt>
+        <dd>A program that reads, combines or converts scores. It MUST parse as described in
+        <xref href="parse.dita"/>, aggregate as described in <xref href="aggregate.dita"/>, and
+        convert as described in <xref href="conversion.dita"/> and
+        <xref href="rounded-variants.dita"/>, for each of those operations that it supports. It MUST
+        round as defined in <xref href="terminology.dita"/> wherever those topics say "rounded".</dd>
+      </dlentry>
+    </dl>
+    <p>A program MAY implement the algorithms in this document in any way, as long as the results are
+    the same as the results of the algorithms as written.</p>
+    <p>A reference implementation in Python, with tests for every example in this document, is in the
+    <xref href="https://github.com/WPTK/C3L" format="html" scope="external">WPTK/C3L
+    repository</xref>.</p>
+  </conbody>
+</concept>

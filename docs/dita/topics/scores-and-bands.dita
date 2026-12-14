@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="scores-and-bands">
+  <title>Scores and bands</title>
+  <shortdesc>What a valid score is, and the five bands that every score falls in.</shortdesc>
+  <conbody>
+    <section id="valid-scores">
+      <title>Valid scores</title>
+      <p>A C3L score MUST be an integer. It MUST NOT be less than 1 and MUST NOT be greater than
+      350.</p>
+      <p>0 is not a score. There is no way to give something no stars.</p>
+      <p>A score MUST NOT have a fractional part. Any calculation defined in this document that
+      produces a score, including aggregation and conversion from a reference scale, rounds its
+      result to an integer.</p>
+    </section>
+    <section id="bands">
+      <title>Bands</title>
+      <p>Each score falls in exactly one of five bands. Each band covers 70 scores. The band names and
+      their ranges are listed in <xref href="band-table.dita"/> and are normative. The descriptions
+      come from the original proposal and are guidance for raters only. To find the band of a score,
+      follow <xref href="find-the-band.dita"/>.</p>
+    </section>
+  </conbody>
+</concept>

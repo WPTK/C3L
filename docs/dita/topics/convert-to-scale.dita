@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="convert-to-scale">
+  <title>Convert a score to a reference scale</title>
+  <shortdesc>Express a score on another rating scale.</shortdesc>
+  <taskbody>
+    <context>To convert a score <varname>W</varname> to a reference scale, given the maximum
+    <varname>M</varname> of the scale:</context>
+    <steps>
+      <step><cmd>If <varname>M</varname> is not greater than 0, return failure.</cmd></step>
+      <step><cmd>Return <varname>W</varname> × <varname>M</varname> ÷ 350.</cmd></step>
+    </steps>
+    <result>
+      <p>The result is a value on the reference scale, not a C3L score, so it can have decimals. The
+      task itself does not round. A program that shows the result with a fixed number of decimals
+      MUST round at the last decimal shown, with exact halves going up.</p>
+      <note><varname>W</varname> ÷ 350 is the score normalized to the range 0 to 1. The original
+      proposal calls it <varname>p</varname>.</note>
+    </result>
+  </taskbody>
+</task>

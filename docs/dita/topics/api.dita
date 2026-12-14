@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="api">
+  <title>Programming interface</title>
+  <shortdesc>The interface <codeph>C3LScore</codeph> for environments that use Web IDL, such as
+  JavaScript.</shortdesc>
+  <refbody>
+    <section id="api-interface">
+      <title>Interface</title>
+      <p>The interface adds no new rules: each member is defined by the task it names. An
+      implementation that exposes this interface MUST follow this topic. Other implementations are
+      not required to expose it.</p>
+      <codeblock id="idl-c3l" outputclass="language-webidl">enum BandName { "Poor", "Fair", "Average", "Good", "Excellent" };
+
+[Exposed=*]
+interface C3LScore {
+  constructor(any score);
+
+  readonly attribute unsigned short value;
+  readonly attribute BandName band;
+  readonly attribute double halfStars;
+  readonly attribute double quarterStars;
+  readonly attribute double tenPoint;
+  readonly attribute unsigned short hundredPoint;
+
+  static C3LScore parse(DOMString input);
+  static C3LScore aggregate(sequence&lt;C3LScore&gt; scores);
+  static C3LScore fromScale(double value, double max);
+
+  double toScale(double max);
+
+  stringifier;
+};
+</codeblock>
+      <p>A standalone copy of the IDL is <filepath>idl/c3l.webidl</filepath> in the repository, and a
+      test checks that it is identical to the block above.</p>
+      <p>An object of this interface always holds a C3L score. No operation produces an object with a
+      value that is not one. Every failure described below is a thrown exception, never a return
+      value.</p>
+    </section>
+    <section id="api-errors">
+      <title>Errors</title>
+      <p>The interface throws three kinds of exception:</p>
+      <ul>
+        <li>A <codeph>TypeError</codeph> when an argument is not of the type that the member
+        needs.</li>
+        <li>A <codeph>RangeError</codeph> when an argument has the right type but is not an allowed
+        value: a number that is not a valid C3L score, a scale maximum that is not greater than 0, or
+        a value outside its scale.</li>
+        <li>A <codeph>SyntaxError</codeph> exception when a string is not a conforming C3L
+        string.</li>
+      </ul>
+    </section>
+    <section id="api-members">
+      <title>Members</title>
+      <dl>
+        <dlentry>
+          <dt><codeph>new C3LScore(score)</codeph></dt>
+          <dd>
+            <ol>
+              <li>If <varname>score</varname> is not a Number, throw a <codeph>TypeError</codeph>.</li>
+              <li>If <varname>score</varname> is not an integer from 1 to 350, throw a
+              <codeph>RangeError</codeph>. In particular, NaN, the infinities, 0, 351 and any number
+              with a fractional part are not scores. The value is not rounded or converted.</li>
+              <li>Set the <codeph>value</codeph> of this object to <varname>score</varname>.</li>
+            </ol>
+            A string such as <codeph>267</codeph> is not a Number and is not converted.
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt><codeph>value</codeph></dt>
+          <dd>The C3L score that the object holds.</dd>
+        </dlentry>
+        <dlentry>
+          <dt><codeph>band</codeph></dt>
+          <dd>The result of finding the band of <codeph>value</codeph>, as one of the five strings of
+          <codeph>BandName</codeph>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt><codeph>halfStars</codeph></dt>
+          <dd>The half-star value of <codeph>value</codeph>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt><codeph>quarterStars</codeph></dt>
+          <dd>The quarter-star value of <codeph>value</codeph>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt><codeph>tenPoint</codeph></dt>
+          <dd>The one-decimal 10-point value of <codeph>value</codeph>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt><codeph>hundredPoint</codeph></dt>
+          <dd>The integer 100-point value of <codeph>value</codeph>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt><codeph>parse(input)</codeph>, static</dt>
+          <dd>
+            <ol>
+              <li>Let <varname>result</varname> be the result of parsing a C3L score from
+              <varname>input</varname>.</li>
+              <li>If <varname>result</varname> is failure, throw a <codeph>SyntaxError</codeph>
+              exception.</li>
+              <li>Return a new <codeph>C3LScore</codeph> whose <codeph>value</codeph> is
+              <varname>result</varname>.</li>
+            </ol>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt><codeph>aggregate(scores)</codeph>, static</dt>
+          <dd>
+            <ol>
+              <li>Let <varname>result</varname> be the result of aggregating the
+              <codeph>value</codeph> of each item of <varname>scores</varname>.</li>
+              <li>If <varname>result</varname> is failure, throw a <codeph>RangeError</codeph>.</li>
+              <li>Return a new <codeph>C3LScore</codeph> whose <codeph>value</codeph> is
+              <varname>result</varname>.</li>
+            </ol>
+            A <codeph>TypeError</codeph> is thrown, by the conversion of the argument, for an item
+            that is not a <codeph>C3LScore</codeph>. Plain numbers are aggregated by constructing a
+            <codeph>C3LScore</codeph> from each.
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt><codeph>toScale(max)</codeph></dt>
+          <dd>
+            <ol>
+              <li>Let <varname>result</varname> be the result of converting the
+              <codeph>value</codeph> to a reference scale, given <varname>max</varname>.</li>
+              <li>If <varname>result</varname> is failure, throw a <codeph>RangeError</codeph>.</li>
+              <li>Return <varname>result</varname>.</li>
+            </ol>
+            The result is not rounded to decimals. <varname>max</varname> is a
+            <codeph>double</codeph>, so a <codeph>TypeError</codeph> is thrown for NaN and the
+            infinities.
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt><codeph>fromScale(value, max)</codeph>, static</dt>
+          <dd>
+            <ol>
+              <li>Let <varname>result</varname> be the result of converting <varname>value</varname>
+              from a reference scale, given <varname>max</varname>.</li>
+              <li>If <varname>result</varname> is failure, throw a <codeph>RangeError</codeph>.</li>
+              <li>Return a new <codeph>C3LScore</codeph> whose <codeph>value</codeph> is
+              <varname>result</varname>.</li>
+            </ol>
+            <varname>value</varname> and <varname>max</varname> are <codeph>double</codeph> values,
+            so a <codeph>TypeError</codeph> is thrown for NaN and the infinities. Each is read as the
+            shortest decimal that gives back the same <codeph>double</codeph>, which is what ToString
+            gives: 0.25 means exactly 1/4, not the binary value nearest to it.
+          </dd>
+        </dlentry>
+      </dl>
+      <p>The three attributes that hold decimals are the <codeph>double</codeph> nearest to the exact
+      result of the named task. The exact result and the displayed digits are still the ones the task
+      gives: for example, the <codeph>double</codeph> nearest to 7.6 is shown as 7.6.</p>
+      <p>The stringification behavior of <codeph>C3LScore</codeph> returns the result of serializing
+      <codeph>value</codeph>.</p>
+      <note>A <codeph>double</codeph> cannot hold every exact result of <codeph>toScale()</codeph>. A
+      program that shows a fixed number of decimals, and has to round an exact half at the last
+      decimal, needs the exact fraction from the conversion task and not the
+      <codeph>double</codeph>.</note>
+    </section>
+    <section id="example-api">
+      <title>Example</title>
+      <p><codeph>new C3LScore(267)</codeph> has a <codeph>value</codeph> of 267, a
+      <codeph>band</codeph> of "<?c3l-check band(267)?><codeph>Good</codeph>" and a
+      <codeph>hundredPoint</codeph> of <?c3l-check hundred_point(267)?><ph>76</ph>. Its
+      <codeph>quarterStars</codeph> is <?c3l-check to_fixed(quarter_stars(267), 2)?><ph>3.75</ph>,
+      and converting it to a string gives "<?c3l-check serialize(267)?><codeph>267/350</codeph>".</p>
+      <p><codeph>C3LScore.parse("267/350")</codeph> returns an object equal to that one.
+      <codeph>C3LScore.parse("0267/350")</codeph> throws a <codeph>SyntaxError</codeph> exception.
+      <codeph>new C3LScore(0)</codeph> and <codeph>new C3LScore(267.5)</codeph> throw a
+      <codeph>RangeError</codeph>, and <codeph>new C3LScore("267")</codeph> throws a
+      <codeph>TypeError</codeph>.</p>
+      <p><codeph>C3LScore.fromScale(7.5, 10).value</codeph> is
+      <?c3l-check from_scale('7.5', 10)?><ph>263</ph>.</p>
+    </section>
+  </refbody>
+</reference>

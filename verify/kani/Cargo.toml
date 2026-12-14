@@ -1,0 +1,11 @@
+[package]
+name = "c3l-kani"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["WPTK"]
+description = "Kani proof harnesses for the C3L scale"
+publish = false
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
