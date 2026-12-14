@@ -1,0 +1,76 @@
+/// C3L, a 350-point rating scale, in Pkl. Maintained by WPTK, MIT license.
+/// Spec: https://wptk.github.io/C3L/spec/
+///
+/// All arithmetic is integer arithmetic. "Round" is round half up,
+/// round(a/b) = floor((2a + b) / (2b)). A function that rejects its input
+/// returns null.
+module org.wptk.c3l
+
+import "pkl:math"
+
+/// A score is an integer from 1 to 350.
+typealias Score = Int(this >= 1 && this <= 350)
+
+/// A serialized score is "N/350" with N from 1 to 350, no whitespace.
+typealias Serialized = String(matches(Regex(#"^([1-9]|[1-9][0-9]|[12][0-9][0-9]|3[0-4][0-9]|350)/350$"#)))
+
+typealias Band = "Poor"|"Fair"|"Average"|"Good"|"Excellent"
+
+/// Each band and the scores in it, both ends included.
+class BandRange {
+  name: Band
+  min: Score
+  max: Score
+}
+
+bandRanges: List<BandRange> = List(
+  new BandRange { name = "Poor"; min = 1; max = 70 },
+  new BandRange { name = "Fair"; min = 71; max = 140 },
+  new BandRange { name = "Average"; min = 141; max = 210 },
+  new BandRange { name = "Good"; min = 211; max = 280 },
+  new BandRange { name = "Excellent"; min = 281; max = 350 }
+)
+
+/// True if x is an integer from 1 to 350. Any other value, of any type, is false.
+function isValid(x: Any): Boolean = x is Score
+
+/// The band of a score, or null if it is not a valid score.
+function band(x: Any): Band? = if (x is Score) bandOf(x) else null
+
+local function bandOf(score: Score): Band =
+  bandRanges.find((r) -> score >= r.min && score <= r.max).name
+
+/// "<score>/350", or null if the score is not valid.
+function serialize(x: Any): String? = if (x is Score) "\(x)/350" else null
+
+/// The score in a serialized score, or null if the text is not one.
+function parse(text: Any): Int? =
+  if (text is Serialized) text.split("/").first.toInt() else null
+
+/// Round half up: floor((2a + b) / (2b)).
+local function roundHalfUp(a: Int, b: Int): Int = (2 * a + b) ~/ (2 * b)
+
+/// Mean of one or more scores, rounded half up, or null if the input is not
+/// a non-empty list of valid scores.
+function aggregate(scores: Any): Int? =
+  if (scores is Listing<Score> && scores.length > 0)
+    roundHalfUp(scores.toList().fold(0, (sum, s) -> sum + s), scores.length)
+  else null
+
+/// 5-star value in half-star steps, one decimal.
+function halfStars(score: Score): String =
+  let (units = roundHalfUp(10 * score, 350))
+    "\(units * 5 ~/ 10).\(units * 5 % 10)"
+
+/// 5-star value in quarter-star steps, from 0.25 to 5.00, two decimals.
+function quarterStars(score: Score): String =
+  let (units = math.min(20, math.max(1, roundHalfUp(20 * score, 350))))
+    "\(units * 25 ~/ 100).\("\(units * 25 % 100)".padStart(2, "0"))"
+
+/// 10-point value, one decimal.
+function tenPoint(score: Score): String =
+  let (tenths = roundHalfUp(100 * score, 350))
+    "\(tenths ~/ 10).\(tenths % 10)"
+
+/// 100-point value, a whole number.
+function hundredPoint(score: Score): String = "\(roundHalfUp(100 * score, 350))"

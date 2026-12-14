@@ -1,0 +1,6 @@
+title,score,serialized,band,review
+Example Book One,267,,,
+Example Book Two,267,267/350,Good,Invented example review.
+Example Book Three,70,70/350,Poor,
+Example Book Four,350,350/350,Excellent,
+Example Book Five,1,1/350,Poor,

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rating xmlns="https://wptk.github.io/C3L/schematron/">
+  <title>Example Book Two</title>
+  <score>267</score>
+  <serialized>267/350</serialized>
+  <band>Good</band>
+  <author>Example Author</author>
+  <date>2025-03-01</date>
+  <date>2025-03-14</date>
+  <review>Invented example review.</review>
+</rating>

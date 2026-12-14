@@ -1,0 +1,157 @@
+name: Configuration languages
+
+# One job per language, so a failure in one tool does not hide the others.
+# Each job installs one pinned tool and runs its function in
+# scripts/check_config_languages.sh.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: config-languages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smithy:
+    name: Smithy 1.75.1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install the Smithy CLI from its release archive (it bundles a Java runtime)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/smithy.zip" https://github.com/smithy-lang/smithy/releases/download/1.75.1/smithy-cli-linux-x86_64.zip
+          unzip -q "$RUNNER_TEMP/smithy.zip" -d "$RUNNER_TEMP/smithy"
+          echo "$RUNNER_TEMP/smithy/smithy-cli-linux-x86_64/bin" >> "$GITHUB_PATH"
+      - run: smithy --version
+      - run: bash scripts/check_config_languages.sh smithy
+
+  cue:
+    name: CUE v0.18.0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: go install cuelang.org/go/cmd/cue@v0.18.0
+      - run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - run: cue version
+      - run: bash scripts/check_config_languages.sh cue
+
+  pkl:
+    name: Pkl 0.33.1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Pkl from its release
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/pkl" https://github.com/apple/pkl/releases/download/0.33.1/pkl-linux-amd64
+          chmod +x "$RUNNER_TEMP/pkl"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: pkl --version
+      - run: bash scripts/check_config_languages.sh pkl
+
+  rego:
+    name: OPA v1.23.2
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install OPA from its release
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/opa" https://github.com/open-policy-agent/opa/releases/download/v1.23.2/opa_linux_amd64_static
+          chmod +x "$RUNNER_TEMP/opa"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: opa version
+      - run: bash scripts/check_config_languages.sh rego
+
+  linkml:
+    name: LinkML 1.12.1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install linkml==1.12.1
+      - run: bash scripts/check_config_languages.sh linkml
+
+  typespec:
+    name: TypeSpec 1.19.0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install jsonschema==4.26.0
+      - name: Install the pinned TypeSpec packages from lang/typespec/package.json
+        run: npm install --no-package-lock --no-audit --no-fund
+        working-directory: lang/typespec
+      - run: bash scripts/check_config_languages.sh typespec
+
+  nickel:
+    name: Nickel 1.18.0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Nickel from its release
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/nickel" https://github.com/tweag/nickel/releases/download/1.18.0/nickel-x86_64-linux
+          chmod +x "$RUNNER_TEMP/nickel"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: nickel --version
+      - run: bash scripts/check_config_languages.sh nickel
+
+  kcl:
+    name: KCL v0.13.3
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install the KCL CLI from its release
+        run: |
+          mkdir "$RUNNER_TEMP/kcl"
+          curl -sSfL https://github.com/kcl-lang/cli/releases/download/v0.13.3/kcl-v0.13.3-linux-amd64.tar.gz | tar -xz -C "$RUNNER_TEMP/kcl"
+          echo "$RUNNER_TEMP/kcl" >> "$GITHUB_PATH"
+      - run: kcl version
+      - run: bash scripts/check_config_languages.sh kcl
+
+  jsonnet:
+    name: go-jsonnet v0.22.0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: go install github.com/google/go-jsonnet/cmd/jsonnet@v0.22.0
+      - run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - run: jsonnet --version
+      - run: bash scripts/check_config_languages.sh jsonnet
+
+  cel:
+    name: cel-go v0.33.4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: go version
+      - run: bash scripts/check_config_languages.sh cel
+
+  schematron:
+    name: ISO Schematron (lxml 6.2.1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install lxml==6.2.1
+      - run: bash scripts/check_config_languages.sh schematron
+
+  frictionless:
+    name: Frictionless 5.21.0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install frictionless==5.21.0
+      - run: bash scripts/check_config_languages.sh frictionless

@@ -1,0 +1,57 @@
+/// Replays testdata.json, which is generated from vectors/c3l-vectors.json.
+/// Run: pkl test c3l.test.pkl
+amends "pkl:test"
+
+import "c3l.pkl"
+import "pkl:json"
+
+local data = new json.Parser {}.parse(read("testdata.json")) as Dynamic
+
+local function failed(c: Dynamic): Boolean = c.hasProperty("error")
+
+local function cases(name: String): List<Dynamic> = data.getProperty(name).toList()
+
+facts {
+  ["validate"] {
+    cases("validate").length > 0
+    cases("validate").every((c) -> c3l.isValid(c.input) == c.valid)
+  }
+  ["band"] {
+    cases("band").length > 0
+    cases("band").every((c) -> c3l.band(c.score) == c.band)
+    c3l.band(0) == null
+    c3l.band(351) == null
+    c3l.band(267.5) == null
+  }
+  ["parse accepts"] {
+    cases("parse").filter((c) -> !failed(c)).length > 0
+    cases("parse").filter((c) -> !failed(c)).every((c) -> c3l.parse(c.input) == c.score)
+  }
+  ["parse rejects"] {
+    cases("parse").filter((c) -> failed(c)).length > 0
+    cases("parse").filter((c) -> failed(c)).every((c) -> c3l.parse(c.input) == null)
+  }
+  ["serialize accepts"] {
+    cases("serialize").filter((c) -> !failed(c)).length > 0
+    cases("serialize").filter((c) -> !failed(c)).every((c) -> c3l.serialize(c.score) == c.text)
+  }
+  ["serialize rejects"] {
+    cases("serialize").filter((c) -> failed(c)).length > 0
+    cases("serialize").filter((c) -> failed(c)).every((c) -> c3l.serialize(c.score) == null)
+  }
+  ["aggregate accepts"] {
+    cases("aggregate").filter((c) -> !failed(c)).length > 0
+    cases("aggregate").filter((c) -> !failed(c)).every((c) -> c3l.aggregate(c.scores) == c.score)
+  }
+  ["aggregate rejects"] {
+    cases("aggregate").filter((c) -> failed(c)).length > 0
+    cases("aggregate").filter((c) -> failed(c)).every((c) -> c3l.aggregate(c.scores) == null)
+  }
+  ["rounded"] {
+    cases("rounded").length > 0
+    cases("rounded").every((c) -> c3l.halfStars(c.score) == c.half_stars)
+    cases("rounded").every((c) -> c3l.quarterStars(c.score) == c.quarter_stars)
+    cases("rounded").every((c) -> c3l.tenPoint(c.score) == c.ten_point)
+    cases("rounded").every((c) -> c3l.hundredPoint(c.score) == c.hundred_point)
+  }
+}
