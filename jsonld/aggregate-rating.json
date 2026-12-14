@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "Example Book One",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 272,
+    "bestRating": 350,
+    "worstRating": 1,
+    "ratingCount": 3
+  }
+}

@@ -1,0 +1,3 @@
+# Ecmarkup's linter and bash both need LF line endings, also on Windows checkouts.
+*.emu text eol=lf
+*.sh text eol=lf
