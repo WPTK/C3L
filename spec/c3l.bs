@@ -3,12 +3,13 @@ Title: C3L: The 350-Star Rating System
 Shortname: c3l
 Level: none
 Status: DREAM
-URL: https://wptk.github.io/C3L/
+URL: https://wptk.github.io/C3L/spec/
 Repository: WPTK/C3L
-Editor: Bill Kane, https://wptk.org
+Editor: WPTK, https://wptk.org
 Abstract: C3L is a rating scale with 350 points. This document defines the valid scores and the five bands they fall in, a text serialization ("267/350") and its parser, how several scores are aggregated, and how a score is converted to and from 5-star, 10-point, 100-point and other scales.
 Markup Shorthands: markdown yes
 Boilerplate: conformance no
+Local Boilerplate: header yes, copyright yes
 </pre>
 
 <pre class="link-defaults">

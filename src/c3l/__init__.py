@@ -1,6 +1,6 @@
 """Reference implementation of C3L, the 350-star rating system.
 
-Spec: https://wptk.github.io/C3L/
+Spec: https://wptk.github.io/C3L/spec/
 Source of the scale: https://wptk.org/350.html
 
 All arithmetic is exact (integers and fractions). "Round" always means round

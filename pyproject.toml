@@ -9,11 +9,11 @@ description = "Reference implementation of C3L, the 350-star rating system"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
-authors = [{ name = "Bill Kane" }]
+authors = [{ name = "WPTK" }]
 dependencies = []
 
 [project.urls]
-Specification = "https://wptk.github.io/C3L/"
+Specification = "https://wptk.github.io/C3L/spec/"
 Source = "https://github.com/WPTK/C3L"
 
 [tool.setuptools.packages.find]
