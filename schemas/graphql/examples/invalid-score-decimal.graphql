@@ -1,0 +1,5 @@
+query {
+  ratings(minScore: 267.5) {
+    title
+  }
+}

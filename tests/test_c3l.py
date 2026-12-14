@@ -400,3 +400,15 @@ def test_no_variant_ever_lands_on_a_tie():
         for scaled in (raw * 2, raw * 4, c3l.to_scale(score, 10) * 10,
                        c3l.to_scale(score, 100)):
             assert (scaled * 2).denominator != 1 or scaled.denominator == 1
+
+
+# --- quarter-star round trip and bands ---------------------------------------
+
+
+def test_quarter_star_round_trip_lowers_the_band_for_exactly_32_scores():
+    changed = [w for w in range(1, 351) if c3l.band(c3l.from_scale(c3l.quarter_stars(w), 5)) != c3l.band(w)]
+    assert changed == [*range(71, 79), *range(141, 149), *range(211, 219), *range(281, 289)]
+    for w in changed:
+        back = c3l.from_scale(c3l.quarter_stars(w), 5)
+        assert c3l.BANDS.index(c3l.band(back)) == c3l.BANDS.index(c3l.band(w)) - 1
+    assert c3l.from_scale(c3l.quarter_stars(71), 5) == 70
