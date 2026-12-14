@@ -358,5 +358,101 @@
     "repo": "docs/gherkin",
     "tree": true,
     "about": "The requirements as executable scenarios, run with behave"
+  },
+  {
+    "name": "Roman numerals",
+    "format": "CCLXVII/CCCL",
+    "site": null,
+    "repo": "signals/roman",
+    "tree": true,
+    "about": "The score as a fraction over CCCL, with a strict parser"
+  },
+  {
+    "name": "Ancient numerals",
+    "format": "Unicode",
+    "site": null,
+    "repo": "signals/numerals",
+    "tree": true,
+    "about": "Babylonian, Egyptian, Mayan, counting-rod, Greek and Suzhou numerals"
+  },
+  {
+    "name": "Braille",
+    "format": "UEB",
+    "site": null,
+    "repo": "signals/braille",
+    "tree": true,
+    "about": "Unified English Braille as text and a raised-dot SVG"
+  },
+  {
+    "name": "Morse code",
+    "format": "WAV",
+    "site": null,
+    "repo": "signals/morse",
+    "tree": true,
+    "about": "Text, timing units and audio, decoded back from the samples"
+  },
+  {
+    "name": "Telephone tones",
+    "format": "DTMF",
+    "site": null,
+    "repo": "signals/dtmf",
+    "tree": true,
+    "about": "Keypad tones, decoded with the Goertzel algorithm and multimon-ng"
+  },
+  {
+    "name": "Punched card",
+    "format": "Hollerith",
+    "site": null,
+    "repo": "signals/punchcard",
+    "tree": true,
+    "about": "An IBM 80-column card"
+  },
+  {
+    "name": "Paper tape",
+    "format": "ITA2",
+    "site": null,
+    "repo": "signals/papertape",
+    "tree": true,
+    "about": "Five-level Baudot-Murray tape"
+  },
+  {
+    "name": "Barcodes",
+    "format": "Code 128, PDF417, Data Matrix, Aztec",
+    "site": null,
+    "repo": "signals/barcode",
+    "tree": true,
+    "about": "Generated with zint and read back by independent decoders"
+  },
+  {
+    "name": "Flags",
+    "format": "Semaphore and pennants",
+    "site": null,
+    "repo": "signals/semaphore",
+    "tree": true,
+    "about": "Flag semaphore positions and signal pennants"
+  },
+  {
+    "name": "Displays",
+    "format": "Seven-segment and dot matrix",
+    "site": null,
+    "repo": "signals/sevensegment",
+    "tree": true,
+    "about": "Which segments and dots are lit for each character"
+  },
+  {
+    "name": "Notes",
+    "format": "MIDI",
+    "site": null,
+    "repo": "signals/midi",
+    "tree": true,
+    "about": "The score spelled as pitches, then one note for the band"
+  },
+  {
+    "name": "Tap code",
+    "format": "Knocks",
+    "site": null,
+    "repo": "signals/tapcode",
+    "tree": true,
+    "about": "The 5 by 5 knock code, extended for digits and the slash"
   }
 ]
