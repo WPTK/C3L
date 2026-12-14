@@ -49,8 +49,9 @@ let
       m = builtins.match "([0-9]*)\\.?([0-9]*)" body;
       whole = builtins.elemAt m 0;
       fraction = builtins.elemAt m 1;
+      digits = whole + fraction;
       units = builtins.foldl' (acc: c: acc * 10 + digitValue c) 0
-        (builtins.stringToCharacters (whole + fraction));
+        (builtins.genList (i: builtins.substring i 1 digits) (builtins.stringLength digits));
     in
     { units = if negative then -units else units; places = builtins.stringLength fraction; };
 
