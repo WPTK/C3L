@@ -13,7 +13,7 @@ authors = [{ name = "WPTK" }]
 dependencies = []
 
 [project.urls]
-Specification = "https://wptk.github.io/C3L/"
+Specification = "https://wptk.github.io/C3L/spec/"
 Source = "https://github.com/WPTK/C3L"
 
 [tool.setuptools.packages.find]
