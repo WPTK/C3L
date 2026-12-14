@@ -310,5 +310,53 @@
     "repo": "verify/hypothesis",
     "tree": true,
     "about": "Property-based and exhaustive tests of the facts"
+  },
+  {
+    "name": "Article",
+    "format": "DocBook",
+    "site": null,
+    "repo": "docs/docbook/c3l.xml",
+    "tree": false,
+    "about": "The spec as a DocBook 5.1 article"
+  },
+  {
+    "name": "Topic map",
+    "format": "DITA",
+    "site": null,
+    "repo": "docs/dita",
+    "tree": true,
+    "about": "The spec as DITA 1.3 concept, reference and task topics"
+  },
+  {
+    "name": "Document",
+    "format": "TEI",
+    "site": null,
+    "repo": "docs/tei/c3l.xml",
+    "tree": false,
+    "about": "The spec as a TEI P5 document"
+  },
+  {
+    "name": "Manual pages",
+    "format": "mdoc",
+    "site": null,
+    "repo": "docs/man",
+    "tree": true,
+    "about": "c3l(7) for the standard and c3l(5) for the text format"
+  },
+  {
+    "name": "Manual",
+    "format": "Texinfo",
+    "site": null,
+    "repo": "docs/texinfo/c3l.texi",
+    "tree": false,
+    "about": "The spec as a GNU Texinfo manual"
+  },
+  {
+    "name": "Conformance scenarios",
+    "format": "Gherkin",
+    "site": null,
+    "repo": "docs/gherkin",
+    "tree": true,
+    "about": "The requirements as executable scenarios, run with behave"
   }
 ]
