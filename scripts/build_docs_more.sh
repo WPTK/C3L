@@ -71,9 +71,17 @@ test -s "$out/docbook/index.html"
 
 # --- DITA -------------------------------------------------------------------------------------
 echo "== DITA"
+# The RELAX NG schemas of DITA 1.3 validate the documents without their DOCTYPE line. (xmllint
+# --valid against the DTDs works too, but libxml2 2.9.14 as patched on current Ubuntu refuses the
+# DITA DTDs as an entity amplification.)
+rng="$DITA_OT/plugins/org.oasis-open.dita.v1_3/rng/technicalContent/rng"
+dita_tmp="$(mktemp -d)"
 for file in docs/dita/topics/*.dita docs/dita/c3l.ditamap; do
-  XML_CATALOG_FILES="$DITA_OT/catalog-dita.xml" xmllint --huge --noout --valid "$file"
+  kind="$(grep -o -m1 '^<!DOCTYPE [a-z]*' "$file" | cut -d' ' -f2)"
+  sed '/^<!DOCTYPE /d' "$file" > "$dita_tmp/$(basename "$file")"
+  $jing "$rng/$kind.rng" "$dita_tmp/$(basename "$file")"
 done
+rm -rf "$dita_tmp"
 "$DITA_OT/bin/dita" --input docs/dita/c3l.ditamap --format html5 --output "$out/dita" \
   --processing-mode=strict
 test -s "$out/dita/index.html"

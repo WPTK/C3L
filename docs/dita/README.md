@@ -17,9 +17,16 @@ the element that holds it, for example `<?c3l-check band(70)?><ph>Poor</ph>`.
 ## Validate
 
 Each file has a DITA 1.3 DOCTYPE. With the [DITA Open Toolkit](https://www.dita-ot.org/) (release
-zip, needs Java 17 or later) unpacked in `$DITA_OT`:
+zip, needs Java 17 or later) unpacked in `$DITA_OT`, validate each file with the DITA 1.3 RELAX NG
+schemas (the `rng` directory of the toolkit's `org.oasis-open.dita.v1_3` plugin). The schema is
+named after the root element: `map.rng`, `concept.rng`, `reference.rng` or `task.rng`. The DOCTYPE
+line is left out for this check:
 
-    XML_CATALOG_FILES=$DITA_OT/catalog-dita.xml xmllint --huge --noout --valid docs/dita/topics/*.dita docs/dita/c3l.ditamap
+    sed '/^<!DOCTYPE /d' docs/dita/topics/parse.dita > /tmp/parse.dita
+    jing $DITA_OT/plugins/org.oasis-open.dita.v1_3/rng/technicalContent/rng/task.rng /tmp/parse.dita
+
+The build script does this for every file. The DTD route also works where libxml2 allows it:
+`XML_CATALOG_FILES=$DITA_OT/catalog-dita.xml xmllint --noout --valid FILE`.
 
 ## Build HTML5
 
