@@ -1,0 +1,121 @@
+name: Verify more
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-more-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hypothesis:
+    name: Hypothesis 6.173.3
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r verify/hypothesis/requirements.txt
+      - run: bash scripts/check_verify_more.sh hypothesis
+
+  clingo:
+    name: Clingo 5.8.3
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install clingo==5.8.3
+      - run: bash scripts/check_verify_more.sh clingo
+
+  minizinc:
+    name: MiniZinc 2.11.0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install MiniZinc 2.11.0
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/minizinc.tgz" https://github.com/MiniZinc/MiniZincIDE/releases/download/2.11.0/MiniZincIDE-2.11.0-x86_64-linux-gnu.tgz
+          mkdir -p "$RUNNER_TEMP/minizinc"
+          tar -xzf "$RUNNER_TEMP/minizinc.tgz" -C "$RUNNER_TEMP/minizinc" --strip-components=1
+          echo "$RUNNER_TEMP/minizinc/bin" >> "$GITHUB_PATH"
+      - run: bash scripts/check_verify_more.sh minizinc
+
+  cbmc:
+    name: CBMC 6.11.0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install CBMC 6.11.0
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.11.0/ubuntu-24.04-cbmc-6.11.0-Linux.deb
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+      - run: bash scripts/check_verify_more.sh cbmc
+
+  kani:
+    name: Kani 0.68.0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Kani 0.68.0
+        run: |
+          cargo install --locked kani-verifier --version 0.68.0
+          cargo kani setup
+      - run: bash scripts/check_verify_more.sh kani
+
+  why3:
+    name: Why3 1.6.0 with Z3 4.8.12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Why3 and provers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y why3=1.6.0-1build7 z3=4.8.12-3.1build1 alt-ergo
+          why3 config detect
+          why3 config list-provers
+      - run: bash scripts/check_verify_more.sh why3
+
+  agda:
+    name: Agda 2.6.3
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Agda 2.6.3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y agda-bin=2.6.3-1build1
+      - run: bash scripts/check_verify_more.sh agda
+
+  spark:
+    name: SPARK (GNAT and GNATprove through Alire 2.1.1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install GNAT and gprbuild
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Executable assertions (GNAT, -gnata)
+        run: bash scripts/check_verify_more.sh spark
+      - name: Install Alire 2.1.1 and GNATprove
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/alr.zip" https://github.com/alire-project/alire/releases/download/v2.1.1/alr-2.1.1-bin-x86_64-linux.zip
+          mkdir -p "$RUNNER_TEMP/alr"
+          unzip -q "$RUNNER_TEMP/alr.zip" -d "$RUNNER_TEMP/alr"
+          echo "$RUNNER_TEMP/alr/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/alr/bin:$PATH"
+          alr --version
+          cd verify/spark
+          alr -n toolchain --select gnat_native gprbuild
+          alr -n update
+      - name: Prove with GNATprove
+        run: |
+          cd verify/spark
+          C3L_USE_ALIRE=1 bash run_checks.sh
