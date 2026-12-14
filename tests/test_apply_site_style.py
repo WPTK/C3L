@@ -19,6 +19,9 @@ def test_link_is_added_once():
 def test_ecmarkup_date_line_is_removed():
     html = '<h1 class="version">Draft / December 14, 2026</h1><h1 class="title">C3L</h1>'
     assert style.clean_ecmarkup(html) == '<h1 class="title">C3L</h1>'
+    minified = "<style>@page :left{@bottom-right{content:'© Ecma International 2026'}}</style>"         "<h1 class=version>Draft / December 14, 2026</h1><h1 class=title>C3L</h1>"
+    out = style.clean_ecmarkup(minified)
+    assert "2026" not in out and "Ecma" not in out and out.endswith("<h1 class=title>C3L</h1>")
 
 
 def test_respec_date_and_default_licence_are_replaced():
