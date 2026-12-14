@@ -1,0 +1,18 @@
+@prefix c3l: <https://wptk.github.io/C3L/ns#> .
+@prefix ex:  <https://example.org/ratings#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:r1 a c3l:Rating ;
+    c3l:score 267 ;
+    c3l:serialization "267/350" ;
+    c3l:band c3l:Good .
+
+ex:r2 a c3l:Rating ;
+    c3l:score 300 ;
+    c3l:serialization "300/350" ;
+    c3l:band c3l:Excellent .
+
+ex:r3 a c3l:Rating ;
+    c3l:score 250 ;
+    c3l:serialization "250/350" ;
+    c3l:band c3l:Good .
