@@ -1,0 +1,402 @@
+DO ,1 <- #350
+DO ,1 SUB #1 <- #30
+DO ,1 SUB #2 <- #30
+PLEASE DO ,1 SUB #3 <- #30
+DO ,1 SUB #4 <- #30
+DO ,1 SUB #5 <- #30
+DO ,1 SUB #6 <- #30
+PLEASE DO ,1 SUB #7 <- #30
+DO ,1 SUB #8 <- #30
+DO ,1 SUB #9 <- #30
+DO ,1 SUB #10 <- #30
+PLEASE DO ,1 SUB #11 <- #30
+DO ,1 SUB #12 <- #30
+DO ,1 SUB #13 <- #30
+DO ,1 SUB #14 <- #30
+PLEASE DO ,1 SUB #15 <- #30
+DO ,1 SUB #16 <- #30
+DO ,1 SUB #17 <- #30
+DO ,1 SUB #18 <- #30
+PLEASE DO ,1 SUB #19 <- #30
+DO ,1 SUB #20 <- #30
+DO ,1 SUB #21 <- #30
+DO ,1 SUB #22 <- #30
+PLEASE DO ,1 SUB #23 <- #30
+DO ,1 SUB #24 <- #30
+DO ,1 SUB #25 <- #30
+DO ,1 SUB #26 <- #30
+PLEASE DO ,1 SUB #27 <- #30
+DO ,1 SUB #28 <- #30
+DO ,1 SUB #29 <- #30
+DO ,1 SUB #30 <- #30
+PLEASE DO ,1 SUB #31 <- #30
+DO ,1 SUB #32 <- #30
+DO ,1 SUB #33 <- #30
+DO ,1 SUB #34 <- #30
+PLEASE DO ,1 SUB #35 <- #30
+DO ,1 SUB #36 <- #30
+DO ,1 SUB #37 <- #30
+DO ,1 SUB #38 <- #30
+PLEASE DO ,1 SUB #39 <- #30
+DO ,1 SUB #40 <- #30
+DO ,1 SUB #41 <- #30
+DO ,1 SUB #42 <- #30
+PLEASE DO ,1 SUB #43 <- #30
+DO ,1 SUB #44 <- #30
+DO ,1 SUB #45 <- #30
+DO ,1 SUB #46 <- #30
+PLEASE DO ,1 SUB #47 <- #30
+DO ,1 SUB #48 <- #30
+DO ,1 SUB #49 <- #30
+DO ,1 SUB #50 <- #30
+PLEASE DO ,1 SUB #51 <- #30
+DO ,1 SUB #52 <- #30
+DO ,1 SUB #53 <- #30
+DO ,1 SUB #54 <- #30
+PLEASE DO ,1 SUB #55 <- #30
+DO ,1 SUB #56 <- #30
+DO ,1 SUB #57 <- #30
+DO ,1 SUB #58 <- #30
+PLEASE DO ,1 SUB #59 <- #30
+DO ,1 SUB #60 <- #30
+DO ,1 SUB #61 <- #30
+DO ,1 SUB #62 <- #30
+PLEASE DO ,1 SUB #63 <- #30
+DO ,1 SUB #64 <- #30
+DO ,1 SUB #65 <- #30
+DO ,1 SUB #66 <- #30
+PLEASE DO ,1 SUB #67 <- #30
+DO ,1 SUB #68 <- #30
+DO ,1 SUB #69 <- #30
+DO ,1 SUB #70 <- #30
+PLEASE DO ,1 SUB #71 <- #29
+DO ,1 SUB #72 <- #29
+DO ,1 SUB #73 <- #29
+DO ,1 SUB #74 <- #29
+PLEASE DO ,1 SUB #75 <- #29
+DO ,1 SUB #76 <- #29
+DO ,1 SUB #77 <- #29
+DO ,1 SUB #78 <- #29
+PLEASE DO ,1 SUB #79 <- #29
+DO ,1 SUB #80 <- #29
+DO ,1 SUB #81 <- #29
+DO ,1 SUB #82 <- #29
+PLEASE DO ,1 SUB #83 <- #29
+DO ,1 SUB #84 <- #29
+DO ,1 SUB #85 <- #29
+DO ,1 SUB #86 <- #29
+PLEASE DO ,1 SUB #87 <- #29
+DO ,1 SUB #88 <- #29
+DO ,1 SUB #89 <- #29
+DO ,1 SUB #90 <- #29
+PLEASE DO ,1 SUB #91 <- #29
+DO ,1 SUB #92 <- #29
+DO ,1 SUB #93 <- #29
+DO ,1 SUB #94 <- #29
+PLEASE DO ,1 SUB #95 <- #29
+DO ,1 SUB #96 <- #29
+DO ,1 SUB #97 <- #29
+DO ,1 SUB #98 <- #29
+PLEASE DO ,1 SUB #99 <- #29
+DO ,1 SUB #100 <- #29
+DO ,1 SUB #101 <- #29
+DO ,1 SUB #102 <- #29
+PLEASE DO ,1 SUB #103 <- #29
+DO ,1 SUB #104 <- #29
+DO ,1 SUB #105 <- #29
+DO ,1 SUB #106 <- #29
+PLEASE DO ,1 SUB #107 <- #29
+DO ,1 SUB #108 <- #29
+DO ,1 SUB #109 <- #29
+DO ,1 SUB #110 <- #29
+PLEASE DO ,1 SUB #111 <- #29
+DO ,1 SUB #112 <- #29
+DO ,1 SUB #113 <- #29
+DO ,1 SUB #114 <- #29
+PLEASE DO ,1 SUB #115 <- #29
+DO ,1 SUB #116 <- #29
+DO ,1 SUB #117 <- #29
+DO ,1 SUB #118 <- #29
+PLEASE DO ,1 SUB #119 <- #29
+DO ,1 SUB #120 <- #29
+DO ,1 SUB #121 <- #29
+DO ,1 SUB #122 <- #29
+PLEASE DO ,1 SUB #123 <- #29
+DO ,1 SUB #124 <- #29
+DO ,1 SUB #125 <- #29
+DO ,1 SUB #126 <- #29
+PLEASE DO ,1 SUB #127 <- #29
+DO ,1 SUB #128 <- #29
+DO ,1 SUB #129 <- #29
+DO ,1 SUB #130 <- #29
+PLEASE DO ,1 SUB #131 <- #29
+DO ,1 SUB #132 <- #29
+DO ,1 SUB #133 <- #29
+DO ,1 SUB #134 <- #29
+PLEASE DO ,1 SUB #135 <- #29
+DO ,1 SUB #136 <- #29
+DO ,1 SUB #137 <- #29
+DO ,1 SUB #138 <- #29
+PLEASE DO ,1 SUB #139 <- #29
+DO ,1 SUB #140 <- #29
+DO ,1 SUB #141 <- #27
+DO ,1 SUB #142 <- #27
+PLEASE DO ,1 SUB #143 <- #27
+DO ,1 SUB #144 <- #27
+DO ,1 SUB #145 <- #27
+DO ,1 SUB #146 <- #27
+PLEASE DO ,1 SUB #147 <- #27
+DO ,1 SUB #148 <- #27
+DO ,1 SUB #149 <- #27
+DO ,1 SUB #150 <- #27
+PLEASE DO ,1 SUB #151 <- #27
+DO ,1 SUB #152 <- #27
+DO ,1 SUB #153 <- #27
+DO ,1 SUB #154 <- #27
+PLEASE DO ,1 SUB #155 <- #27
+DO ,1 SUB #156 <- #27
+DO ,1 SUB #157 <- #27
+DO ,1 SUB #158 <- #27
+PLEASE DO ,1 SUB #159 <- #27
+DO ,1 SUB #160 <- #27
+DO ,1 SUB #161 <- #27
+DO ,1 SUB #162 <- #27
+PLEASE DO ,1 SUB #163 <- #27
+DO ,1 SUB #164 <- #27
+DO ,1 SUB #165 <- #27
+DO ,1 SUB #166 <- #27
+PLEASE DO ,1 SUB #167 <- #27
+DO ,1 SUB #168 <- #27
+DO ,1 SUB #169 <- #27
+DO ,1 SUB #170 <- #27
+PLEASE DO ,1 SUB #171 <- #27
+DO ,1 SUB #172 <- #27
+DO ,1 SUB #173 <- #27
+DO ,1 SUB #174 <- #27
+PLEASE DO ,1 SUB #175 <- #27
+DO ,1 SUB #176 <- #27
+DO ,1 SUB #177 <- #27
+DO ,1 SUB #178 <- #27
+PLEASE DO ,1 SUB #179 <- #27
+DO ,1 SUB #180 <- #27
+DO ,1 SUB #181 <- #27
+DO ,1 SUB #182 <- #27
+PLEASE DO ,1 SUB #183 <- #27
+DO ,1 SUB #184 <- #27
+DO ,1 SUB #185 <- #27
+DO ,1 SUB #186 <- #27
+PLEASE DO ,1 SUB #187 <- #27
+DO ,1 SUB #188 <- #27
+DO ,1 SUB #189 <- #27
+DO ,1 SUB #190 <- #27
+PLEASE DO ,1 SUB #191 <- #27
+DO ,1 SUB #192 <- #27
+DO ,1 SUB #193 <- #27
+DO ,1 SUB #194 <- #27
+PLEASE DO ,1 SUB #195 <- #27
+DO ,1 SUB #196 <- #27
+DO ,1 SUB #197 <- #27
+DO ,1 SUB #198 <- #27
+PLEASE DO ,1 SUB #199 <- #27
+DO ,1 SUB #200 <- #27
+DO ,1 SUB #201 <- #27
+DO ,1 SUB #202 <- #27
+PLEASE DO ,1 SUB #203 <- #27
+DO ,1 SUB #204 <- #27
+DO ,1 SUB #205 <- #27
+DO ,1 SUB #206 <- #27
+PLEASE DO ,1 SUB #207 <- #27
+DO ,1 SUB #208 <- #27
+DO ,1 SUB #209 <- #27
+DO ,1 SUB #210 <- #27
+PLEASE DO ,1 SUB #211 <- #23
+DO ,1 SUB #212 <- #23
+DO ,1 SUB #213 <- #23
+DO ,1 SUB #214 <- #23
+PLEASE DO ,1 SUB #215 <- #23
+DO ,1 SUB #216 <- #23
+DO ,1 SUB #217 <- #23
+DO ,1 SUB #218 <- #23
+PLEASE DO ,1 SUB #219 <- #23
+DO ,1 SUB #220 <- #23
+DO ,1 SUB #221 <- #23
+DO ,1 SUB #222 <- #23
+PLEASE DO ,1 SUB #223 <- #23
+DO ,1 SUB #224 <- #23
+DO ,1 SUB #225 <- #23
+DO ,1 SUB #226 <- #23
+PLEASE DO ,1 SUB #227 <- #23
+DO ,1 SUB #228 <- #23
+DO ,1 SUB #229 <- #23
+DO ,1 SUB #230 <- #23
+PLEASE DO ,1 SUB #231 <- #23
+DO ,1 SUB #232 <- #23
+DO ,1 SUB #233 <- #23
+DO ,1 SUB #234 <- #23
+PLEASE DO ,1 SUB #235 <- #23
+DO ,1 SUB #236 <- #23
+DO ,1 SUB #237 <- #23
+DO ,1 SUB #238 <- #23
+PLEASE DO ,1 SUB #239 <- #23
+DO ,1 SUB #240 <- #23
+DO ,1 SUB #241 <- #23
+DO ,1 SUB #242 <- #23
+PLEASE DO ,1 SUB #243 <- #23
+DO ,1 SUB #244 <- #23
+DO ,1 SUB #245 <- #23
+DO ,1 SUB #246 <- #23
+PLEASE DO ,1 SUB #247 <- #23
+DO ,1 SUB #248 <- #23
+DO ,1 SUB #249 <- #23
+DO ,1 SUB #250 <- #23
+PLEASE DO ,1 SUB #251 <- #23
+DO ,1 SUB #252 <- #23
+DO ,1 SUB #253 <- #23
+DO ,1 SUB #254 <- #23
+PLEASE DO ,1 SUB #255 <- #23
+DO ,1 SUB #256 <- #23
+DO ,1 SUB #257 <- #23
+DO ,1 SUB #258 <- #23
+PLEASE DO ,1 SUB #259 <- #23
+DO ,1 SUB #260 <- #23
+DO ,1 SUB #261 <- #23
+DO ,1 SUB #262 <- #23
+PLEASE DO ,1 SUB #263 <- #23
+DO ,1 SUB #264 <- #23
+DO ,1 SUB #265 <- #23
+DO ,1 SUB #266 <- #23
+PLEASE DO ,1 SUB #267 <- #23
+DO ,1 SUB #268 <- #23
+DO ,1 SUB #269 <- #23
+DO ,1 SUB #270 <- #23
+PLEASE DO ,1 SUB #271 <- #23
+DO ,1 SUB #272 <- #23
+DO ,1 SUB #273 <- #23
+DO ,1 SUB #274 <- #23
+PLEASE DO ,1 SUB #275 <- #23
+DO ,1 SUB #276 <- #23
+DO ,1 SUB #277 <- #23
+DO ,1 SUB #278 <- #23
+PLEASE DO ,1 SUB #279 <- #23
+DO ,1 SUB #280 <- #23
+DO ,1 SUB #281 <- #15
+DO ,1 SUB #282 <- #15
+PLEASE DO ,1 SUB #283 <- #15
+DO ,1 SUB #284 <- #15
+DO ,1 SUB #285 <- #15
+DO ,1 SUB #286 <- #15
+PLEASE DO ,1 SUB #287 <- #15
+DO ,1 SUB #288 <- #15
+DO ,1 SUB #289 <- #15
+DO ,1 SUB #290 <- #15
+PLEASE DO ,1 SUB #291 <- #15
+DO ,1 SUB #292 <- #15
+DO ,1 SUB #293 <- #15
+DO ,1 SUB #294 <- #15
+PLEASE DO ,1 SUB #295 <- #15
+DO ,1 SUB #296 <- #15
+DO ,1 SUB #297 <- #15
+DO ,1 SUB #298 <- #15
+PLEASE DO ,1 SUB #299 <- #15
+DO ,1 SUB #300 <- #15
+DO ,1 SUB #301 <- #15
+DO ,1 SUB #302 <- #15
+PLEASE DO ,1 SUB #303 <- #15
+DO ,1 SUB #304 <- #15
+DO ,1 SUB #305 <- #15
+DO ,1 SUB #306 <- #15
+PLEASE DO ,1 SUB #307 <- #15
+DO ,1 SUB #308 <- #15
+DO ,1 SUB #309 <- #15
+DO ,1 SUB #310 <- #15
+PLEASE DO ,1 SUB #311 <- #15
+DO ,1 SUB #312 <- #15
+DO ,1 SUB #313 <- #15
+DO ,1 SUB #314 <- #15
+PLEASE DO ,1 SUB #315 <- #15
+DO ,1 SUB #316 <- #15
+DO ,1 SUB #317 <- #15
+DO ,1 SUB #318 <- #15
+PLEASE DO ,1 SUB #319 <- #15
+DO ,1 SUB #320 <- #15
+DO ,1 SUB #321 <- #15
+DO ,1 SUB #322 <- #15
+PLEASE DO ,1 SUB #323 <- #15
+DO ,1 SUB #324 <- #15
+DO ,1 SUB #325 <- #15
+DO ,1 SUB #326 <- #15
+PLEASE DO ,1 SUB #327 <- #15
+DO ,1 SUB #328 <- #15
+DO ,1 SUB #329 <- #15
+DO ,1 SUB #330 <- #15
+PLEASE DO ,1 SUB #331 <- #15
+DO ,1 SUB #332 <- #15
+DO ,1 SUB #333 <- #15
+DO ,1 SUB #334 <- #15
+PLEASE DO ,1 SUB #335 <- #15
+DO ,1 SUB #336 <- #15
+DO ,1 SUB #337 <- #15
+DO ,1 SUB #338 <- #15
+PLEASE DO ,1 SUB #339 <- #15
+DO ,1 SUB #340 <- #15
+DO ,1 SUB #341 <- #15
+DO ,1 SUB #342 <- #15
+PLEASE DO ,1 SUB #343 <- #15
+DO ,1 SUB #344 <- #15
+DO ,1 SUB #345 <- #15
+DO ,1 SUB #346 <- #15
+PLEASE DO ,1 SUB #347 <- #15
+DO ,1 SUB #348 <- #15
+DO ,1 SUB #349 <- #15
+DO ,1 SUB #350 <- #15
+PLEASE DO ,2 <- #5
+DO ,2 SUB #1 <- #246
+DO ,2 SUB #2 <- #20
+DO ,2 SUB #3 <- #0
+PLEASE DO ,2 SUB #4 <- #168
+DO ,2 SUB #5 <- #254
+DO ,3 <- #5
+DO ,3 SUB #1 <- #158
+PLEASE DO ,3 SUB #2 <- #220
+DO ,3 SUB #3 <- #240
+DO ,3 SUB #4 <- #72
+DO ,3 SUB #5 <- #254
+PLEASE DO ,4 <- #8
+DO ,4 SUB #1 <- #126
+DO ,4 SUB #2 <- #20
+DO ,4 SUB #3 <- #200
+PLEASE DO ,4 SUB #4 <- #88
+DO ,4 SUB #5 <- #200
+DO ,4 SUB #6 <- #160
+DO ,4 SUB #7 <- #64
+PLEASE DO ,4 SUB #8 <- #86
+DO ,5 <- #5
+DO ,5 SUB #1 <- #30
+DO ,5 SUB #2 <- #236
+PLEASE DO ,5 SUB #3 <- #0
+DO ,5 SUB #4 <- #208
+DO ,5 SUB #5 <- #214
+DO ,6 <- #10
+PLEASE DO ,6 SUB #1 <- #94
+DO ,6 SUB #2 <- #132
+DO ,6 SUB #3 <- #88
+DO ,6 SUB #4 <- #32
+PLEASE DO ,6 SUB #5 <- #112
+DO ,6 SUB #6 <- #0
+DO ,6 SUB #7 <- #144
+DO ,6 SUB #8 <- #48
+PLEASE DO ,6 SUB #9 <- #72
+DO ,6 SUB #10 <- #222
+DO WRITE IN .1
+DO .2 <- ,1 SUB .1
+PLEASE DO ABSTAIN .2~#1 FROM (11)
+DO ABSTAIN .2~#2 FROM (12)
+DO ABSTAIN .2~#4 FROM (13)
+DO ABSTAIN .2~#8 FROM (14)
+PLEASE DO ABSTAIN .2~#16 FROM (15)
+(11) DO READ OUT ,2
+(12) DO READ OUT ,3
+(13) DO READ OUT ,4
+(14) DO READ OUT ,5
+(15) DO READ OUT ,6
+PLEASE GIVE UP
