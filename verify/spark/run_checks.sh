@@ -24,7 +24,7 @@ echo "== executable assertions (gnat -gnata) =="
 
 if [ "$have_prover" = yes ]; then
   echo "== GNATprove =="
-  "${run_prefix[@]}" gnatprove --version | head -1
+  "${run_prefix[@]}" gnatprove --version
   "${run_prefix[@]}" gnatprove -P c3l_spark.gpr -j0 2>&1 | tee /tmp/gnatprove.log
   if grep -qE "medium:|high:|error:" /tmp/gnatprove.log; then
     echo "FAIL: GNATprove reported unproved checks"
