@@ -52,6 +52,12 @@ the index page at <https://wptk.github.io/C3L/>.
 | Logic program | clingo | Answer set programming: each fact as an unsatisfiable violation | [source](verify/clingo) |
 | Constraint model | MiniZinc | Searches for a counterexample to each fact and finds none | [source](verify/minizinc) |
 | Property tests | Hypothesis | Property-based and exhaustive tests of the facts | [source](verify/hypothesis) |
+| Article | DocBook | The spec as a DocBook 5.1 article | [source](docs/docbook/c3l.xml) |
+| Topic map | DITA | The spec as DITA 1.3 concept, reference and task topics | [source](docs/dita) |
+| Document | TEI | The spec as a TEI P5 document | [source](docs/tei/c3l.xml) |
+| Manual pages | mdoc | c3l(7) for the standard and c3l(5) for the text format | [source](docs/man) |
+| Manual | Texinfo | The spec as a GNU Texinfo manual | [source](docs/texinfo/c3l.texi) |
+| Conformance scenarios | Gherkin | The requirements as executable scenarios, run with behave | [source](docs/gherkin) |
 <!-- versions:end -->
 
 Every number in every document is checked against the reference implementation by the test suite

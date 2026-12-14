@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="find-the-band">
+  <title>Find the band of a score</title>
+  <shortdesc>Turn a score into the name of its band.</shortdesc>
+  <taskbody>
+    <context>To find the band of a score <varname>W</varname>:</context>
+    <steps>
+      <step><cmd>Let <varname>n</varname> be <varname>W</varname> ÷ 70, rounded up to the nearest
+      integer.</cmd></step>
+      <step><cmd>Return the band whose number in <xref href="band-table.dita"/> is
+      <varname>n</varname>.</cmd></step>
+    </steps>
+    <example id="example-band-boundaries">
+      <title>Band boundaries</title>
+      <p>70 ÷ 70 is exactly 1, so 70 is <?c3l-check band(70)?><ph>Poor</ph>. 71 ÷ 70 is a little
+      more than 1 and goes up to 2, so 71 is <?c3l-check band(71)?><ph>Fair</ph>. In the same way
+      140 is <?c3l-check band(140)?><ph>Fair</ph> and 141 is
+      <?c3l-check band(141)?><ph>Average</ph>, 210 is <?c3l-check band(210)?><ph>Average</ph> and
+      211 is <?c3l-check band(211)?><ph>Good</ph>, and 280 is
+      <?c3l-check band(280)?><ph>Good</ph> and 281 is <?c3l-check band(281)?><ph>Excellent</ph>.</p>
+    </example>
+  </taskbody>
+</task>

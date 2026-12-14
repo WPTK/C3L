@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="terminology">
+  <title>Terminology</title>
+  <shortdesc>The terms this document uses, and the meaning of "round".</shortdesc>
+  <conbody>
+    <dl>
+      <dlentry id="term-score">
+        <dt>C3L score, score</dt>
+        <dd>An integer from 1 to 350, both inclusive. <xref href="scores-and-bands.dita#scores-and-bands/valid-scores"/>
+        states the requirements.</dd>
+      </dlentry>
+      <dlentry id="term-band">
+        <dt>band</dt>
+        <dd>One of the five named ranges of scores defined in
+        <xref href="band-table.dita"/>.</dd>
+      </dlentry>
+      <dlentry id="term-rater">
+        <dt>rater</dt>
+        <dd>The person or program that assigns a score to something.</dd>
+      </dlentry>
+      <dlentry id="term-reference-scale">
+        <dt>reference scale</dt>
+        <dd>Any other rating scale that runs from 0 to a maximum greater than 0. The maximum is
+        called <varname>M</varname>, and a value on the scale is called <varname>S</varname>. The
+        5-star scale is a reference scale with a maximum of 5. A value on a reference scale is not a
+        C3L score: it can be 0 and it can have decimals.</dd>
+      </dlentry>
+      <dlentry id="term-round">
+        <dt>round</dt>
+        <dd>To round a number <varname>x</varname> is to take the largest integer that is less than
+        or equal to <varname>x</varname> + 0.5. Exact halves go up: 262.5 rounds to
+        <?c3l-check round_half_up('262.5')?><ph>263</ph>, and 2.5 rounds to
+        <?c3l-check round_half_up('2.5')?><ph>3</ph>. Every use of "round" in this document has this
+        meaning.</dd>
+      </dlentry>
+    </dl>
+    <note>Many programming languages round exact halves to the nearest even integer by default, which
+    turns 262.5 into 262. That is not rounding as defined here.</note>
+    <p>The terms string, code point, ASCII digit and list are defined in Infra.</p>
+    <p>The key words MUST, MUST NOT, SHOULD and MAY in the normative sections of this document are to
+    be interpreted as described in RFC 2119 and RFC 8174 when, and only when, they appear in all
+    capitals. Sections marked non-normative, notes and examples contain no requirements.</p>
+  </conbody>
+</concept>

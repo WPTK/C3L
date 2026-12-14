@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="conversion">
+  <title>Conversion</title>
+  <shortdesc>Converting a score to and from a reference scale.</shortdesc>
+  <conbody>
+    <p>A score is converted to a reference scale with <xref href="convert-to-scale.dita"/> and a
+    value on a reference scale is converted to a score with <xref href="convert-from-scale.dita"/>.
+    <xref href="common-scales.dita"/> applies both to six common scales.</p>
+  </conbody>
+</concept>

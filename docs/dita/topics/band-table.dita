@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="band-table">
+  <title>The five bands</title>
+  <shortdesc>The name, the lowest score and the highest score of each band.</shortdesc>
+  <refbody>
+    <table id="bands-table" frame="all">
+      <title>The five bands</title>
+      <tgroup cols="5">
+        <thead>
+          <row>
+            <entry>Number</entry>
+            <entry>Band</entry>
+            <entry>Lowest score</entry>
+            <entry>Highest score</entry>
+            <entry>Description (non-normative)</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>1</entry>
+            <entry>Poor</entry>
+            <entry><?c3l-check band_range('Poor')[0]?><ph>1</ph></entry>
+            <entry><?c3l-check band_range('Poor')[1]?><ph>70</ph></entry>
+            <entry>Significant flaws, low satisfaction, font hurt brain, possibly made you question
+            life choices.</entry>
+          </row>
+          <row>
+            <entry>2</entry>
+            <entry>Fair</entry>
+            <entry><?c3l-check band_range('Fair')[0]?><ph>71</ph></entry>
+            <entry><?c3l-check band_range('Fair')[1]?><ph>140</ph></entry>
+            <entry>Below average, full of errors, yet still weirdly charming, like a movie so bad it
+            is good.</entry>
+          </row>
+          <row>
+            <entry>3</entry>
+            <entry>Average</entry>
+            <entry><?c3l-check band_range('Average')[0]?><ph>141</ph></entry>
+            <entry><?c3l-check band_range('Average')[1]?><ph>210</ph></entry>
+            <entry>Meets basic expectations, neutral satisfaction, the oatmeal of ratings: filling
+            but forgettable.</entry>
+          </row>
+          <row>
+            <entry>4</entry>
+            <entry>Good</entry>
+            <entry><?c3l-check band_range('Good')[0]?><ph>211</ph></entry>
+            <entry><?c3l-check band_range('Good')[1]?><ph>280</ph></entry>
+            <entry>Exceeds expectations, genuinely enjoyable, would probably recommend but might not
+            remember it exists.</entry>
+          </row>
+          <row>
+            <entry>5</entry>
+            <entry>Excellent</entry>
+            <entry><?c3l-check band_range('Excellent')[0]?><ph>281</ph></entry>
+            <entry><?c3l-check band_range('Excellent')[1]?><ph>350</ph></entry>
+            <entry>Superior quality, outstanding performance, made you feel like you discovered
+            gravity or invented your own complex rating system.</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </refbody>
+</reference>

@@ -1,0 +1,923 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Computed values are marked with a processing instruction placed directly before
+     the element that holds the text (the target is named c3l-check, its data is the expression).
+     tests/test_docs_more_numbers.py evaluates each EXPRESSION against the reference
+     implementation and compares the result with TEXT. -->
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
+         version="5.1" xml:lang="en" xml:id="c3l">
+  <info>
+    <title>C3L: The 350-Star Rating System</title>
+    <author>
+      <orgname>WPTK</orgname>
+    </author>
+    <abstract>
+      <para>C3L is a rating scale with 350 points. This document defines the valid scores and the
+      five bands they fall in, a text serialization (<literal>267/350</literal>) and its parser, how
+      several scores are aggregated, and how a score is converted to and from 5-star, 10-point,
+      100-point and other scales.</para>
+    </abstract>
+    <legalnotice>
+      <para>Licensed under the MIT License</para>
+    </legalnotice>
+  </info>
+
+  <section xml:id="intro">
+    <title>Introduction</title>
+    <para><emphasis>This section is non-normative.</emphasis></para>
+    <para>The usual rating scales have 3, 5, 10 or 100 points. Each one pushes a rater into a few
+    fixed categories. C3L has 350 points. It was first described in
+    <link xlink:href="https://wptk.org/350.html">The 350-Star Rating System</link>, and this document
+    is the precise version of that page: what counts as a score, how to write one down, and how to
+    turn one into the scales that everyone else uses.</para>
+    <section xml:id="why-350">
+      <title>Why 350 points</title>
+      <para>The original proposal gives four reasons:</para>
+      <itemizedlist>
+        <listitem><para><emphasis role="strong">Psychological effect.</emphasis> An unusual number
+        breaks the habits that come with familiar scales, so the rater has to think about the
+        rating.</para></listitem>
+        <listitem><para><emphasis role="strong">Enhanced granularity.</emphasis> With 350 discrete
+        points a rater can express small differences. Or just be difficult.</para></listitem>
+        <listitem><para><emphasis role="strong">Comparative depth.</emphasis> Closely rated items can
+        be told apart, which reduces clustering.</para></listitem>
+        <listitem><para><emphasis role="strong">Entertainment value.</emphasis> Somebody has to
+        explain the difference between a 78-star rating and a 103-star rating.</para></listitem>
+      </itemizedlist>
+    </section>
+    <section xml:id="name">
+      <title>The name</title>
+      <para>350 in Roman numerals is CCCL: three Cs and an L. <quote>C3L</quote> is short for that.
+      The scale is also called the 350-star rating system.</para>
+    </section>
+    <section xml:id="disclaimer">
+      <title>Disclaimer</title>
+      <para>The original proposal closes by describing itself as having <quote>absolutely no backing
+      for it</quote> and <quote>no academic standing outside of unrelated degrees</quote>, from
+      <quote>someone who likes books but hates stars</quote>. This document keeps that standing. It
+      is exact about the arithmetic and makes no claim that 350 points measure anything better than 5
+      do.</para>
+    </section>
+  </section>
+
+  <section xml:id="terminology">
+    <title>Terminology</title>
+    <variablelist>
+      <varlistentry xml:id="term-score">
+        <term>C3L score, score</term>
+        <listitem><para>An integer from 1 to 350, both inclusive. <xref linkend="valid-scores"/>
+        states the requirements.</para></listitem>
+      </varlistentry>
+      <varlistentry xml:id="term-band">
+        <term>band</term>
+        <listitem><para>One of the five named ranges of scores defined in
+        <xref linkend="bands"/>.</para></listitem>
+      </varlistentry>
+      <varlistentry xml:id="term-rater">
+        <term>rater</term>
+        <listitem><para>The person or program that assigns a score to something.</para></listitem>
+      </varlistentry>
+      <varlistentry xml:id="term-reference-scale">
+        <term>reference scale</term>
+        <listitem><para>Any other rating scale that runs from 0 to a maximum greater than 0. The
+        maximum is called <emphasis>M</emphasis>, and a value on the scale is called
+        <emphasis>S</emphasis>. The 5-star scale is a reference scale with a maximum of 5. A value on
+        a reference scale is not a C3L score: it can be 0 and it can have
+        decimals.</para></listitem>
+      </varlistentry>
+      <varlistentry xml:id="term-round">
+        <term>round</term>
+        <listitem>
+          <para>To round a number <emphasis>x</emphasis> is to take the largest integer that is less
+          than or equal to <emphasis>x</emphasis> + 0.5. Exact halves go up: 262.5 rounds to
+          <?c3l-check round_half_up('262.5')?><literal>263</literal>, and 2.5 rounds to
+          <?c3l-check round_half_up('2.5')?><literal>3</literal>. Every use of
+          <quote>round</quote> in this document has this meaning.</para>
+          <note><para>Many programming languages round exact halves to the nearest even integer by
+          default, which turns 262.5 into 262. That is not rounding as defined
+          here.</para></note>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>The terms string, code point, ASCII digit and list are defined in
+    <citetitle>Infra</citetitle>.</para>
+    <para>The key words MUST, MUST NOT, SHOULD and MAY in the normative sections of this document
+    are to be interpreted as described in RFC 2119 and RFC 8174 when, and only when, they appear in
+    all capitals. Sections marked non-normative, notes and examples contain no
+    requirements.</para>
+  </section>
+
+  <section xml:id="scores-and-bands">
+    <title>Scores and bands</title>
+    <section xml:id="valid-scores">
+      <title>Valid scores</title>
+      <para>A C3L score MUST be an integer. It MUST NOT be less than 1 and MUST NOT be greater than
+      350.</para>
+      <para>0 is not a score. There is no way to give something no stars.</para>
+      <para>A score MUST NOT have a fractional part. Any calculation defined in this document that
+      produces a score, including aggregation (<xref linkend="aggregation"/>) and conversion from a
+      reference scale (<xref linkend="from-reference-scale"/>), rounds its result to an
+      integer.</para>
+    </section>
+    <section xml:id="bands">
+      <title>Bands</title>
+      <para>Each score falls in exactly one of five bands. Each band covers 70 scores.</para>
+      <table xml:id="band-table" frame="all">
+        <title>The five bands</title>
+        <tgroup cols="5">
+          <thead>
+            <row>
+              <entry>Number</entry>
+              <entry>Band</entry>
+              <entry>Lowest score</entry>
+              <entry>Highest score</entry>
+              <entry>Description (non-normative)</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>1</entry>
+              <entry>Poor</entry>
+              <entry><?c3l-check band_range('Poor')[0]?><literal>1</literal></entry>
+              <entry><?c3l-check band_range('Poor')[1]?><literal>70</literal></entry>
+              <entry>Significant flaws, low satisfaction, font hurt brain, possibly made you question
+              life choices.</entry>
+            </row>
+            <row>
+              <entry>2</entry>
+              <entry>Fair</entry>
+              <entry><?c3l-check band_range('Fair')[0]?><literal>71</literal></entry>
+              <entry><?c3l-check band_range('Fair')[1]?><literal>140</literal></entry>
+              <entry>Below average, full of errors, yet still weirdly charming, like a movie so bad
+              it is good.</entry>
+            </row>
+            <row>
+              <entry>3</entry>
+              <entry>Average</entry>
+              <entry><?c3l-check band_range('Average')[0]?><literal>141</literal></entry>
+              <entry><?c3l-check band_range('Average')[1]?><literal>210</literal></entry>
+              <entry>Meets basic expectations, neutral satisfaction, the oatmeal of ratings: filling
+              but forgettable.</entry>
+            </row>
+            <row>
+              <entry>4</entry>
+              <entry>Good</entry>
+              <entry><?c3l-check band_range('Good')[0]?><literal>211</literal></entry>
+              <entry><?c3l-check band_range('Good')[1]?><literal>280</literal></entry>
+              <entry>Exceeds expectations, genuinely enjoyable, would probably recommend but might
+              not remember it exists.</entry>
+            </row>
+            <row>
+              <entry>5</entry>
+              <entry>Excellent</entry>
+              <entry><?c3l-check band_range('Excellent')[0]?><literal>281</literal></entry>
+              <entry><?c3l-check band_range('Excellent')[1]?><literal>350</literal></entry>
+              <entry>Superior quality, outstanding performance, made you feel like you discovered
+              gravity or invented your own complex rating system.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <para>The band names and their ranges are normative. The descriptions come from the original
+      proposal and are guidance for raters only.</para>
+    </section>
+    <section xml:id="finding-the-band">
+      <title>Finding the band</title>
+      <para>To find the band of a score <emphasis>W</emphasis>:</para>
+      <orderedlist>
+        <listitem><para>Let <emphasis>n</emphasis> be <emphasis>W</emphasis> ÷ 70, rounded up to the
+        nearest integer.</para></listitem>
+        <listitem><para>Return the band whose number in <xref linkend="band-table"/> is
+        <emphasis>n</emphasis>.</para></listitem>
+      </orderedlist>
+      <example xml:id="example-band-boundaries">
+        <title>Band boundaries</title>
+        <para>70 ÷ 70 is exactly 1, so 70 is <?c3l-check band(70)?><literal>Poor</literal>. 71 ÷ 70
+        is a little more than 1 and goes up to 2, so 71 is
+        <?c3l-check band(71)?><literal>Fair</literal>. In the same way 140 is
+        <?c3l-check band(140)?><literal>Fair</literal> and 141 is
+        <?c3l-check band(141)?><literal>Average</literal>, 210 is
+        <?c3l-check band(210)?><literal>Average</literal> and 211 is
+        <?c3l-check band(211)?><literal>Good</literal>, and 280 is
+        <?c3l-check band(280)?><literal>Good</literal> and 281 is
+        <?c3l-check band(281)?><literal>Excellent</literal>.</para>
+      </example>
+    </section>
+  </section>
+
+  <section xml:id="entering">
+    <title>Entering a score</title>
+    <section xml:id="input-methods">
+      <title>Input methods</title>
+      <para>A rater can enter a score in three ways:</para>
+      <variablelist>
+        <varlistentry>
+          <term>Number input</term>
+          <listitem><para>The rater types the score as a number.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Slider</term>
+          <listitem><para>The rater drags a control along a track that runs from 1 to
+          350.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Incremental selector</term>
+          <listitem><para>The rater moves the score up or down in fixed steps, for example with plus
+          and minus buttons.</para></listitem>
+        </varlistentry>
+      </variablelist>
+      <para>Whichever method is used, the value that an input control hands on MUST be a C3L score
+      as defined in <xref linkend="valid-scores"/>. In particular:</para>
+      <itemizedlist>
+        <listitem><para>A number input MUST NOT accept 0, a number greater than 350, a negative
+        number, or a number with a fractional part. It MUST NOT quietly change such an entry into a
+        valid score; the rater has to correct it.</para></listitem>
+        <listitem><para>A slider MUST have a lowest position of 1, a highest position of 350, and a
+        step of 1.</para></listitem>
+        <listitem><para>An incremental selector MUST move in whole-number steps, MUST NOT go below 1
+        and MUST NOT go above 350.</para></listitem>
+      </itemizedlist>
+      <para>An input control SHOULD show the band of the current score, and MAY show the five bands
+      as labeled segments of the track.</para>
+    </section>
+    <section xml:id="quiz">
+      <title>The quiz</title>
+      <para><emphasis>This section is non-normative.</emphasis></para>
+      <para>The original proposal offers five questions to help a rater settle on a score:</para>
+      <orderedlist>
+        <listitem><para><emphasis role="strong">Story development.</emphasis> Did the plot unfold
+        gracefully or trip over itself?</para></listitem>
+        <listitem><para><emphasis role="strong">Character depth.</emphasis> Were they cardboard
+        cutouts or oddly relatable human beings?</para></listitem>
+        <listitem><para><emphasis role="strong">Pacing.</emphasis> Was it a sprint, a marathon, or a
+        belly-crawl over glass?</para></listitem>
+        <listitem><para><emphasis role="strong">Originality.</emphasis> Did this break new ground, or
+        was it a pile of tropes?</para></listitem>
+        <listitem><para><emphasis role="strong">Overall enjoyment.</emphasis> Would you repeat it
+        voluntarily or under duress?</para></listitem>
+      </orderedlist>
+      <para>The questions have no point weights, and no calculation turns the answers into a score.
+      They are there to make the rater think. The score is still whatever the rater says it
+      is.</para>
+    </section>
+  </section>
+
+  <section xml:id="serialization">
+    <title>Serialization</title>
+    <para>A C3L score is written as text in the form <literal>267/350</literal>: the score, a slash,
+    and 350.</para>
+    <section xml:id="serializing">
+      <title>Serializing</title>
+      <para>To serialize a C3L score <emphasis>W</emphasis>:</para>
+      <orderedlist>
+        <listitem><para>Let <emphasis>digits</emphasis> be <emphasis>W</emphasis> in base ten, using
+        ASCII digits, with no leading zeros, no sign and no decimal point.</para></listitem>
+        <listitem><para>Return the concatenation of <emphasis>digits</emphasis>, U+002F (/), and
+        <literal>350</literal>.</para></listitem>
+      </orderedlist>
+      <para>A program that writes C3L scores as text MUST produce exactly this output. It MUST NOT add
+      spaces, pad the number with zeros, or use any denominator other than 350.</para>
+    </section>
+    <section xml:id="parsing">
+      <title>Parsing</title>
+      <para>To parse a C3L score from a string <emphasis>input</emphasis>:</para>
+      <orderedlist>
+        <listitem><para>If <emphasis>input</emphasis> does not contain exactly one U+002F (/) code
+        point, return failure.</para></listitem>
+        <listitem><para>Let <emphasis>numerator</emphasis> be the part of <emphasis>input</emphasis>
+        before the U+002F (/), and let <emphasis>denominator</emphasis> be the part after
+        it.</para></listitem>
+        <listitem><para>If <emphasis>denominator</emphasis> is not exactly <literal>350</literal>,
+        return failure.</para></listitem>
+        <listitem><para>If <emphasis>numerator</emphasis> is the empty string, or contains a code
+        point that is not an ASCII digit, return failure.</para></listitem>
+        <listitem><para>If the first code point of <emphasis>numerator</emphasis> is U+0030 (0),
+        return failure.</para></listitem>
+        <listitem><para>If <emphasis>numerator</emphasis> is more than three code points long, return
+        failure.</para></listitem>
+        <listitem><para>Let <emphasis>value</emphasis> be <emphasis>numerator</emphasis> interpreted
+        as a base-ten integer.</para></listitem>
+        <listitem><para>If <emphasis>value</emphasis> is greater than 350, return
+        failure.</para></listitem>
+        <listitem><para>Return <emphasis>value</emphasis>.</para></listitem>
+      </orderedlist>
+      <para>A parser MUST return failure for every string that this algorithm fails on. It MUST NOT
+      trim whitespace, accept other digits, or repair the input in any other way.</para>
+      <note><para>The check for a leading U+0030 (0) rejects both <literal>0/350</literal> and
+      numbers with leading zeros such as <literal>0267/350</literal>. Because the denominator has to
+      match <literal>350</literal> exactly, <literal>267/5</literal>, <literal>267/0350</literal> and
+      <literal>267/350.0</literal> all fail.</para></note>
+      <example xml:id="example-parsing">
+        <title>Parsing results</title>
+        <informaltable frame="all">
+          <tgroup cols="3">
+            <thead>
+              <row><entry>Input</entry><entry>Result</entry><entry>Why</entry></row>
+            </thead>
+            <tbody>
+              <row><entry><literal>267/350</literal></entry>
+              <entry><?c3l-check parse('267/350')?><literal>267</literal></entry><entry/></row>
+              <row><entry><literal>1/350</literal></entry>
+              <entry><?c3l-check parse('1/350')?><literal>1</literal></entry><entry/></row>
+              <row><entry><literal>350/350</literal></entry>
+              <entry><?c3l-check parse('350/350')?><literal>350</literal></entry><entry/></row>
+              <row><entry><literal>0/350</literal></entry>
+              <entry><?c3l-check parse_result('0/350')?><literal>failure</literal></entry>
+              <entry>0 is not a score</entry></row>
+              <row><entry><literal>0267/350</literal></entry>
+              <entry><?c3l-check parse_result('0267/350')?><literal>failure</literal></entry>
+              <entry>Leading zero</entry></row>
+              <row><entry><literal>351/350</literal></entry>
+              <entry><?c3l-check parse_result('351/350')?><literal>failure</literal></entry>
+              <entry>Greater than 350</entry></row>
+              <row><entry><literal>267/100</literal></entry>
+              <entry><?c3l-check parse_result('267/100')?><literal>failure</literal></entry>
+              <entry>Denominator is not 350</entry></row>
+              <row><entry><literal>267</literal></entry>
+              <entry><?c3l-check parse_result('267')?><literal>failure</literal></entry>
+              <entry>No slash</entry></row>
+              <row><entry><literal>267 / 350</literal></entry>
+              <entry><?c3l-check parse_result('267 / 350')?><literal>failure</literal></entry>
+              <entry>Spaces</entry></row>
+              <row><entry><literal>267.0/350</literal></entry>
+              <entry><?c3l-check parse_result('267.0/350')?><literal>failure</literal></entry>
+              <entry>Decimal point</entry></row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+      </example>
+    </section>
+    <section xml:id="grammar">
+      <title>Grammar</title>
+      <para><emphasis>This section is non-normative.</emphasis></para>
+      <para>The grammar below, in the ABNF of RFC 5234, describes the same strings as the parsing
+      algorithm. It matches exactly the <?c3l-check MAX_SCORE?><phrase>350</phrase> strings from
+      <literal>1/350</literal> to <literal>350/350</literal>, and no other string. It uses only
+      numeric character values, so letter case plays no part. <literal>DIGIT</literal> is the core
+      rule of RFC 5234 appendix B.1: <literal>%x30-39</literal>.</para>
+      <programlisting language="abnf" xml:id="abnf-c3l">; C3L serialization, RFC 5234 ABNF. DIGIT is the core rule of RFC 5234 appendix B.1.
+; Matches exactly the 350 strings "1/350" through "350/350".
+
+c3l-string   = score "/" denominator
+
+denominator  = %x33.35.30                     ; "350"
+
+score        = one-digit / two-digit / low-hundreds / mid-hundreds / top-score
+
+one-digit    = nonzero-digit                  ; 1 to 9
+two-digit    = nonzero-digit DIGIT            ; 10 to 99
+low-hundreds = %x31-32 DIGIT DIGIT            ; 100 to 299
+mid-hundreds = %x33 %x30-34 DIGIT             ; 300 to 349
+top-score    = %x33.35.30                     ; 350
+
+nonzero-digit = %x31-39
+</programlisting>
+      <para>If the grammar and the algorithm ever disagree, the algorithm is the definition. A
+      standalone copy of the grammar is <filename>grammar/c3l.abnf</filename> in the repository, and
+      a test checks that it is identical to the block above.</para>
+    </section>
+  </section>
+
+  <section xml:id="aggregation">
+    <title>Aggregation</title>
+    <para>Several scores for the same thing are combined into one by taking their mean.</para>
+    <para>To aggregate a list of scores <emphasis>scores</emphasis>:</para>
+    <orderedlist>
+      <listitem><para>If <emphasis>scores</emphasis> is empty, return failure.</para></listitem>
+      <listitem><para>Let <emphasis>sum</emphasis> be the sum of the items in
+      <emphasis>scores</emphasis>.</para></listitem>
+      <listitem><para>Let <emphasis>count</emphasis> be the number of items in
+      <emphasis>scores</emphasis>.</para></listitem>
+      <listitem><para>Return <emphasis>sum</emphasis> ÷ <emphasis>count</emphasis>,
+      rounded.</para></listitem>
+    </orderedlist>
+    <para>The result of this algorithm is a C3L score. A program MUST NOT present an aggregate as a
+    C3L score with a fractional part: there is no <literal>273.5/350</literal>.</para>
+    <para>The mean MUST be rounded once, after the division. A program SHOULD aggregate the original
+    scores, because an aggregate of aggregates can differ from the aggregate of the scores behind
+    them.</para>
+    <example xml:id="example-aggregation">
+      <title>Aggregates</title>
+      <para>The mean of 267 and 280 is 273.5, which lands exactly on a half and goes up: the
+      aggregate is <?c3l-check aggregate([267, 280])?><literal>274</literal>.</para>
+      <para>The mean of 70 and 71 is 70.5, so the aggregate is
+      <?c3l-check aggregate([70, 71])?><literal>71</literal>. One
+      <?c3l-check band(70)?><literal>Poor</literal> score and one
+      <?c3l-check band(71)?><literal>Fair</literal> score aggregate to
+      <?c3l-check band(aggregate([70, 71]))?><literal>Fair</literal>.</para>
+      <para>The mean of 267, 300 and 141 is exactly
+      <?c3l-check aggregate([267, 300, 141])?><literal>236</literal>.</para>
+    </example>
+  </section>
+
+  <section xml:id="conversion">
+    <title>Conversion</title>
+    <section xml:id="to-reference-scale">
+      <title>To a reference scale</title>
+      <para>To convert a score <emphasis>W</emphasis> to a reference scale, given the maximum
+      <emphasis>M</emphasis> of the scale:</para>
+      <orderedlist>
+        <listitem><para>If <emphasis>M</emphasis> is not greater than 0, return
+        failure.</para></listitem>
+        <listitem><para>Return <emphasis>W</emphasis> × <emphasis>M</emphasis> ÷
+        350.</para></listitem>
+      </orderedlist>
+      <para>The result is a value on the reference scale, not a C3L score, so it can have decimals.
+      The algorithm itself does not round. A program that shows the result with a fixed number of
+      decimals MUST round at the last decimal shown, with exact halves going up.</para>
+      <note><para><emphasis>W</emphasis> ÷ 350 is the score normalized to the range 0 to 1. The
+      original proposal calls it <emphasis>p</emphasis>.</para></note>
+    </section>
+    <section xml:id="from-reference-scale">
+      <title>From a reference scale</title>
+      <para>To convert a value <emphasis>S</emphasis> from a reference scale, given the maximum
+      <emphasis>M</emphasis> of the scale:</para>
+      <orderedlist>
+        <listitem><para>If <emphasis>M</emphasis> is not greater than 0, return
+        failure.</para></listitem>
+        <listitem><para>If <emphasis>S</emphasis> is less than 0 or greater than
+        <emphasis>M</emphasis>, return failure.</para></listitem>
+        <listitem><para>Let <emphasis>W</emphasis> be 350 × (<emphasis>S</emphasis> ÷
+        <emphasis>M</emphasis>), rounded.</para></listitem>
+        <listitem><para>If <emphasis>W</emphasis> is less than 1, set <emphasis>W</emphasis> to
+        1.</para></listitem>
+        <listitem><para>Return <emphasis>W</emphasis>.</para></listitem>
+      </orderedlist>
+      <para>The result is always a C3L score. The floor of 1 in step 4 exists because a reference
+      scale can hold 0 and C3L cannot.</para>
+      <example xml:id="example-from">
+        <title>Converting from another scale</title>
+        <para>7.5 on a 10-point scale is 350 × 0.75 = 262.5, which goes up to
+        <?c3l-check from_scale('7.5', 10)?><literal>263</literal>.</para>
+        <para>0 stars on a 5-star scale is 350 × 0 = 0, which is raised to
+        <?c3l-check from_scale(0, 5)?><literal>1</literal>.</para>
+      </example>
+    </section>
+    <section xml:id="common-scales">
+      <title>Common reference scales</title>
+      <para>The table below applies the two algorithms above to six common scales. The last column
+      converts a score of 267 and shows two decimals.</para>
+      <table xml:id="scale-table" frame="all">
+        <title>Common reference scales</title>
+        <tgroup cols="5">
+          <thead>
+            <row>
+              <entry>Scale</entry>
+              <entry><emphasis>M</emphasis></entry>
+              <entry>From C3L</entry>
+              <entry>To C3L, before rounding</entry>
+              <entry>267 is</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>5-star</entry><entry>5</entry>
+              <entry><emphasis>W</emphasis> ÷ 70</entry>
+              <entry>70 × <emphasis>S</emphasis></entry>
+              <entry><?c3l-check to_fixed(to_scale(267, 5), 2)?><literal>3.81</literal></entry>
+            </row>
+            <row>
+              <entry>10-point (IMDb-style)</entry><entry>10</entry>
+              <entry><emphasis>W</emphasis> ÷ 35</entry>
+              <entry>35 × <emphasis>S</emphasis></entry>
+              <entry><?c3l-check to_fixed(to_scale(267, 10), 2)?><literal>7.63</literal></entry>
+            </row>
+            <row>
+              <entry>100-point (Metacritic-style)</entry><entry>100</entry>
+              <entry><emphasis>W</emphasis> ÷ 3.5</entry>
+              <entry>3.5 × <emphasis>S</emphasis></entry>
+              <entry><?c3l-check to_fixed(to_scale(267, 100), 2)?><literal>76.29</literal></entry>
+            </row>
+            <row>
+              <entry>Percentage</entry><entry>100</entry>
+              <entry><emphasis>W</emphasis> ÷ 3.5, with a percent sign</entry>
+              <entry>3.5 × <emphasis>S</emphasis></entry>
+              <entry><?c3l-check to_fixed(to_scale(267, 100), 2)?><literal>76.29</literal>%</entry>
+            </row>
+            <row>
+              <entry>4.0 scale (GPA-style)</entry><entry>4</entry>
+              <entry><emphasis>W</emphasis> ÷ 87.5</entry>
+              <entry>87.5 × <emphasis>S</emphasis></entry>
+              <entry><?c3l-check to_fixed(to_scale(267, 4), 2)?><literal>3.05</literal></entry>
+            </row>
+            <row>
+              <entry>3-star</entry><entry>3</entry>
+              <entry>3 × <emphasis>W</emphasis> ÷ 350</entry>
+              <entry>350 × <emphasis>S</emphasis> ÷ 3</entry>
+              <entry><?c3l-check to_fixed(to_scale(267, 3), 2)?><literal>2.29</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+  </section>
+
+  <section xml:id="rounded-variants">
+    <title>Rounded variants</title>
+    <para>Most sites that show stars show them in fixed steps. This section defines four common
+    displays. Each takes a score <emphasis>W</emphasis> and returns a value on a reference
+    scale.</para>
+    <section xml:id="half-stars">
+      <title>5-star with half-stars</title>
+      <para>To find the half-star value of a score <emphasis>W</emphasis>:</para>
+      <orderedlist>
+        <listitem><para>Let <emphasis>stars</emphasis> be <emphasis>W</emphasis> ÷
+        70.</para></listitem>
+        <listitem><para>Return (<emphasis>stars</emphasis> × 2, rounded) ÷ 2.</para></listitem>
+      </orderedlist>
+      <para>The result is one of 0, 0.5, 1.0 and so on up to 5.0.</para>
+      <note><para>Scores from 1 to
+      <?c3l-check max(w for w in range(1, 351) if half_stars(w) == 0)?><phrase>17</phrase> have a
+      half-star value of 0. That 0 is a value on the 5-star scale. It is not a C3L score, and
+      converting it back gives <?c3l-check from_scale(0, 5)?><phrase>1</phrase>.</para></note>
+    </section>
+    <section xml:id="quarter-stars">
+      <title>5-star with quarter-stars</title>
+      <para>This is the StoryGraph-style display: steps of 0.25, a lowest value of 0.25 and a highest
+      value of 5.00.</para>
+      <para>To find the quarter-star value of a score <emphasis>W</emphasis>:</para>
+      <orderedlist>
+        <listitem><para>Let <emphasis>stars</emphasis> be <emphasis>W</emphasis> ÷
+        70.</para></listitem>
+        <listitem><para>Let <emphasis>quarters</emphasis> be (<emphasis>stars</emphasis> × 4,
+        rounded) ÷ 4.</para></listitem>
+        <listitem><para>If <emphasis>quarters</emphasis> is less than 0.25, set
+        <emphasis>quarters</emphasis> to 0.25.</para></listitem>
+        <listitem><para>If <emphasis>quarters</emphasis> is greater than 5.00, set
+        <emphasis>quarters</emphasis> to 5.00.</para></listitem>
+        <listitem><para>Return <emphasis>quarters</emphasis>.</para></listitem>
+      </orderedlist>
+      <note><para>The clamp in step 3 only changes the result for scores from
+      <?c3l-check min(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0)?><phrase>1</phrase>
+      to
+      <?c3l-check max(w for w in range(1, 351) if round_half_up(to_scale(w, 5) * 4) == 0)?><phrase>8</phrase>,
+      which would otherwise come out as 0.00. A score of 9 already reaches
+      <?c3l-check to_fixed(quarter_stars(9), 2)?><phrase>0.25</phrase> by rounding. The clamp in
+      step 4 never changes the result, because the highest score, 350, is exactly
+      <?c3l-check to_fixed(quarter_stars(350), 2)?><phrase>5.00</phrase>.</para></note>
+      <note><para>Converting a quarter-star value back with the conversion from a reference scale
+      does not always give a score in the starting band. Of the 350 scores,
+      <?c3l-check len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])?><phrase>32</phrase>
+      come back one band lower:
+      <?c3l-check min(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))?><phrase>71</phrase>
+      to
+      <?c3l-check max(w for w in range(71, 141) if band(from_scale(quarter_stars(w), 5)) != band(w))?><phrase>78</phrase>,
+      <?c3l-check min(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))?><phrase>141</phrase>
+      to
+      <?c3l-check max(w for w in range(141, 211) if band(from_scale(quarter_stars(w), 5)) != band(w))?><phrase>148</phrase>,
+      <?c3l-check min(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))?><phrase>211</phrase>
+      to
+      <?c3l-check max(w for w in range(211, 281) if band(from_scale(quarter_stars(w), 5)) != band(w))?><phrase>218</phrase>
+      and
+      <?c3l-check min(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))?><phrase>281</phrase>
+      to
+      <?c3l-check max(w for w in range(281, 351) if band(from_scale(quarter_stars(w), 5)) != band(w))?><phrase>288</phrase>.
+      These are the first eight scores of the Fair, Average, Good and Excellent bands. No score
+      comes back in a higher band, and none moves by more than one band. A program that needs the
+      band has to keep the score itself, not a rounded display of it.</para></note>
+    </section>
+    <section xml:id="ten-point">
+      <title>10-point with one decimal</title>
+      <para>To find the one-decimal 10-point value of a score <emphasis>W</emphasis>:</para>
+      <orderedlist>
+        <listitem><para>Let <emphasis>points</emphasis> be <emphasis>W</emphasis> ÷
+        35.</para></listitem>
+        <listitem><para>Return (<emphasis>points</emphasis> × 10, rounded) ÷ 10.</para></listitem>
+      </orderedlist>
+    </section>
+    <section xml:id="hundred-point">
+      <title>100-point integer</title>
+      <para>To find the integer 100-point value of a score <emphasis>W</emphasis>:</para>
+      <orderedlist>
+        <listitem><para>Let <emphasis>points</emphasis> be <emphasis>W</emphasis> ÷
+        3.5.</para></listitem>
+        <listitem><para>Return <emphasis>points</emphasis>, rounded.</para></listitem>
+      </orderedlist>
+      <note><para>For an integer <emphasis>W</emphasis>, none of the four variants in this section
+      ever has to round an exact half. The rule that halves go up only decides results in
+      <xref linkend="aggregation"/> and <xref linkend="from-reference-scale"/>.</para></note>
+    </section>
+  </section>
+
+  <section xml:id="api">
+    <title>Programming interface</title>
+    <para>This section defines the interface <literal>C3LScore</literal> for environments that use
+    Web IDL, such as JavaScript. It adds no new rules: each member is defined by the algorithm it
+    names. An implementation that exposes this interface MUST follow this section. Other
+    implementations are not required to expose it.</para>
+    <programlisting language="webidl" xml:id="idl-c3l">enum BandName { "Poor", "Fair", "Average", "Good", "Excellent" };
+
+[Exposed=*]
+interface C3LScore {
+  constructor(any score);
+
+  readonly attribute unsigned short value;
+  readonly attribute BandName band;
+  readonly attribute double halfStars;
+  readonly attribute double quarterStars;
+  readonly attribute double tenPoint;
+  readonly attribute unsigned short hundredPoint;
+
+  static C3LScore parse(DOMString input);
+  static C3LScore aggregate(sequence&lt;C3LScore&gt; scores);
+  static C3LScore fromScale(double value, double max);
+
+  double toScale(double max);
+
+  stringifier;
+};
+</programlisting>
+    <para>A standalone copy of the IDL is <filename>idl/c3l.webidl</filename> in the repository, and a
+    test checks that it is identical to the block above.</para>
+    <para>An object of this interface always holds a C3L score. No operation produces an object with
+    a value that is not one. Every failure described below is a thrown exception, never a return
+    value.</para>
+    <section xml:id="api-errors">
+      <title>Errors</title>
+      <para>The interface throws three kinds of exception:</para>
+      <itemizedlist>
+        <listitem><para>A <literal>TypeError</literal> when an argument is not of the type that the
+        member needs.</para></listitem>
+        <listitem><para>A <literal>RangeError</literal> when an argument has the right type but is
+        not an allowed value: a number that is not a valid C3L score, a scale maximum that is not
+        greater than 0, or a value outside its scale.</para></listitem>
+        <listitem><para>A <literal>SyntaxError</literal> exception when a string is not a conforming
+        C3L string.</para></listitem>
+      </itemizedlist>
+    </section>
+    <section xml:id="api-members">
+      <title>Members</title>
+      <variablelist>
+        <varlistentry>
+          <term><literal>new C3LScore(score)</literal></term>
+          <listitem>
+            <orderedlist>
+              <listitem><para>If <emphasis>score</emphasis> is not a Number, throw a
+              <literal>TypeError</literal>.</para></listitem>
+              <listitem><para>If <emphasis>score</emphasis> is not an integer from 1 to 350, throw a
+              <literal>RangeError</literal>. In particular, NaN, the infinities, 0, 351 and any
+              number with a fractional part are not scores. The value is not rounded or
+              converted.</para></listitem>
+              <listitem><para>Set the <literal>value</literal> of this object to
+              <emphasis>score</emphasis>.</para></listitem>
+            </orderedlist>
+            <para>A string such as <literal>267</literal> is not a Number and is not
+            converted.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>value</literal></term>
+          <listitem><para>The C3L score that the object holds.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>band</literal></term>
+          <listitem><para>The result of finding the band of <literal>value</literal>, as one of the
+          five strings of <literal>BandName</literal>.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>halfStars</literal></term>
+          <listitem><para>The half-star value of <literal>value</literal>.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>quarterStars</literal></term>
+          <listitem><para>The quarter-star value of <literal>value</literal>.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>tenPoint</literal></term>
+          <listitem><para>The one-decimal 10-point value of <literal>value</literal>.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>hundredPoint</literal></term>
+          <listitem><para>The integer 100-point value of <literal>value</literal>.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>parse(input)</literal>, static</term>
+          <listitem>
+            <orderedlist>
+              <listitem><para>Let <emphasis>result</emphasis> be the result of parsing a C3L score
+              from <emphasis>input</emphasis>.</para></listitem>
+              <listitem><para>If <emphasis>result</emphasis> is failure, throw a
+              <literal>SyntaxError</literal> exception.</para></listitem>
+              <listitem><para>Return a new <literal>C3LScore</literal> whose <literal>value</literal>
+              is <emphasis>result</emphasis>.</para></listitem>
+            </orderedlist>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>aggregate(scores)</literal>, static</term>
+          <listitem>
+            <orderedlist>
+              <listitem><para>Let <emphasis>result</emphasis> be the result of aggregating the
+              <literal>value</literal> of each item of <emphasis>scores</emphasis>.</para></listitem>
+              <listitem><para>If <emphasis>result</emphasis> is failure, throw a
+              <literal>RangeError</literal>.</para></listitem>
+              <listitem><para>Return a new <literal>C3LScore</literal> whose <literal>value</literal>
+              is <emphasis>result</emphasis>.</para></listitem>
+            </orderedlist>
+            <para>A <literal>TypeError</literal> is thrown, by the conversion of the argument, for an
+            item that is not a <literal>C3LScore</literal>. Plain numbers are aggregated by
+            constructing a <literal>C3LScore</literal> from each.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>toScale(max)</literal></term>
+          <listitem>
+            <orderedlist>
+              <listitem><para>Let <emphasis>result</emphasis> be the result of converting the
+              <literal>value</literal> to a reference scale, given <emphasis>max</emphasis>.</para></listitem>
+              <listitem><para>If <emphasis>result</emphasis> is failure, throw a
+              <literal>RangeError</literal>.</para></listitem>
+              <listitem><para>Return <emphasis>result</emphasis>.</para></listitem>
+            </orderedlist>
+            <para>The result is not rounded to decimals. <emphasis>max</emphasis> is a
+            <literal>double</literal>, so a <literal>TypeError</literal> is thrown for NaN and the
+            infinities.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>fromScale(value, max)</literal>, static</term>
+          <listitem>
+            <orderedlist>
+              <listitem><para>Let <emphasis>result</emphasis> be the result of converting
+              <emphasis>value</emphasis> from a reference scale, given <emphasis>max</emphasis>.</para></listitem>
+              <listitem><para>If <emphasis>result</emphasis> is failure, throw a
+              <literal>RangeError</literal>.</para></listitem>
+              <listitem><para>Return a new <literal>C3LScore</literal> whose <literal>value</literal>
+              is <emphasis>result</emphasis>.</para></listitem>
+            </orderedlist>
+            <para><emphasis>value</emphasis> and <emphasis>max</emphasis> are
+            <literal>double</literal> values, so a <literal>TypeError</literal> is thrown for NaN and
+            the infinities. Each is read as the shortest decimal that gives back the same
+            <literal>double</literal>, which is what ToString gives: 0.25 means exactly 1/4, not the
+            binary value nearest to it.</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+      <para>The three attributes that hold decimals are the <literal>double</literal> nearest to the
+      exact result of the named algorithm. The exact result and the displayed digits are still the
+      ones the algorithm gives: for example, the <literal>double</literal> nearest to 7.6 is shown as
+      7.6.</para>
+      <para>The stringification behavior of <literal>C3LScore</literal> returns the result of
+      serializing <literal>value</literal>.</para>
+      <note><para>A <literal>double</literal> cannot hold every exact result of
+      <literal>toScale()</literal>. A program that shows a fixed number of decimals, and has to round
+      an exact half at the last decimal, needs the exact fraction from
+      <xref linkend="to-reference-scale"/> and not the <literal>double</literal>.</para></note>
+      <example xml:id="example-api">
+        <title>Using the interface</title>
+        <para><literal>new C3LScore(267)</literal> has a <literal>value</literal> of 267, a
+        <literal>band</literal> of <literal><?c3l-check band(267)?><phrase>Good</phrase></literal> and
+        a <literal>hundredPoint</literal> of
+        <?c3l-check hundred_point(267)?><phrase>76</phrase>. Its <literal>quarterStars</literal> is
+        <?c3l-check to_fixed(quarter_stars(267), 2)?><phrase>3.75</phrase>, and converting it to a
+        string gives <literal><?c3l-check serialize(267)?><phrase>267/350</phrase></literal>.</para>
+        <para><literal>C3LScore.parse("267/350")</literal> returns an object equal to that one.
+        <literal>C3LScore.parse("0267/350")</literal> throws a <literal>SyntaxError</literal>
+        exception. <literal>new C3LScore(0)</literal> and <literal>new C3LScore(267.5)</literal> throw
+        a <literal>RangeError</literal>, and <literal>new C3LScore("267")</literal> throws a
+        <literal>TypeError</literal>.</para>
+        <para><literal>C3LScore.fromScale(7.5, 10).value</literal> is
+        <?c3l-check from_scale('7.5', 10)?><phrase>263</phrase>.</para>
+      </example>
+    </section>
+  </section>
+
+  <section xml:id="examples">
+    <title>Worked examples</title>
+    <para><emphasis>This section is non-normative.</emphasis></para>
+    <section xml:id="example-267">
+      <title>A score of 267</title>
+      <para>Take a score of 267.</para>
+      <itemizedlist>
+        <listitem><para>It is a valid score: an integer from 1 to 350.</para></listitem>
+        <listitem><para>267 ÷ 70 is about 3.81, which goes up to 4, so its band is number 4,
+        <?c3l-check band(267)?><phrase>Good</phrase>
+        (<?c3l-check band_range('Good')[0]?><phrase>211</phrase> to
+        <?c3l-check band_range('Good')[1]?><phrase>280</phrase>).</para></listitem>
+        <listitem><para>It serializes as
+        <literal><?c3l-check serialize(267)?><phrase>267/350</phrase></literal>.</para></listitem>
+      </itemizedlist>
+      <para>On the common reference scales, to two decimals:</para>
+      <itemizedlist>
+        <listitem><para>5-star: 267 ÷ 70 =
+        <?c3l-check to_fixed(to_scale(267, 5), 2)?><phrase>3.81</phrase></para></listitem>
+        <listitem><para>10-point: 267 ÷ 35 =
+        <?c3l-check to_fixed(to_scale(267, 10), 2)?><phrase>7.63</phrase></para></listitem>
+        <listitem><para>100-point: 267 ÷ 3.5 =
+        <?c3l-check to_fixed(to_scale(267, 100), 2)?><phrase>76.29</phrase></para></listitem>
+        <listitem><para>4.0 scale: 267 ÷ 87.5 =
+        <?c3l-check to_fixed(to_scale(267, 4), 2)?><phrase>3.05</phrase></para></listitem>
+        <listitem><para>3-star: 3 × 267 ÷ 350 =
+        <?c3l-check to_fixed(to_scale(267, 3), 2)?><phrase>2.29</phrase></para></listitem>
+      </itemizedlist>
+      <para>The rounded variants:</para>
+      <itemizedlist>
+        <listitem><para>Raw 5-star value: 267 ÷ 70 ≈
+        <?c3l-check to_fixed(to_scale(267, 5), 4)?><phrase>3.8143</phrase></para></listitem>
+        <listitem><para>Half-stars: 2 × the raw value ≈
+        <?c3l-check to_fixed(to_scale(267, 5) * 2, 4)?><phrase>7.6286</phrase>, which rounds to
+        <?c3l-check round_half_up(to_scale(267, 5) * 2)?><phrase>8</phrase>, and 8 ÷ 2 =
+        <?c3l-check to_fixed(half_stars(267), 1)?><phrase>4.0</phrase></para></listitem>
+        <listitem><para>Quarter-stars: 4 × the raw value ≈
+        <?c3l-check to_fixed(to_scale(267, 5) * 4, 4)?><phrase>15.2571</phrase>, which rounds to
+        <?c3l-check round_half_up(to_scale(267, 5) * 4)?><phrase>15</phrase>, and 15 ÷ 4 =
+        <?c3l-check to_fixed(quarter_stars(267), 2)?><phrase>3.75</phrase></para></listitem>
+        <listitem><para>10-point with one decimal: 267 ÷ 35 ≈
+        <?c3l-check to_fixed(to_scale(267, 10), 4)?><phrase>7.6286</phrase>, shown as
+        <?c3l-check to_fixed(ten_point(267), 1)?><phrase>7.6</phrase></para></listitem>
+        <listitem><para>100-point integer: 267 ÷ 3.5 ≈
+        <?c3l-check to_fixed(to_scale(267, 100), 4)?><phrase>76.2857</phrase>, shown as
+        <?c3l-check hundred_point(267)?><phrase>76</phrase></para></listitem>
+      </itemizedlist>
+    </section>
+    <section xml:id="example-round-trip">
+      <title>Coming back from another scale</title>
+      <para>Rounded displays lose information, so a round trip does not always return the starting
+      score.</para>
+      <itemizedlist>
+        <listitem><para>7.5 out of 10 converts to 350 × 0.75 = 262.5, which is
+        <?c3l-check from_scale('7.5', 10)?><phrase>263</phrase>.</para></listitem>
+        <listitem><para>267 shows as <?c3l-check to_fixed(quarter_stars(267), 2)?><phrase>3.75</phrase>
+        quarter-stars. Converting 3.75 stars back gives 350 × 0.75 = 262.5, which is
+        <?c3l-check from_scale(quarter_stars(267), 5)?><phrase>263</phrase>, not 267. Both are
+        <?c3l-check band(from_scale(quarter_stars(267), 5))?><phrase>Good</phrase>.</para></listitem>
+        <listitem><para>71 is <?c3l-check band(71)?><phrase>Fair</phrase> and shows as
+        <?c3l-check to_fixed(quarter_stars(71), 2)?><phrase>1.00</phrase> quarter-stars. Converting 1
+        star back gives <?c3l-check from_scale(quarter_stars(71), 5)?><phrase>70</phrase>, which is
+        <?c3l-check band(from_scale(quarter_stars(71), 5))?><phrase>Poor</phrase>. A quarter-star
+        round trip lowers the band for
+        <?c3l-check len([w for w in range(1, 351) if band(from_scale(quarter_stars(w), 5)) != band(w)])?><phrase>32</phrase>
+        of the 350 scores; see the note in <xref linkend="quarter-stars"/>.</para></listitem>
+        <listitem><para>267 shows as <?c3l-check to_fixed(half_stars(267), 1)?><phrase>4.0</phrase>
+        half-stars. Converting 4 stars back gives
+        <?c3l-check from_scale(half_stars(267), 5)?><phrase>280</phrase>.</para></listitem>
+        <listitem><para>267 shows as <?c3l-check hundred_point(267)?><phrase>76</phrase> out of 100.
+        Converting 76 back gives
+        <?c3l-check from_scale(hundred_point(267), 100)?><phrase>266</phrase>.</para></listitem>
+      </itemizedlist>
+    </section>
+    <section xml:id="example-bottom">
+      <title>The bottom of the scale</title>
+      <itemizedlist>
+        <listitem><para>A score of 5 is 5 ÷ 70 ≈
+        <?c3l-check to_fixed(to_scale(5, 5), 4)?><phrase>0.0714</phrase> stars. Rounded to
+        quarter-stars that is 0.00, and the clamp raises it to
+        <?c3l-check to_fixed(quarter_stars(5), 2)?><phrase>0.25</phrase>. The same happens for every
+        score from 1 to 8.</para></listitem>
+        <listitem><para>Converting 0.25 stars back gives 350 × 0.05 = 17.5, which is
+        <?c3l-check from_scale('0.25', 5)?><phrase>18</phrase>.</para></listitem>
+        <listitem><para>Converting 0 on any reference scale gives
+        <?c3l-check from_scale(0, 100)?><phrase>1</phrase>, never 0.</para></listitem>
+      </itemizedlist>
+    </section>
+    <section xml:id="example-aggregates">
+      <title>Aggregates on a half</title>
+      <itemizedlist>
+        <listitem><para>267 and 280: mean 273.5, aggregate
+        <?c3l-check aggregate([267, 280])?><phrase>274</phrase>.</para></listitem>
+        <listitem><para>1 and 2: mean 1.5, aggregate
+        <?c3l-check aggregate([1, 2])?><phrase>2</phrase>.</para></listitem>
+        <listitem><para>262 and 263: mean 262.5, aggregate
+        <?c3l-check aggregate([262, 263])?><phrase>263</phrase>.</para></listitem>
+        <listitem><para>1 and 350: mean 175.5, aggregate
+        <?c3l-check aggregate([1, 350])?><phrase>176</phrase>.</para></listitem>
+      </itemizedlist>
+    </section>
+  </section>
+
+  <section xml:id="conformance-classes">
+    <title>Conformance classes</title>
+    <para>This document defines requirements for four kinds of thing.</para>
+    <variablelist>
+      <varlistentry>
+        <term>Conforming C3L score</term>
+        <listitem><para>A value that meets the requirements of
+        <xref linkend="valid-scores"/>.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Conforming C3L string</term>
+        <listitem><para>A string for which the parsing algorithm does not return
+        failure.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Conforming C3L producer</term>
+        <listitem><para>A program that writes scores as text. Everything it writes as a score MUST be
+        a conforming C3L string, produced as described in <xref linkend="serializing"/>. If it offers
+        input controls, they MUST meet the requirements of
+        <xref linkend="input-methods"/>.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Conforming C3L processor</term>
+        <listitem><para>A program that reads, combines or converts scores. It MUST parse as described
+        in <xref linkend="parsing"/>, aggregate as described in <xref linkend="aggregation"/>, and
+        convert as described in <xref linkend="conversion"/> and
+        <xref linkend="rounded-variants"/>, for each of those operations that it supports. It MUST
+        round as defined in <xref linkend="terminology"/> wherever those sections say
+        <quote>rounded</quote>.</para></listitem>
+      </varlistentry>
+    </variablelist>
+    <para>A program MAY implement the algorithms in this document in any way, as long as the results
+    are the same as the results of the algorithms as written.</para>
+    <para>A reference implementation in Python, with tests for every example in this document, is in
+    the <link xlink:href="https://github.com/WPTK/C3L">WPTK/C3L repository</link>.</para>
+  </section>
+</article>

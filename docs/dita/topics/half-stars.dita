@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="half-stars">
+  <title>Find the half-star value</title>
+  <shortdesc>5-star display with half-stars.</shortdesc>
+  <taskbody>
+    <context>To find the half-star value of a score <varname>W</varname>:</context>
+    <steps>
+      <step><cmd>Let <varname>stars</varname> be <varname>W</varname> ÷ 70.</cmd></step>
+      <step><cmd>Return (<varname>stars</varname> × 2, rounded) ÷ 2.</cmd></step>
+    </steps>
+    <result>
+      <p>The result is one of 0, 0.5, 1.0 and so on up to 5.0.</p>
+      <note>Scores from 1 to
+      <?c3l-check max(w for w in range(1, 351) if half_stars(w) == 0)?><ph>17</ph> have a half-star
+      value of 0. That 0 is a value on the 5-star scale. It is not a C3L score, and converting it
+      back gives <?c3l-check from_scale(0, 5)?><ph>1</ph>.</note>
+    </result>
+  </taskbody>
+</task>

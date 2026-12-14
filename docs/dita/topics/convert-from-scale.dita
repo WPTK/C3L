@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="convert-from-scale">
+  <title>Convert a value from a reference scale</title>
+  <shortdesc>Turn a value on another rating scale into a score.</shortdesc>
+  <taskbody>
+    <context>To convert a value <varname>S</varname> from a reference scale, given the maximum
+    <varname>M</varname> of the scale:</context>
+    <steps>
+      <step><cmd>If <varname>M</varname> is not greater than 0, return failure.</cmd></step>
+      <step><cmd>If <varname>S</varname> is less than 0 or greater than <varname>M</varname>, return
+      failure.</cmd></step>
+      <step><cmd>Let <varname>W</varname> be 350 × (<varname>S</varname> ÷ <varname>M</varname>),
+      rounded.</cmd></step>
+      <step><cmd>If <varname>W</varname> is less than 1, set <varname>W</varname> to
+      1.</cmd></step>
+      <step><cmd>Return <varname>W</varname>.</cmd></step>
+    </steps>
+    <result>
+      <p>The result is always a C3L score. The floor of 1 in step 4 exists because a reference scale
+      can hold 0 and C3L cannot.</p>
+    </result>
+    <example id="example-from">
+      <title>Converting from another scale</title>
+      <p>7.5 on a 10-point scale is 350 × 0.75 = 262.5, which goes up to
+      <?c3l-check from_scale('7.5', 10)?><ph>263</ph>.</p>
+      <p>0 stars on a 5-star scale is 350 × 0 = 0, which is raised to
+      <?c3l-check from_scale(0, 5)?><ph>1</ph>.</p>
+    </example>
+  </taskbody>
+</task>

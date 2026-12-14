@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="rounded-variants">
+  <title>Rounded variants</title>
+  <shortdesc>Four common star and point displays, each taking a score and returning a value on a
+  reference scale.</shortdesc>
+  <conbody>
+    <p>Most sites that show stars show them in fixed steps. The next four topics define four common
+    displays: <xref href="half-stars.dita"/>, <xref href="quarter-stars.dita"/>,
+    <xref href="ten-point.dita"/> and <xref href="hundred-point.dita"/>. Each takes a score
+    <varname>W</varname> and returns a value on a reference scale.</p>
+    <note>For an integer <varname>W</varname>, none of the four variants ever has to round an exact
+    half. The rule that halves go up only decides results in aggregation and in conversion from a
+    reference scale.</note>
+  </conbody>
+</concept>
