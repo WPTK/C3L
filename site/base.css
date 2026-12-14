@@ -1,36 +1,44 @@
 @font-face {
-  font-family: "Host Grotesk";
-  src: url("fonts/HostGrotesk-Variable.woff2") format("woff2");
-  font-weight: 300 800;
+  font-family: "Arimo";
+  src: url("fonts/Arimo-Variable.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Host Grotesk";
-  src: url("fonts/HostGrotesk-Italic-Variable.woff2") format("woff2");
-  font-weight: 300 800;
+  font-family: "Arimo";
+  src: url("fonts/Arimo-Italic-Variable.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: italic;
   font-display: swap;
 }
 
 :root {
   color-scheme: light dark;
-  --font: "Host Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --bg-0: #F2F5F8;
-  --bg-1: #E3E9EF;
-  --text-0: #111A24;
-  --text-1: #4A5866;
-  --line: #C3CDD8;
-  --accent: #8B3A62;
+  --font: "Arimo", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  /* Spacing scale, 8px base. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
+  --bg-0: #FFFFFF;
+  --bg-1: #F4F4F5;
+  --text-0: #111113;
+  --text-1: #5B5B63;
+  --line: #D9D9DE;
+  --accent: #111113;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-0: #11161C;
-    --bg-1: #19212A;
-    --text-0: #E8EDF2;
-    --text-1: #9DAABA;
-    --line: #2E3A48;
-    --accent: #CF8FB3;
+    --bg-0: #111113;
+    --bg-1: #1B1B1F;
+    --text-0: #F2F2F3;
+    --text-1: #A3A3AD;
+    --line: #34343B;
+    --accent: #F2F2F3;
   }
 }
 
@@ -41,20 +49,20 @@
   background: var(--bg-0);
   color: var(--text-0);
   font-family: var(--font);
-  font-size: 18px;
-  line-height: 1.4;
+  font-size: 1.125rem;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 .home main {
   max-width: 40rem;
   margin: 0 auto;
-  padding: clamp(3rem, 14vh, 9rem) 1.5rem 4rem;
+  padding: clamp(var(--space-6), 14vh, 9rem) var(--space-4) var(--space-7);
 }
 .home h1 {
-  margin: 0 0 clamp(2rem, 6vh, 3.5rem);
-  font-size: clamp(3.5rem, 14vw, 6.5rem);
+  margin: 0 0 var(--space-6);
+  font-size: clamp(3.5rem, 14vw, 6rem);
   font-weight: 700;
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.04em;
 }
 .home ul {
@@ -70,23 +78,22 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.1rem 0.25rem;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-1);
   color: inherit;
   text-decoration: none;
-  font-weight: 500;
-  transition: color 0.15s, padding 0.15s;
+  transition: padding 0.15s;
 }
 .home a span {
   flex: none;
   color: var(--text-1);
-  font-size: 0.85em;
-  font-weight: 400;
+  font-size: 0.875em;
 }
 .home a:hover,
 .home a:focus-visible {
-  color: var(--accent);
-  padding-left: 0.6rem;
+  padding-left: var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .home a:focus-visible {
   outline: 2px solid var(--text-0);
