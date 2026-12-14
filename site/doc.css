@@ -31,3 +31,11 @@ body {
 h1.title {
   color: inherit !important;
 }
+
+/* ReSpec relies on a W3C-hosted stylesheet for its page layout. If that does not load, keep a
+   readable column. Zero specificity, so the W3C rules win whenever they are present. */
+:where(body.h-entry) {
+  max-width: 50em;
+  margin-inline: auto;
+  padding: 2em 1.5em;
+}
